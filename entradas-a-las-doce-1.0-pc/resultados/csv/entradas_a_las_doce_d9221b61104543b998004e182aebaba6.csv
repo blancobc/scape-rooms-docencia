@@ -1,0 +1,57 @@
+﻿version;partida_id;alias;modo;evento;fecha_hora;inicio_partida;fin_partida;tiempo_total_s;reto;tiempo_reto_s;decision;opcion;texto_opcion;correcta;intento;errores_acumulados;acierto_primera;estado_partida
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_partida;2026-12-01T15:36:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;0.0;;;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;alias;2026-12-01T15:37:16+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;17.25;;;;AlejandroGA;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_encuesta;2026-12-01T15:37:16+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;17.266;;;pre;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.25;;;pre.c01;3;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.25;;;pre.c02;3;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.266;;;pre.c03;3;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.266;;;pre.c04;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.266;;;pre.c05;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.281;;;pre.c06;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_encuesta;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.281;;;pre;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_juego;2026-12-01T15:38:05+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;66.281;;;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:39:25+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;146.312;c01;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:40:13+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;194.172;c01;47.86;c01_p1;B;Cualquier nodo puede recibir la petición y coordinarla con los demás;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:41:04+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;245.406;c01;99.094;c01_p2;A;Quedan dos réplicas, que responden si bastan para el nivel de consistencia;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:41:26+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;266.578;c01;120.266;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:41:26+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;266.578;c02;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:43:25+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;385.547;c02;118.969;c02_p1;C;Funciona: bastan dos réplicas y la lectura ve lo que se escribió;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:44:10+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;430.531;c02;163.953;c02_p2;A;ONE: basta con la respuesta de una réplica;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:44:32+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;452.75;c02;186.172;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:44:32+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;452.75;c03;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:45:10+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;491.234;c03;38.484;c03_p1;C;Anota en el commit log y en la MemTable, sin buscar antes la fila;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:45:53+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;533.937;c03;81.187;c03_p2;B;Quedan marcadas con tombstones hasta que la compactación las elimine;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:46:22+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;562.719;c03;109.969;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:46:22+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;562.719;c04;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:46:57+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;597.906;c04;35.187;c04_p1;B;Solo la segunda, que ha sobrescrito a la primera;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:47:23+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;623.844;c04;61.125;c04_p2;C;PRIMARY KEY (concierto, momento);1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:47:33+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;633.641;c04;70.922;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:47:33+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;633.641;c05;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:48:17+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;678.125;c05;44.484;c05_p1;A;concierto = 'viernes' AND momento > minTimeuuid('2026-12-01');1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:48:52+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;712.5;c05;78.859;c05_p2;B;Crear otra tabla que tenga el código como clave de partición;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:48:58+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;719.047;c05;85.406;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:48:58+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;719.047;c06;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:49:32+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;753.016;c06;33.969;c06_p1;C;Una tabla para cada consulta, aunque se repitan datos;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:50:16+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;797.047;c06;78.0;c06_p2;A;Partir por (concierto, bloque): leerlo entero exige consultar cada bloque;1;1;0;1;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:51:14+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;854.703;c06;135.656;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_reto;2026-12-01T15:51:14+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;854.719;ods;0.0;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;respuesta;2026-12-01T15:51:14+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;854.719;ods;0.0;ods_servidores;ahorro;ahorro;;1;0;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_reto;2026-12-01T15:51:58+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;898.531;ods;43.812;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_juego;2026-12-01T15:51:58+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;898.531;;;;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;inicio_encuesta;2026-12-01T15:51:58+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;898.531;;;post;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.922;;;post.c01;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.937;;;post.c02;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.937;;;post.c03;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.953;;;post.c04;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.953;;;post.c05;5;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:39+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;939.953;;;post.c06;5;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;959.719;;;post.comprension;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;959.734;;;post.explicaciones;5;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;959.734;;;post.historia;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;959.734;;;post.motivacion;4;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:52:59+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;959.734;;;post.adecuacion;5;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:53:02+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;963.328;;;post.dificultad;3;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:53:19+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;979.687;;;post.dudas;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;encuesta;2026-12-01T15:55:53+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;1133.969;;;post.mejoras;Quizá en algún punto concreto dejaría más libertad para responder, como tomar alguna decisión sin opciones o crear alguna tabla. Tampoco en demasiadas ocasiones, creo que está bien que en su mayoría sea guido para hacerlo más llevadero y menos tedioso. En general me ha gustado.;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_encuesta;2026-12-01T15:55:53+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;1133.984;;;post;;;;;;;completada
+2;d9221b61104543b998004e182aebaba6;AlejandroGA;repaso;fin_partida;2026-12-01T15:55:53+01:00;2026-12-01T15:36:59+01:00;2026-12-01T15:55:53+01:00;1133.984;;;;;;;;;;completada

@@ -165,49 +165,76 @@ label zona_rejilla:
 # Panel técnico
 
 label zona_editor:
-    "El editor de transiciones permite componer cada transición con piezas: tipo de evento, parámetro, guarda y acción."
-    "(Provisional) El editor llega en el paso 3 del plan."
+    $ disponibles = retos_en_editor()
+    if not disponibles:
+        "El editor de transiciones permite componer cada transición con piezas: tipo de evento, parámetro, guarda y acción."
+        "Todavía no sabes qué reparar. Estudia primero lo que has encontrado."
+        return
+    call screen elegir_reto_editor(disponibles)
+    if _return is not False:
+        call editar_reto(_return)
     return
 
 label zona_banco:
-    "El banco de pruebas ejecuta todos los casos a la vez y marca el resultado en verde o en rojo."
-    "(Provisional) El banco de pruebas llega con el editor, en el paso 3 del plan."
+    call screen tablero_banco
     return
 
 label zona_candado:
     if maquina_en_servicio:
         "El candado cuelga abierto. La máquina ya está en servicio."
         return
+    if candado_abierto:
+        call interruptor
+        return
     $ codigo_candado = "0000"
     $ aviso_candado = ""
     while True:
         call screen candado(codigo_candado, aviso_candado)
-        if _return is None:
+        if _return is False:
             return
         $ codigo_candado = _return
         $ intentos_candado += 1
         $ acierto = codigo_candado == CODIGO_CANDADO
         $ anotar_evento("candado", opcion=codigo_candado, correcta=int(acierto), intento=intentos_candado)
         if acierto:
-            call puesta_en_servicio
+            $ candado_abierto = True
+            "El candado se abre. Debajo está el interruptor de puesta en servicio."
+            call interruptor
             return
         $ penalizar(PENALIZACION_CANDADO_S, "candado")
         $ aviso_candado = "El candado no se abre con " + codigo_candado + ". Pierdes 30 segundos."
+
+# El interruptor solo pone la máquina en servicio si las cuatro reparaciones están en verde.
+label interruptor:
+    $ pendientes = [n for n in (1, 2, 3, 4) if n not in retos_resueltos]
+    $ anotar_evento("candado", decision="interruptor", correcta=int(not pendientes), opcion=",".join(str(n) for n in pendientes))
+    if pendientes:
+        $ lista_pendientes = ", ".join("«" + RETOS[n] + "»" for n in pendientes)
+        "Levantas el interruptor. La máquina arranca, pero el banco de pruebas la detiene en el acto: falla [lista_pendientes]."
+        "Cuando todas las reparaciones estén en verde, podrás volver a intentarlo."
+        return
+    call puesta_en_servicio
+    return
 
 label puesta_en_servicio:
     $ maquina_en_servicio = True
     $ sala_actual = "maquina"
     scene fondo_maquina_abierta with dissolve
     show screen pantalla_maquina("En servicio")
-    "El candado se abre. Levantas el interruptor y la máquina arranca con un pitido. La compuerta se abre."
+    "Levantas el interruptor y la máquina arranca con un pitido. La compuerta se abre."
     "Para probarla, devuelves un vaso de la bandeja. La máquina lo acepta, aunque el depósito ya estaba lleno con los vasos de anoche."
     "Merece la pena mirar el depósito por la rejilla."
     return
 
-# Retos: marcadores hasta los pasos 3 y 4.
+# Retos. El 1 está implementado (escape_reto1.rpy); el resto son marcadores hasta el paso 4.
 
 label reto_1:
-    call reto_provisional(1)
+    if 1 in retos_resueltos:
+        "Ya has reparado el abono. El banco de pruebas lo marca en verde."
+    elif 1 in diagnosticos:
+        "Ya sabes qué falla: la máquina abona en más de una transición. La reparación se hace en el editor del panel técnico."
+    else:
+        call diagnosticar(1)
     return
 
 label reto_2:
@@ -229,6 +256,7 @@ label reto_5:
 label reto_provisional(numero):
     call screen reto_provisional(numero)
     if _return:
+        $ diagnosticos.add(numero)
         $ retos_resueltos.add(numero)
         $ anotar_evento("prueba_resuelto", reto=numero)
         if numero == 5:

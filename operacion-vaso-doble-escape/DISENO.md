@@ -1,6 +1,6 @@
 # Operación Vaso Doble · Modo escape (piloto)
 
-**Estado.** Borrador de diseño para revisión, sin implementar. Rama `modo-escape` del fork.
+**Estado.** En implementación: pasos 1 a 3 del plan hechos (sección 8). Rama `modo-escape` del fork.
 **Base.** [Operación Vaso Doble](../operacion-vaso-doble/README.md), Ren'Py 8.6.0. El juego original no se modifica.
 
 ## 1. Motivación
@@ -40,6 +40,8 @@ La cuenta atrás empieza en 30:00 tras la encuesta inicial y se detiene en la fi
 
 Objetos de inventario: **ticket de la máquina** (registro de eventos de la noche), **tres vasos** de 7,9, 8,0 y 8,1 cm, **nota de la encargada** con la programación de la revisión y **llave** del panel.
 
+Ubicación: la encargada entrega la llave en la presentación; el ticket está en la papelera, los vasos en la bandeja junto a la máquina y la nota en el mostrador. Las mesas solo tienen ambientación (una servilleta con las cuentas del vídeo).
+
 ## 4. Mecánica común: diagnóstico y reparación
 
 Cada reto se divide en dos pasos, registrados por separado:
@@ -61,7 +63,7 @@ En el editor, los diagramas se dibujan como pantallas de Ren'Py, no como PNG, pa
 
 El reto 5 se apoya en la historia: el depósito está lleno por los vasos devueltos dos veces durante la noche.
 
-Los retos 1 a 4 se pueden resolver en cualquier orden. Sus dígitos forman el código **1258** del candado de puesta en servicio. Al abrirlo, la máquina vuelve a funcionar, se llena el depósito y empieza el reto 5. Le sigue la decisión del aviso preventivo (ODS 12), que se mantiene como en el original, con sus cuatro umbrales y finales.
+Los retos 1 a 4 se pueden resolver en cualquier orden. Sus dígitos forman el código **1258** del candado de puesta en servicio. El banco de pruebas revela cada dígito al superar la reparación. Como varios dígitos se pueden adivinar, el candado se abre con el código, pero el interruptor solo pone la máquina en servicio si las cuatro reparaciones están en verde; si no, indica qué retos fallan. Al abrirlo, la máquina vuelve a funcionar, se llena el depósito y empieza el reto 5. Le sigue la decisión del aviso preventivo (ODS 12), que se mantiene como en el original, con sus cuatro umbrales y finales.
 
 **Pistas.** El botón «Llamar a la encargada» ofrece tres niveles por reto: dónde mirar, la regla que se aplica y una solución casi completa.
 
@@ -114,6 +116,11 @@ Después se extrae lo genérico a la skill: `references/escape.md`, plantilla `r
 - El reloj es un tiempo límite con penalizaciones (sección 2).
 - Los retos 1 a 4 se resuelven en orden libre.
 - Se añaden ítems propios al final de la encuesta, sin alterar las matrices comunes.
+- La cuenta atrás empieza al terminar la presentación, cuando el jugador toma el control (evento `inicio_reloj`), y no se detiene en el menú de pausa.
+- El diagnóstico se hace al estudiar el objeto o la zona; la reparación, en el editor del panel técnico, solo para retos ya diagnosticados. Los errores de diagnóstico tampoco penalizan.
+- El diagrama del reto 1 añade `retirarVaso()` de «Vaso validado» a «Esperando vaso», necesaria para representar el truco del vídeo.
+- La pantalla de pistas muestra desde el principio los retos 1 a 4 pendientes, y el 5 tras la puesta en servicio.
+- Candado e interruptor como se describe en la sección 5.
 
 **Para ajustar en el pilotaje**
 

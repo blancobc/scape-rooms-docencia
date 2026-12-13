@@ -65,12 +65,15 @@ class Registro:
         self.reloj_reto = time.monotonic()
         self.anotar("inicio_reto")
 
-    def respuesta(self, decision, opcion, correcta=None):
-        clave = (self.reto, decision)
+    def respuesta(self, decision, opcion, correcta=None, reto=None, **extra):
+        """Respuesta a una decisión. En el modo escape los retos no siguen un orden,
+        así que se puede indicar el reto; extra admite los campos de la versión 2."""
+        reto = self.reto if reto is None else reto
+        clave = (reto, decision)
         self.intentos[clave] = self.intentos.get(clave, 0) + 1
         self.errores[clave] = self.errores.get(clave, 0) + int(correcta is False)
         self.anotar(
-            "respuesta", decision=decision, opcion=str(opcion),
+            "respuesta", reto=reto, decision=decision, opcion=str(opcion), **extra,
             correcta="" if correcta is None else int(correcta),
             intento=self.intentos[clave], errores_acumulados=self.errores[clave],
             acierto_primera="" if correcta is None else int(correcta and self.intentos[clave] == 1),

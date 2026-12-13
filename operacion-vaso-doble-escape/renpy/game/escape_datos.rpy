@@ -8,7 +8,10 @@ init -20 python:
 define LIMITE_S = 30 * 60
 define COSTE_PISTA_S = {1: 60, 2: 120, 3: 180}
 define PENALIZACION_CANDADO_S = 30
-define CODIGO_CANDADO = "1258"
+# Cada reparación superada (retos 1 a 4) da un dígito del candado.
+define DIGITOS = {1: 1, 2: 2, 3: 5, 4: 8}
+define DESCRIPCION_DIGITO = {1: "€ por vaso", 2: "vasos aceptados", 3: "segundos de espera", 4: "hora de la revisión"}
+define CODIGO_CANDADO = "".join(str(DIGITOS[n]) for n in (1, 2, 3, 4))
 
 define RETOS = {
     1: "Un vaso, dos euros",
@@ -91,5 +94,6 @@ default pistas_vistas = {}
 default zonas_visitadas = set()
 default panel_abierto = False
 default maquina_en_servicio = False
+default candado_abierto = False
 default intentos_candado = 0
 default mostrar_zonas = False

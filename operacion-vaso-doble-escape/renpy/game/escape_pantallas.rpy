@@ -281,7 +281,7 @@ screen candado(codigo, aviso):
             hbox:
                 spacing 16
                 textbutton "Probar el código" action Return(codigo_de(digitos)) style "boton"
-                textbutton "Cerrar" action Return(None) style "boton"
+                textbutton "Cerrar" action Return(False) style "boton"
     key "game_menu" action Show("pausa")
 
 # Sustituye a cada reto hasta que se implemente (pasos 3 y 4 del plan).

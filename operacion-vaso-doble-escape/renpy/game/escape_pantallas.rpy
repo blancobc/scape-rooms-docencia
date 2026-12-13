@@ -1,0 +1,304 @@
+# Pantallas del modo escape: salas, inventario, reloj, pistas y candado.
+
+init -10 python:
+    def marcador(texto, ancho, alto, fondo="#173b41", borde="#a6ead5", tam=None):
+        """Marcador provisional: rectángulo con texto, hasta tener la imagen definitiva."""
+        tam = tam or max(14, min(28, ancho // 10))
+        return Fixed(
+            Solid(borde),
+            Transform(Solid(fondo), xpos=2, ypos=2, xsize=ancho - 4, ysize=alto - 4),
+            Text(texto, size=tam, color="#fff6e5", xalign=0.5, yalign=0.5,
+                 textalign=0.5, xmaximum=ancho - 12, substitute=False),
+            xysize=(ancho, alto),
+        )
+
+    def imagen_o_marcador(archivo, texto, ancho, alto, **opciones):
+        """Usa images/<archivo> si existe; si no, un marcador. Así basta con soltar el PNG."""
+        if renpy.loadable("images/" + archivo):
+            return Transform("images/" + archivo, xysize=(ancho, alto), fit="contain")
+        return marcador(texto, ancho, alto, **opciones)
+
+    def fondo(*archivos, **opciones):
+        for archivo in archivos:
+            if renpy.loadable("images/" + archivo):
+                return Transform("images/" + archivo, xysize=(1280, 720), fit="cover")
+        return opciones["alternativa"]
+
+    def marcador_panel():
+        hijos = [
+            Solid("#0b1d21"),
+            Transform(Text("Panel técnico · marcador provisional", size=20, color="#a6ead5"), xpos=60, ypos=76),
+        ]
+        for _zona, etiqueta, x, y, ancho, alto in ZONAS["panel"]:
+            hijos.append(Transform(marcador(etiqueta, ancho, alto, fondo="#12343a"), xpos=x, ypos=y))
+        return Fixed(*hijos, xysize=(1280, 720))
+
+    def hud_reloj(st, at):
+        if reloj.comprobar_agotado():
+            anotar_evento("reloj_agotado")
+        restante = reloj.restante()
+        if restante <= 0:
+            color, rotulo = "#ff8f80", "PRÓRROGA"
+        elif restante <= 300:
+            color, rotulo = "#ffcd9a", "APERTURA EN"
+        else:
+            color, rotulo = "#fff6e5", "APERTURA EN"
+        texto = "{size=13}" + rotulo + "{/size}\n" + reloj.texto()
+        return Text(texto, color=color, size=32, textalign=0.5, substitute=False), 0.2
+
+    def hud_penalizacion(st, at):
+        ultima = reloj.ultima_penalizacion
+        if ultima and reloj.segundos_desde(ultima[1]) < 2.5:
+            return Text(reloj_partida.Reloj.formato_penalizacion(ultima[0]), size=28,
+                        color="#ff8f80", bold=True, outlines=[(2, "#071e22", 0, 0)]), 0.1
+        return Null(), 0.2
+
+    def hud_apertura(st, at):
+        if reloj.instante_agotado is not None and reloj.segundos_desde(reloj.instante_agotado) < 8:
+            return Text("08:00 · La facultad ha abierto. Termina la reparación en la prórroga.",
+                        size=24, color="#ff8f80", outlines=[(3, "#071e22", 0, 0)]), 0.2
+        return Null(), 0.2
+
+image fondo_cafeteria = fondo("cafeteria-sin-vasos.png", "cafeteria.png", alternativa=Solid("#203030"))
+image fondo_maquina_cerrada = fondo("maquina-cerrada.png", alternativa=Solid("#203030"))
+image fondo_maquina_abierta = fondo("maquina-vacia.png", alternativa=Solid("#203030"))
+image fondo_panel = fondo("panel-tecnico.png", alternativa=marcador_panel())
+image capa_papelera = imagen_o_marcador("capa-papelera.png", "Papelera", 95, 135, fondo="#3a4a4c", tam=16)
+
+image hud_reloj = DynamicDisplayable(hud_reloj)
+image hud_penalizacion = DynamicDisplayable(hud_penalizacion)
+image hud_apertura = DynamicDisplayable(hud_apertura)
+
+init 600 python:
+    for _id, _datos in OBJETOS.items():
+        renpy.image(("icono", _id), imagen_o_marcador("objeto-" + _id + ".png", _datos["corto"], 52, 52, tam=13))
+        renpy.image(("objeto", _id), imagen_o_marcador("objeto-" + _id + ".png", _datos["nombre"] + "\n(marcador)", 300, 300))
+
+transform en_posicion(x, y):
+    xpos x
+    ypos y
+
+transform aparecer_aviso:
+    on show:
+        alpha 0.0
+        linear 0.25 alpha 1.0
+    on hide:
+        linear 0.5 alpha 0.0
+
+screen notify(message):
+    zorder 95
+    frame at aparecer_aviso:
+        xpos 24
+        ypos 76
+        padding (20, 10)
+        background Solid("#103c3bf0")
+        text "[message!tq]" size 22
+    timer 3.25 action Hide("notify")
+
+# Reloj siempre visible desde el final de la introducción hasta la encuesta final.
+screen reloj_hud():
+    zorder 90
+    frame:
+        xalign 1.0
+        ypos 0
+        xsize 180
+        ysize 64
+        background Solid("#071e22e6")
+        add "hud_reloj" xalign 0.5 yalign 0.5
+    add "hud_penalizacion" xpos 1262 xanchor 1.0 ypos 72
+    add "hud_apertura" xalign 0.5 ypos 76
+
+screen sala(nombre):
+    for zona, etiqueta, zx, zy, ancho, alto in ZONAS[nombre]:
+        button:
+            id ("zona_" + zona)
+            xpos zx
+            ypos zy
+            xysize (ancho, alto)
+            background (Solid("#a6ead533") if mostrar_zonas else None)
+            hover_background Solid("#a6ead555")
+            tooltip etiqueta
+            action Return(("zona", zona))
+            null
+
+    use barra_superior(nombre)
+
+    if nombre in SALIDAS:
+        textbutton SALIDAS[nombre][1]:
+            action Return(("salida", SALIDAS[nombre][0]))
+            style "boton"
+            xpos 24
+            yalign 0.96
+
+    $ ayuda = GetTooltip()
+    if ayuda:
+        frame:
+            xalign 0.5
+            yalign 0.96
+            padding (22, 10)
+            background Solid("#071e22e0")
+            text ayuda size 24 substitute False
+
+    if config.developer:
+        text "Z: mostrar zonas" size 16 color "#a6ead5" xalign 0.99 yalign 0.99
+        key "z" action ToggleVariable("mostrar_zonas")
+    key "game_menu" action Show("pausa")
+
+screen barra_superior(nombre):
+    fixed:
+        xysize (1100, 64)
+        add Solid("#071e22c8")
+        text NOMBRES_SALA[nombre] size 24 color "#a6ead5" xpos 24 yalign 0.5
+        hbox:
+            xalign 0.47
+            yalign 0.5
+            spacing 8
+            for objeto in ORDEN_INVENTARIO:
+                if objeto in inventario:
+                    button:
+                        padding (3, 3)
+                        background Solid("#173b41")
+                        hover_background Solid("#a6ead5")
+                        tooltip OBJETOS[objeto]["nombre"]
+                        action [Function(anotar_evento, "explorar", objeto=objeto, decision="inventario"), Show("examinar", objeto=objeto)]
+                        add ("icono " + objeto)
+                else:
+                    add Solid("#ffffff14", xysize=(58, 58))
+        textbutton "Llamar a la encargada":
+            action Show("pistas")
+            style "boton"
+            text_size 20
+            padding (16, 9)
+            xalign 1.0
+            xoffset -12
+            yalign 0.5
+
+screen examinar(objeto):
+    modal True
+    zorder 70
+    $ datos = OBJETOS[objeto]
+    add Solid("#071e22b8")
+    frame:
+        align (0.5, 0.5)
+        xsize 840
+        padding (34, 30)
+        background Solid("#10292e")
+        hbox:
+            spacing 30
+            add ("objeto " + objeto)
+            vbox:
+                xsize 440
+                spacing 18
+                text "Inventario" color "#a6ead5" size 22
+                text datos["nombre"] size 34 substitute False
+                text datos["descripcion"] size 24 substitute False
+                if datos["reto"] and datos["reto"] not in retos_resueltos:
+                    textbutton "Estudiar" action [Hide("examinar"), Return(("reto", datos["reto"]))] style "boton"
+                elif datos["reto"]:
+                    text "Ya has resuelto este reto." size 22 color "#a6ead5"
+                textbutton "Cerrar" action Hide("examinar") style "boton"
+    key "game_menu" action Hide("examinar")
+
+screen pistas():
+    modal True
+    zorder 80
+    default elegido = (retos_con_pista() or [None])[0]
+    add Solid("#071e22c8")
+    frame:
+        align (0.5, 0.5)
+        xsize 1140
+        padding (34, 28)
+        background Solid("#10292e")
+        vbox:
+            spacing 18
+            text "Llamar a la encargada" size 32
+            text "Cada pista cuesta tiempo: 1, 2 o 3 minutos según el nivel." size 21 color "#a6ead5"
+            if elegido is None:
+                text "No quedan retos pendientes." size 24
+            else:
+                hbox:
+                    spacing 30
+                    vbox:
+                        xsize 330
+                        spacing 10
+                        for numero in retos_con_pista():
+                            textbutton RETOS[numero]:
+                                style "boton"
+                                text_size 21
+                                xfill True
+                                selected elegido == numero
+                                selected_background Solid("#a6ead5")
+                                text_selected_color "#10292e"
+                                action SetScreenVariable("elegido", numero)
+                    vbox:
+                        xsize 700
+                        spacing 12
+                        $ vistas = pistas_vistas.get(elegido, 0)
+                        if vistas == 0:
+                            text "Todavía no has pedido pistas para este reto." size 22
+                        for nivel in range(1, vistas + 1):
+                            text ("Pista %d de 3" % nivel) size 19 color "#a6ead5"
+                            text PISTAS[elegido][nivel - 1] size 22 substitute False
+                        if vistas < 3:
+                            textbutton ("Pedir pista %d · −%d min" % (vistas + 1, COSTE_PISTA_S[vistas + 1] // 60)):
+                                action Function(pedir_pista, elegido)
+                                style "boton"
+                                text_size 21
+                        else:
+                            text "Ya tienes todas las pistas de este reto." size 21 color "#a6ead5"
+            textbutton "Colgar" action Hide("pistas") style "boton" xalign 1.0
+    key "game_menu" action Hide("pistas")
+
+screen candado(codigo, aviso):
+    modal True
+    default digitos = [int(c) for c in codigo]
+    add Solid("#071e22c8")
+    frame:
+        align (0.5, 0.5)
+        xsize 780
+        padding (34, 30)
+        background Solid("#10292e")
+        vbox:
+            spacing 18
+            text "Candado de puesta en servicio" size 32
+            text "En la tapa, alguien ha escrito a rotulador: «€ por vaso · vasos aceptados · segundos de espera · hora de la revisión»." size 22
+            hbox:
+                xalign 0.5
+                spacing 26
+                for posicion in range(4):
+                    vbox:
+                        spacing 6
+                        textbutton "▲" id ("subir_%d" % posicion) action SetScreenVariable("digitos", girar_digito(digitos, posicion, 1)) style "boton" xsize 90 text_xalign 0.5
+                        frame:
+                            xsize 90
+                            ysize 90
+                            background Solid("#173b41")
+                            text str(digitos[posicion]) size 54 align (0.5, 0.5)
+                        textbutton "▼" id ("bajar_%d" % posicion) action SetScreenVariable("digitos", girar_digito(digitos, posicion, -1)) style "boton" xsize 90 text_xalign 0.5
+            if aviso:
+                text aviso size 23 color "#ffb1a7"
+            text "Cada código erróneo resta 30 segundos." size 20 color "#a6ead5"
+            hbox:
+                spacing 16
+                textbutton "Probar el código" action Return(codigo_de(digitos)) style "boton"
+                textbutton "Cerrar" action Return(None) style "boton"
+    key "game_menu" action Show("pausa")
+
+# Sustituye a cada reto hasta que se implemente (pasos 3 y 4 del plan).
+screen reto_provisional(numero):
+    modal True
+    add Solid("#071e22b8")
+    frame:
+        align (0.5, 0.5)
+        xmaximum 720
+        padding (38, 32)
+        background Solid("#10292e")
+        vbox:
+            spacing 19
+            text ("Reto %d · provisional" % numero) color "#a6ead5" size 22
+            text RETOS[numero] size 36
+            text ("La mecánica de este reto llega en el paso %d del plan. De momento solo comprueba que el objeto o la zona lo desbloquean." % (3 if numero == 1 else 4)) size 24
+            if config.developer:
+                textbutton "Marcar como resuelto (prueba)" action Return(True) style "boton"
+            textbutton "Volver" action Return(False) style "boton"
+    key "game_menu" action Show("pausa")

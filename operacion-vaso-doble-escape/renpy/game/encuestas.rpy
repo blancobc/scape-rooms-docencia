@@ -15,6 +15,11 @@ define preguntas_experiencia = (
     ("motivacion", "La actividad ha aumentado mi motivación para practicar con diagramas de estados."),
     ("adecuacion", "Considero adecuado utilizar juegos de este tipo para aprender contenidos de la asignatura."),
 )
+# Ítems propios del modo escape, con la escala de acuerdo, en la última pantalla.
+define preguntas_escape = (
+    ("escape_interes", "Buscar objetos y abrir candados ha hecho la actividad más interesante."),
+    ("escape_presion", "La cuenta atrás me ha hecho sentir una presión excesiva."),
+)
 define preguntas_abiertas = (
     ("mejoras", "¿Qué cambiarías para mejorar la actividad?"),
 )
@@ -44,7 +49,11 @@ label encuesta_posterior:
         $ guardar_encuesta("post", preguntas_experiencia[indice_encuesta][0], respuestas_experiencia[indice_encuesta])
         $ indice_encuesta += 1
     call screen pregunta_abierta(preguntas_abiertas[0][1], 13)
-    $ dificultad_final, comentario_final = _return
+    $ dificultad_final, comentario_final, respuestas_escape = _return
+    $ indice_encuesta = 0
+    while indice_encuesta < len(preguntas_escape):
+        $ guardar_encuesta("post", preguntas_escape[indice_encuesta][0], respuestas_escape[indice_encuesta])
+        $ indice_encuesta += 1
     $ guardar_encuesta("post", "dificultad", dificultad_final)
     $ guardar_encuesta("post", "mejoras", comentario_final)
     $ registro_actual.anotar("fin_encuesta", decision="post")
@@ -72,6 +81,7 @@ screen pregunta_abierta(pregunta, numero):
     modal True
     default respuesta_abierta = ""
     default dificultad = 3
+    default valoracion_escape = [3] * len(preguntas_escape)
     add Solid("#10292ef5")
     frame:
         align (0.5, 0.5)
@@ -79,8 +89,32 @@ screen pregunta_abierta(pregunta, numero):
         padding (34, 30)
         background Solid("#10292e")
         vbox:
-            spacing 20
+            spacing 13
             text "Después del juego · Comentario final" size 24 color "#a6ead5"
+            text "1 Totalmente en desacuerdo · 2 En desacuerdo · 3 Ni de acuerdo ni en desacuerdo · 4 De acuerdo · 5 Totalmente de acuerdo" size 17
+            for fila_escape, item_escape in enumerate(preguntas_escape):
+                hbox:
+                    fixed:
+                        xsize 680
+                        ysize 50
+                        text item_escape[1] xmaximum 665 size 21 yalign 0.5
+                    for valor in range(1, 6):
+                        textbutton str(valor):
+                            id ("escape_%d_%d" % (fila_escape, valor))
+                            xsize 62
+                            ysize 46
+                            yalign 0.5
+                            selected valoracion_escape[fila_escape] == valor
+                            action SetScreenVariable("valoracion_escape", valoracion_escape[:fila_escape] + [valor] + valoracion_escape[fila_escape + 1:])
+                            background Solid("#173b41")
+                            hover_background Solid("#316760")
+                            selected_background Solid("#a6ead5")
+                            text_color "#fff6e5"
+                            text_selected_color "#10292e"
+                            text_size 23
+                            text_xalign 0.5
+                            text_yalign 0.5
+                        null width 6
             text "¿Cómo valorarías la dificultad del juego?" size 24 color "#a6ead5"
             hbox:
                 spacing 12
@@ -96,11 +130,11 @@ screen pregunta_abierta(pregunta, numero):
             text "Respuesta breve opcional · Hasta 500 caracteres" size 22
             frame:
                 xfill True
-                ysize 180
+                ysize 110
                 padding (18, 15)
                 background Solid("#173b41")
                 input value ScreenVariableInputValue("respuesta_abierta") length 500 multiline True size 24
-            textbutton "Continuar" action Return((dificultad, respuesta_abierta.strip())) style "boton"
+            textbutton "Continuar" action Return((dificultad, respuesta_abierta.strip(), list(valoracion_escape))) style "boton"
     key "game_menu" action Show("pausa")
 
 

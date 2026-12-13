@@ -36,6 +36,8 @@ class Registro:
         self.estado = "en_curso"
         self.error = ""
         self.cuenta_atras = None  # reloj_partida.Reloj del modo escape
+        self.inicio_retos = {}  # modo escape: reto -> instante en que se empezó
+        self.duracion_retos = {}  # modo escape: reto -> duración al resolverlo
         self.ruta = os.path.join(carpeta, PREFIJO + self.identificador + ".csv")
         self.anotar("inicio_partida")
 
@@ -53,6 +55,12 @@ class Registro:
         if self.cuenta_atras is not None and self.cuenta_atras.iniciado:
             fila["reloj_restante_s"] = round(self.cuenta_atras.restante(), 1)
         fila.update(datos)
+        # Modo escape: tiempo desde que se empezó el reto de la fila (fijo una vez resuelto).
+        reto_fila = fila["reto"]
+        if reto_fila in self.duracion_retos:
+            fila["tiempo_reto_s"] = self.duracion_retos[reto_fila]
+        elif reto_fila in self.inicio_retos:
+            fila["tiempo_reto_s"] = round(time.monotonic() - self.inicio_retos[reto_fila], 3)
         self.filas.append(fila)
         self.guardar()
 
@@ -78,6 +86,20 @@ class Registro:
             intento=self.intentos[clave], errores_acumulados=self.errores[clave],
             acierto_primera="" if correcta is None else int(correcta and self.intentos[clave] == 1),
         )
+
+    def empezar_reto_libre(self, numero):
+        """Modo escape: el reto empieza la primera vez que se estudia su objeto o zona."""
+        if numero in self.inicio_retos:
+            return
+        self.inicio_retos[numero] = time.monotonic()
+        self.anotar("inicio_reto", reto=numero)
+
+    def terminar_reto_libre(self, numero):
+        """Modo escape: el reto termina al superar la reparación. Su duración queda fija."""
+        if numero not in self.inicio_retos or numero in self.duracion_retos:
+            return
+        self.duracion_retos[numero] = round(time.monotonic() - self.inicio_retos[numero], 3)
+        self.anotar("fin_reto", reto=numero)
 
     def cerrar_reto(self):
         if self.reto:

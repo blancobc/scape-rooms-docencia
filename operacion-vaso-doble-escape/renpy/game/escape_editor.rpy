@@ -68,6 +68,7 @@ init -5 python:
         ultimo_banco[n] = dict(correcta=correcta, casos=casos)
         if correcta:
             retos_resueltos.add(n)
+            registro_actual.terminar_reto_libre(n)
 
     def leer_numero(texto):
         texto = texto.strip().replace("€", "").replace(" ", "").replace(",", ".")
@@ -445,6 +446,7 @@ screen diagnostico(n, aviso, previa=None):
     key "game_menu" action Show("pausa")
 
 label diagnosticar(n):
+    $ registro_actual.empezar_reto_libre(n)
     $ aviso_diagnostico = ""
     $ respuesta_previa = None
     while True:

@@ -15,6 +15,11 @@ testcase default:
     advance until screen "sala"
     pause 0.6
     screenshot "01-cafeteria.png"
+    click id "ver_zonas"
+    pause 0.3
+    screenshot "01b-ver-zonas.png"
+    keysym "z"
+    assert eval (not mostrar_zonas and len(filas_csv(evento="ver_zonas")) == 2)
     click id "zona_papelera"
     advance until screen "sala"
     click id "zona_mostrador"
@@ -38,13 +43,13 @@ testcase default:
     assert eval (pistas_vistas[1] == 2 and reloj.penalizacion == 180)
 
     # Reto 1 · diagnóstico: «Volver», 2 € (error «una_pasada») y 4 €.
-    click "Ticket"
+    click id "inventario_ticket"
     pause 0.3
     screenshot "04-examinar.png"
     click "Estudiar"
     click "Volver"
     assert screen "sala" timeout 2.0
-    click "Ticket"
+    click id "inventario_ticket"
     click "Estudiar"
     type "2"
     click "Comprobar"
@@ -59,7 +64,7 @@ testcase default:
     assert eval (len(filas_csv(reto=1, paso="diagnostico", correcta=1, intento=2)) == 1)
 
     # Reto 2 · diagnóstico en tabla: primero 8,0 cm «Rechazado», después «Las dos».
-    click "Vasos"
+    click id "inventario_vasos"
     click "Estudiar"
     click id "fila_0_1"
     click id "fila_1_1"
@@ -75,7 +80,7 @@ testcase default:
     assert eval (2 in diagnosticos)
 
     # Reto 4 · diagnóstico con hora: 08:00 (error) y 15:35.
-    click "Nota"
+    click id "inventario_nota"
     click "Estudiar"
     type "08:00"
     click "Comprobar"
@@ -126,6 +131,8 @@ testcase default:
     click "Cerrar el editor"
     click "Seguir"
     assert eval (len(filas_csv(reto=1, paso="reparacion", error_tipo="sin_cambios")) == 1)
+    assert eval (len(filas_csv(evento="inicio_reto", reto=1)) == 1 and len(filas_csv(evento="fin_reto", reto=1)) == 1)
+    assert eval (float(filas_csv(evento="fin_reto", reto=1)[0]["tiempo_reto_s"]) > 0)
 
     click id "zona_editor"
     click "Le falta un milímetro"
@@ -231,14 +238,22 @@ testcase default:
     click "Responder encuesta final"
     click "Siguiente"
     click "Siguiente"
+    click id "escape_0_5"
+    click id "escape_1_2"
+    pause 0.3
+    screenshot "17b-encuesta-final.png"
     click "Continuar"
     pause 0.5
     screenshot "18-exportar.png"
+    assert eval (len(filas_csv(evento="encuesta", decision="post.escape_interes", opcion=5)) == 1)
+    assert eval (len(filas_csv(evento="encuesta", decision="post.escape_presion", opcion=2)) == 1)
+    assert eval (len(filas_csv(evento="fin_reto")) == 5)
     assert eval (registro_actual.estado == "completada")
     assert eval (len(filas_csv(evento="reloj_agotado")) == 1)
 
 testcase abandono:
-    run MainMenu(confirm=False)
+    if not screen "main_menu":
+        run MainMenu(confirm=False)
     click "Empezar"
     click "Siguiente"
     advance until screen "sala"

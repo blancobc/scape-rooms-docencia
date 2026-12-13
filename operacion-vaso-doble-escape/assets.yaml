@@ -1,5 +1,7 @@
 # Imágenes del modo escape (DISENO.md, sección 7).
 # Mientras falte un archivo, el juego muestra un marcador provisional.
+# Las marcadas como «provisional» están dibujadas por código con
+# herramientas/dibujar_provisionales.py; se sustituyen sin tocar el juego.
 # Para sustituirlo basta con dejar el PNG en renpy/game/images/ con el nombre indicado.
 # prompt y seed se rellenan al generar cada imagen con ComfyUI.
 
@@ -18,42 +20,49 @@ nuevas:
       banco de pruebas (arriba a la derecha) y candado de cuatro dígitos sobre el
       interruptor de puesta en servicio (abajo a la derecha). Al sustituir el marcador,
       ajustar las coordenadas de ZONAS["panel"] en escape_datos.rpy.
-    estado: pendiente
+    estado: provisional
     prompt: ""
     seed: ""
 
   - archivo: capa-papelera.png
     tamano: 95x135, fondo transparente
     uso: Papelera de la cafetería, en (790, 555). Contiene el ticket.
-    estado: pendiente
+    estado: provisional
     prompt: ""
     seed: ""
 
   - archivo: objeto-llave.png
     tamano: 512x512, fondo transparente
     uso: Inventario. Llave del panel técnico.
-    estado: pendiente
+    estado: provisional
     prompt: ""
     seed: ""
 
   - archivo: objeto-ticket.png
     tamano: 512x512, fondo transparente
     uso: Inventario. Ticket de la máquina con el registro de eventos de la noche (reto 1).
-    estado: pendiente
+    estado: provisional
     prompt: ""
     seed: ""
 
   - archivo: objeto-vasos.png
     tamano: 512x512, fondo transparente
     uso: Inventario. Tres vasos de prueba de 7,9, 8,0 y 8,1 cm marcados con cinta (reto 2).
-    estado: pendiente
+    estado: provisional
     prompt: ""
     seed: ""
 
   - archivo: objeto-nota.png
     tamano: 512x512, fondo transparente
     uso: Inventario. Nota de la encargada con la programación de la revisión (reto 4).
-    estado: pendiente
+    estado: provisional
+    prompt: ""
+    seed: ""
+
+  - archivo: marca-zona.png
+    tamano: 112x112, fondo transparente
+    uso: Marca que late sobre las zonas sin explorar o con algo nuevo.
+    estado: provisional
     prompt: ""
     seed: ""
 

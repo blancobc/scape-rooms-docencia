@@ -46,4 +46,5 @@ label introduccion:
     hide encargada with dissolve
     "Tienes media hora. Explora la cafetería, encuentra lo que necesitas y deja la máquina en servicio antes de que abran las puertas."
     "Si te atascas, puedes llamar a la encargada, pero cada pista te costará tiempo. Cada código erróneo en un candado, también."
+    "Lo que todavía no has mirado tiene una marca que destella. Si no encuentras algo, pulsa «Ver zonas» o la tecla Z."
     return

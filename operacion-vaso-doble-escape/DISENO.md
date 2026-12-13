@@ -1,6 +1,6 @@
 # Operación Vaso Doble · Modo escape (piloto)
 
-**Estado.** En implementación: pasos 1 a 4 del plan hechos (sección 8). Rama `modo-escape` del fork.
+**Estado.** Pasos 1 a 5 del plan hechos (sección 8); imágenes provisionales a la espera de las definitivas. Formato del CSV en el [README](README.md). Rama `modo-escape` del fork.
 **Base.** [Operación Vaso Doble](../operacion-vaso-doble/README.md), Ren'Py 8.6.0. El juego original no se modifica.
 
 ## 1. Motivación
@@ -127,6 +127,8 @@ Después se extrae lo genérico a la skill: `references/escape.md`, plantilla `r
 - El editor muestra el objetivo del reto, los casos del banco antes de probar y, a petición, el material y la conclusión del diagnóstico.
 - Tras un error de diagnóstico se conserva la respuesta para corregirla.
 - Abandono voluntario desde el menú de pausa, con confirmación; la partida queda como `abandonada` en el CSV.
+- Zonas clicables: una marca que late señala lo no explorado y lo que tiene algo nuevo, y «Ver zonas» (tecla Z) las muestra todas; su uso se registra (`ver_zonas`).
+- `tiempo_reto_s` cuenta desde el primer estudio de cada reto (`inicio_reto`) hasta que se supera su reparación (`fin_reto`).
 
 **Para ajustar en el pilotaje**
 

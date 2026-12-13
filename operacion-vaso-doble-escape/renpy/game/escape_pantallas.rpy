@@ -127,15 +127,55 @@ screen reloj_hud():
             background "hud_apertura_fondo"
             add "hud_apertura"
 
+init python:
+    def contorno(ancho, alto, grosor=3, color="#ffcd9a"):
+        """Marco que se dibuja sobre una zona al pasar el ratón."""
+        return Fixed(
+            Transform(Solid(color), xsize=ancho, ysize=grosor),
+            Transform(Solid(color), xsize=ancho, ysize=grosor, ypos=alto - grosor),
+            Transform(Solid(color), xsize=grosor, ysize=alto),
+            Transform(Solid(color), xsize=grosor, ysize=alto, xpos=ancho - grosor),
+            xysize=(ancho, alto),
+        )
+
+    def zona_con_novedad(zona):
+        """Lo no explorado y lo que tiene algo nuevo que hacer lleva una marca que late."""
+        if zona == "editor":
+            return any(n not in retos_resueltos for n in retos_en_editor())
+        if zona == "candado":
+            return not maquina_en_servicio and all(n in retos_resueltos for n in (1, 2, 3, 4))
+        if zona == "rejilla" and maquina_en_servicio:
+            return 5 not in diagnosticos
+        return zona not in zonas_visitadas
+
+    def alternar_zonas():
+        store.mostrar_zonas = not mostrar_zonas
+        anotar_evento("ver_zonas", opcion=int(mostrar_zonas))
+
+image marca_zona = (Transform("images/marca-zona.png", xysize=(72, 72), fit="contain")
+                    if renpy.loadable("images/marca-zona.png") else Text("◉", size=40, color="#ffcd9a"))
+
+transform latido:
+    anchor (0.5, 0.5)
+    alpha 0.7
+    zoom 0.9
+    block:
+        ease 0.8 alpha 1.0 zoom 1.1
+        ease 0.8 alpha 0.7 zoom 0.9
+        repeat
+
 screen sala(nombre):
     for zona, etiqueta, zx, zy, ancho, alto in ZONAS[nombre]:
+        if zona_con_novedad(zona):
+            add "marca_zona" at latido pos (zx + ancho // 2, zy + alto // 2)
         button:
             id ("zona_" + zona)
             xpos zx
             ypos zy
             xysize (ancho, alto)
-            background (Solid("#a6ead533") if mostrar_zonas else None)
-            hover_background Solid("#a6ead555")
+            background (contorno(ancho, alto, 2, "#a6ead5") if mostrar_zonas else None)
+            hover_background Solid("#ffcd9a22")
+            hover_foreground contorno(ancho, alto)
             tooltip etiqueta
             action Return(("zona", zona))
             null
@@ -158,9 +198,7 @@ screen sala(nombre):
             background Solid("#071e22e0")
             text ayuda size 24 substitute False
 
-    if config.developer:
-        text "Z: mostrar zonas" size 16 color "#a6ead5" xalign 0.99 yalign 0.99
-        key "z" action ToggleVariable("mostrar_zonas")
+    key "z" action Function(alternar_zonas)
     key "game_menu" action Show("pausa")
 
 screen barra_superior(nombre):
@@ -169,12 +207,13 @@ screen barra_superior(nombre):
         add Solid("#071e22c8")
         text NOMBRES_SALA[nombre] size 24 color "#a6ead5" xpos 24 yalign 0.5
         hbox:
-            xalign 0.47
+            xalign 0.45
             yalign 0.5
             spacing 8
             for objeto in ORDEN_INVENTARIO:
                 if objeto in inventario:
                     button:
+                        id ("inventario_" + objeto)
                         padding (3, 3)
                         background Solid("#173b41")
                         hover_background Solid("#a6ead5")
@@ -183,14 +222,26 @@ screen barra_superior(nombre):
                         add ("icono " + objeto)
                 else:
                     add Solid("#ffffff14", xysize=(58, 58))
-        textbutton "Llamar a la encargada":
-            action Show("pistas")
-            style "boton"
-            text_size 20
-            padding (16, 9)
+        hbox:
             xalign 1.0
             xoffset -12
             yalign 0.5
+            spacing 10
+            textbutton "Ver zonas":
+                id "ver_zonas"
+                action Function(alternar_zonas)
+                selected mostrar_zonas
+                style "boton"
+                text_size 20
+                padding (16, 9)
+                selected_background Solid("#a6ead5")
+                text_selected_color "#10292e"
+                tooltip "Muestra todo lo que se puede pulsar (tecla Z)"
+            textbutton "Llamar a la encargada":
+                action Show("pistas")
+                style "boton"
+                text_size 20
+                padding (16, 9)
 
 screen examinar(objeto):
     modal True

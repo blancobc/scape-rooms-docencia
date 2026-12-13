@@ -1,6 +1,6 @@
 # Operación Vaso Doble · Modo escape (piloto)
 
-**Estado.** En implementación: pasos 1 a 3 del plan hechos (sección 8). Rama `modo-escape` del fork.
+**Estado.** En implementación: pasos 1 a 4 del plan hechos (sección 8). Rama `modo-escape` del fork.
 **Base.** [Operación Vaso Doble](../operacion-vaso-doble/README.md), Ren'Py 8.6.0. El juego original no se modifica.
 
 ## 1. Motivación
@@ -24,7 +24,7 @@ La encargada te da la llave del panel técnico. Necesita la máquina en servicio
 
 ### Tiempo límite
 
-La cuenta atrás empieza en 30:00 tras la encuesta inicial y se detiene en la final, que queda fuera del límite.
+La cuenta atrás empieza en 30:00 al terminar la presentación y se detiene al reparar el reto 5, de modo que la decisión del aviso (ODS 12) y la encuesta final quedan fuera del límite.
 
 - **Penalizaciones.** Cada pista cuesta tiempo: 1, 2 y 3 minutos según el nivel. Cada código erróneo en un candado resta 30 segundos, para desanimar los intentos al azar. Los errores en el editor de transiciones no penalizan, para no castigar el aprendizaje.
 - **Al llegar a cero, la facultad abre.** La partida no se corta: el jugador termina los retos pendientes en una prórroga con el reloj en rojo. El final narrativo cambia, y el CSV conserva todos los datos de los retos.
@@ -121,6 +121,12 @@ Después se extrae lo genérico a la skill: `references/escape.md`, plantilla `r
 - El diagrama del reto 1 añade `retirarVaso()` de «Vaso validado» a «Esperando vaso», necesaria para representar el truco del vídeo.
 - La pantalla de pistas muestra desde el principio los retos 1 a 4 pendientes, y el 5 tras la puesta en servicio.
 - Candado e interruptor como se describe en la sección 5.
+- Reto 3: el fallo es `after(0 s)` desde «Esperando vaso», como en el diagrama del original; las piezas son el estado de origen y el plazo.
+- Reto 4: se añade el estado «Programado». El fallo es una transición sin evento, que arranca el diagnóstico al guardar; las piezas son «sin evento», `after(8 h)`, `at(08:00)` y `at(mañana 08:00)`.
+- Reto 5: el fallo es la guarda `[depositoLleno]` sobre `comprobarCapacidad()`, como en el original.
+- El editor muestra el objetivo del reto, los casos del banco antes de probar y, a petición, el material y la conclusión del diagnóstico.
+- Tras un error de diagnóstico se conserva la respuesta para corregirla.
+- Abandono voluntario desde el menú de pausa, con confirmación; la partida queda como `abandonada` en el CSV.
 
 **Para ajustar en el pilotaje**
 

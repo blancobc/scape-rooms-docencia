@@ -72,43 +72,10 @@ screen pausa():
         align (0.5, 0.5)
         spacing 15
         textbutton "Continuar" action Hide("pausa") style "boton"
+        if reloj.en_marcha:
+            textbutton "Abandonar la reparación" action Show("confirmar_abandono") style "boton"
         textbutton "Volver al menú" action MainMenu(confirm=False) style "boton"
     key "game_menu" action Hide("pausa")
-
-screen recorrido_devolucion():
-    modal True
-
-    add Solid("#071e22b8")
-    frame:
-        align (0.5, 0.5)
-        xsize 1120
-        padding (34, 30)
-        background Solid("#10292e")
-        vbox:
-            spacing 18
-            text "Recorrido de la devolución" size 35
-            add Transform("images/diagrama-devolucion.png", xysize=(1052, 220), fit="contain") xalign 0.5
-            textbutton "Proponer reparación" action Return() style "boton"
-
-    key "game_menu" action Show("pausa")
-
-screen elegir_abono():
-    modal True
-    add Solid("#071e22b8")
-    frame:
-        align (0.5, 0.5)
-        xsize 1120
-        padding (36, 32)
-        background Solid("#10292e")
-        vbox:
-            spacing 18
-            text "¿En qué transición dejarías el abono?" size 33
-            add Transform("images/diagrama-devolucion.png", xysize=(1048, 185), fit="contain") xalign 0.5
-            text "Deja un solo abono. Comprueba qué pasaría si el vaso cae al depósito o si se retira antes." size 24
-            textbutton "Al abrir la compuerta · iniciarDevolucion()" action Return("inicio") style "boton"
-            textbutton "Al reconocer el vaso · validarVaso()" action Return("validacion") style "boton"
-            textbutton "Al recoger el vaso · confirmarRecogida()" action Return("caida") style "boton"
-    key "game_menu" action Show("pausa")
 
 screen pantalla_maquina(mensaje, detalle=None, tam_detalle=29):
     vbox:

@@ -42,8 +42,6 @@ init python:
         if reloj.comprobar_agotado():
             anotar_evento("reloj_agotado")
 
-default final_pendiente = False
-
 label explorar:
     $ sala_mostrada = None
     while True:
@@ -61,8 +59,8 @@ label explorar:
             call expression ("zona_" + valor)
         elif tipo == "reto":
             call expression ("reto_%d" % valor)
-        if final_pendiente:
-            jump final_provisional
+        if 5 in retos_resueltos:
+            jump cierre
 
 label mostrar_sala(transicion=False):
     if sala_actual == "cafeteria":
@@ -226,61 +224,33 @@ label puesta_en_servicio:
     "Merece la pena mirar el depósito por la rejilla."
     return
 
-# Retos. El 1 está implementado (escape_reto1.rpy); el resto son marcadores hasta el paso 4.
+# Retos: diagnóstico al estudiar el objeto o la zona; reparación en el editor del panel.
 
 label reto_1:
-    if 1 in retos_resueltos:
-        "Ya has reparado el abono. El banco de pruebas lo marca en verde."
-    elif 1 in diagnosticos:
-        "Ya sabes qué falla: la máquina abona en más de una transición. La reparación se hace en el editor del panel técnico."
-    else:
-        call diagnosticar(1)
+    call estudiar_reto(1)
     return
 
 label reto_2:
-    call reto_provisional(2)
+    call estudiar_reto(2)
     return
 
 label reto_3:
-    call reto_provisional(3)
+    call estudiar_reto(3)
     return
 
 label reto_4:
-    call reto_provisional(4)
+    call estudiar_reto(4)
     return
 
 label reto_5:
-    call reto_provisional(5)
+    call estudiar_reto(5)
     return
 
-label reto_provisional(numero):
-    call screen reto_provisional(numero)
-    if _return:
-        $ diagnosticos.add(numero)
-        $ retos_resueltos.add(numero)
-        $ anotar_evento("prueba_resuelto", reto=numero)
-        if numero == 5:
-            $ final_pendiente = True
-    return
-
-# Final provisional: los tres finales y la decisión del ODS llegan en el paso 4.
-
-label final_provisional:
-    $ reloj.detener()
-    $ tipo_final = "a_tiempo" if reloj.restante() > 0 else "prorroga"
-    hide screen reloj_hud
-    hide screen pantalla_maquina
-    scene fondo_cafeteria with dissolve
-    show encargada hablando at junto_mostrador with dissolve
-    if tipo_final == "a_tiempo":
-        encargada "¡Y antes de las ocho! Un vaso, un euro, y el depósito avisando cuando se llena. Así da gusto abrir."
+label estudiar_reto(numero):
+    if numero in retos_resueltos:
+        "Ya está reparado. El banco de pruebas lo marca en verde."
+    elif numero in diagnosticos:
+        "Ya sabes qué falla. La reparación se hace en el editor del panel técnico."
     else:
-        encargada "Hemos abierto con la máquina a medias, pero ya funciona. La cola casi ni se ha enterado."
-    $ anotar_evento("final", opcion=tipo_final)
-    call screen tarjeta("Final provisional", "Operación Vaso Doble · Modo escape", "Los finales definitivos y la decisión del aviso (ODS 12) llegan en el paso 4.", "Responder encuesta final")
-    $ registro_actual.cerrar_reto()
-    $ registro_actual.anotar("fin_juego")
-    call encuesta_posterior
-    $ registro_actual.terminar()
-    call screen exportar_registro
+        call diagnosticar(numero)
     return

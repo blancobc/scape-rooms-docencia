@@ -1,8 +1,9 @@
-# Recorrido automático del modo escape.
+# Recorridos automáticos del modo escape.
 # Ejecutar desde la carpeta del SDK, pasando la carpeta del proyecto (la que contiene game/):
 #   ./renpy.sh ~/Claude_Workspace/GitHub/scape-rooms-docencia/operacion-vaso-doble-escape/renpy test --overwrite-screenshots
 # Las capturas se guardan en tests/screenshots/ (ignorado por git).
-# Los retos 2 a 5 todavía usan los botones de prueba del modo desarrollador.
+# «default» juega la partida completa, con errores previstos, y acaba en la prórroga.
+# «abandono» empieza otra partida y la abandona desde el menú de pausa.
 
 init python:
     def filas_csv(**filtro):
@@ -36,7 +37,7 @@ testcase default:
     click "Colgar"
     assert eval (pistas_vistas[1] == 2 and reloj.penalizacion == 180)
 
-    # Reto 1 · diagnóstico: primero 2 € (error «una_pasada») y después 4 €.
+    # Reto 1 · diagnóstico: «Volver», 2 € (error «una_pasada») y 4 €.
     click "Ticket"
     pause 0.3
     screenshot "04-examinar.png"
@@ -48,64 +49,136 @@ testcase default:
     type "2"
     click "Comprobar"
     pause 0.4
-    screenshot "05-diagnostico-error.png"
+    screenshot "05-diagnostico-1.png"
     keysym "K_BACKSPACE"
     type "4"
     click "Comprobar"
     advance until screen "tarjeta"
     click "Seguir"
-    assert eval (1 in diagnosticos)
     assert eval (len(filas_csv(reto=1, paso="diagnostico", error_tipo="una_pasada", correcta=0)) == 1)
     assert eval (len(filas_csv(reto=1, paso="diagnostico", correcta=1, intento=2)) == 1)
 
-    # Reto 3 (provisional) desde la pantalla de la máquina.
+    # Reto 2 · diagnóstico en tabla: primero 8,0 cm «Rechazado», después «Las dos».
+    click "Vasos"
+    click "Estudiar"
+    click id "fila_0_1"
+    click id "fila_1_1"
+    click id "fila_2_0"
+    click "Comprobar"
+    pause 0.4
+    screenshot "06-diagnostico-2.png"
+    click id "fila_1_2"
+    click "Comprobar"
+    advance until screen "tarjeta"
+    click "Seguir"
+    assert eval (len(filas_csv(reto=2, paso="diagnostico", error_tipo="limite_rechazado")) == 1)
+    assert eval (2 in diagnosticos)
+
+    # Reto 4 · diagnóstico con hora: 08:00 (error) y 15:35.
+    click "Nota"
+    click "Estudiar"
+    type "08:00"
+    click "Comprobar"
+    pause 0.4
+    screenshot "07-diagnostico-4.png"
+    keysym "K_BACKSPACE" repeat 5
+    type "15:35"
+    click "Comprobar"
+    advance until screen "tarjeta"
+    click "Seguir"
+    assert eval (len(filas_csv(reto=4, paso="diagnostico", error_tipo="after_como_hora")) == 1)
+
+    # Reto 3 · diagnóstico desde la pantalla de la máquina.
     click id "zona_maquina"
     pause 0.6
-    screenshot "06-maquina.png"
+    screenshot "08-maquina.png"
     click id "zona_pantalla"
-    advance until screen "reto_provisional"
-    click "Marcar como resuelto"
+    advance until screen "diagnostico"
+    type "6"
+    click "Comprobar"
+    advance until screen "tarjeta"
+    click "Seguir"
+    assert eval (diagnosticos == {1, 2, 3, 4})
 
-    # Reto 1 · reparación: el diagrama tal cual falla; quitando el abono de validarVaso() pasa.
+    # Panel: «Cerrar» en la lista del editor y reparación de los retos 1 a 4.
     click id "zona_cerradura"
     advance until screen "sala"
-    pause 0.6
-    screenshot "07-panel.png"
     click id "zona_editor"
     click "Cerrar"
     assert screen "sala" timeout 2.0
     assert eval (not renpy.get_screen("editor_transiciones"))
+
     click id "zona_editor"
     click "Un vaso, dos euros"
+    pause 0.3
+    screenshot "08b-editor-inicial.png"
+    click "Ver el material"
+    pause 0.3
+    screenshot "08c-material.png"
+    click "Volver al editor"
+    assert eval (not renpy.get_screen("material_reto"))
     click "Probar en el banco de pruebas"
-    pause 0.4
-    screenshot "08-banco-rojo.png"
     assert eval (not ultimo_banco[1]["correcta"])
     click id "transicion_t2"
-    pause 0.3
-    screenshot "08b-piezas.png"
     click id "pieza_t2_accion_0"
     click "Probar en el banco de pruebas"
-    pause 0.4
-    screenshot "09-banco-verde.png"
     assert eval (1 in retos_resueltos)
+    click "Cerrar el editor"
+    click "Seguir"
     assert eval (len(filas_csv(reto=1, paso="reparacion", error_tipo="sin_cambios")) == 1)
-    assert eval (len(filas_csv(reto=1, paso="reparacion", correcta=1, intento=2, acierto_primera=0)) == 1)
+
+    click id "zona_editor"
+    click "Le falta un milímetro"
+    click "Probar en el banco de pruebas"
+    pause 0.4
+    screenshot "09-editor-2-rojo.png"
+    click id "transicion_tr"
+    click id "pieza_tr_operador_2"
+    click "Probar en el banco de pruebas"
+    pause 0.4
+    screenshot "10-editor-2-verde.png"
+    assert eval (2 in retos_resueltos)
+    click "Cerrar el editor"
+    click "Seguir"
+
+    click id "zona_editor"
+    click "Cinco segundos"
+    click id "transicion_t3"
+    click id "pieza_t3_origen_0"
+    click "Probar en el banco de pruebas"
+    pause 0.4
+    screenshot "11-editor-3-origen.png"
+    assert eval (len(filas_csv(reto=3, paso="reparacion", error_tipo="origen_desde_disponible")) == 1)
+    click id "pieza_t3_origen_1"
+    click id "pieza_t3_plazo_2"
+    click "Probar en el banco de pruebas"
+    assert eval (3 in retos_resueltos)
+    click "Cerrar el editor"
+    click "Seguir"
+
+    click id "zona_editor"
+    click "Revisión programada"
+    click id "transicion_t2"
+    click id "pieza_t2_evento_1"
+    click "Probar en el banco de pruebas"
+    pause 0.4
+    screenshot "12-editor-4-after.png"
+    click id "pieza_t2_evento_3"
+    click "Probar en el banco de pruebas"
+    assert eval (4 in retos_resueltos)
     click "Cerrar el editor"
     click "Seguir"
     click id "zona_banco"
     pause 0.3
-    screenshot "10-tablero-banco.png"
+    screenshot "13-tablero-banco.png"
     click "Cerrar"
 
-    # Candado: un código erróneo (−30 s); con 1258 se abre, pero faltan los retos 2 y 4.
+    # Candado: «Cerrar», un código erróneo (−30 s) y 1258. El interruptor ya funciona.
     click id "zona_candado"
     click "Cerrar"
     assert screen "sala" timeout 2.0
     click id "zona_candado"
     click "Probar el código"
-    pause 0.5
-    screenshot "11-candado-error.png"
     assert eval (reloj.penalizacion == 210)
     click id "subir_0"
     click id "subir_1" repeat 2
@@ -113,34 +186,72 @@ testcase default:
     click id "bajar_3" repeat 2
     click "Probar el código"
     advance until screen "sala"
-    assert eval (candado_abierto and not maquina_en_servicio)
-
-    # Retos 2 y 4 (provisionales) desde el inventario; el interruptor ya funciona.
-    click "Vasos"
-    click "Estudiar"
-    click "Marcar como resuelto"
-    click "Nota"
-    click "Estudiar"
-    click "Marcar como resuelto"
-    click id "zona_candado"
-    advance until screen "sala"
     assert eval maquina_en_servicio
-    pause 0.6
-    screenshot "12-en-servicio.png"
 
-    # Reto 5 con el reloj agotado: prórroga y final.
+    # Reto 5 con el reloj agotado: prórroga.
     $ reloj.penalizar(1800)
-    pause 0.5
     click id "zona_rejilla"
-    advance until screen "reto_provisional"
+    advance until screen "diagnostico"
+    type "07:58:10"
+    click "Comprobar"
+    pause 0.6
+    screenshot "14-diagnostico-5.png"
+    keysym "K_BACKSPACE" repeat 8
+    type "07:58:40"
+    click "Comprobar"
+    advance until screen "tarjeta"
+    click "Seguir"
+    assert eval (len(filas_csv(reto=5, paso="diagnostico", error_tipo="guarda_como_cambio")) == 1)
+    click id "zona_cerradura"
+    advance until screen "sala"
+    click id "zona_editor"
+    click "Todavía cabe uno más"
+    click id "transicion_t1"
+    click id "pieza_t1_evento_1"
+    click "Probar en el banco de pruebas"
+    pause 0.4
+    screenshot "15-editor-5-verde.png"
+    click "Cerrar el editor"
+    click "Seguir"
+
+    # Aviso preventivo (ODS 12) y final en la prórroga.
+    advance until screen "configurar_aviso"
+    click "Configurar el aviso"
+    click "Solo al llenarse"
+    click "Cambiar configuración"
+    click "Al 80"
+    pause 0.3
+    screenshot "16-ods.png"
+    click "Mantener configuración"
+    advance until screen "tarjeta"
+    pause 0.3
+    screenshot "17-final.png"
+    assert eval (len(filas_csv(evento="final", opcion="prorroga")) == 1)
+    assert eval (len(filas_csv(paso="ods", decision="aviso_preventivo")) == 2)
+    click "Responder encuesta final"
+    click "Siguiente"
+    click "Siguiente"
+    click "Continuar"
     pause 0.5
-    screenshot "13-prorroga.png"
-    click "Marcar como resuelto"
+    screenshot "18-exportar.png"
+    assert eval (registro_actual.estado == "completada")
+    assert eval (len(filas_csv(evento="reloj_agotado")) == 1)
+
+testcase abandono:
+    run MainMenu(confirm=False)
+    click "Empezar"
+    click "Siguiente"
+    advance until screen "sala"
+    keysym "game_menu"
+    click "Abandonar la reparación"
+    pause 0.3
+    screenshot "20-abandono.png"
+    click "Sí, abandonar"
     advance until screen "tarjeta"
     click "Responder encuesta final"
     click "Siguiente"
     click "Siguiente"
     click "Continuar"
     pause 0.5
-    screenshot "14-exportar.png"
-    assert eval (registro_actual.estado == "completada")
+    assert eval (registro_actual.estado == "abandonada")
+    assert eval (len(filas_csv(evento="final", opcion="abandono")) == 1)

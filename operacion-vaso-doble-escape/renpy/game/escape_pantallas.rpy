@@ -53,11 +53,20 @@ init -10 python:
                         color="#ff8f80", bold=True, outlines=[(2, "#071e22", 0, 0)]), 0.1
         return Null(), 0.2
 
+    def aviso_apertura_activo():
+        return reloj.instante_agotado is not None and reloj.segundos_desde(reloj.instante_agotado) < 8
+
     def hud_apertura(st, at):
-        if reloj.instante_agotado is not None and reloj.segundos_desde(reloj.instante_agotado) < 8:
+        if aviso_apertura_activo():
             return Text("08:00 · La facultad ha abierto. Termina la reparación en la prórroga.",
-                        size=24, color="#ff8f80", outlines=[(3, "#071e22", 0, 0)]), 0.2
+                        size=24, color="#ff8f80"), 0.2
         return Null(), 0.2
+
+    def hud_apertura_fondo(st, at):
+        return (Solid("#071e22") if aviso_apertura_activo() else Null()), 0.2
+
+    def hud_apertura_borde(st, at):
+        return (Solid("#ff8f80") if aviso_apertura_activo() else Null()), 0.2
 
 image fondo_cafeteria = fondo("cafeteria-sin-vasos.png", "cafeteria.png", alternativa=Solid("#203030"))
 image fondo_maquina_cerrada = fondo("maquina-cerrada.png", alternativa=Solid("#203030"))
@@ -68,6 +77,8 @@ image capa_papelera = imagen_o_marcador("capa-papelera.png", "Papelera", 95, 135
 image hud_reloj = DynamicDisplayable(hud_reloj)
 image hud_penalizacion = DynamicDisplayable(hud_penalizacion)
 image hud_apertura = DynamicDisplayable(hud_apertura)
+image hud_apertura_fondo = DynamicDisplayable(hud_apertura_fondo)
+image hud_apertura_borde = DynamicDisplayable(hud_apertura_borde)
 
 init 600 python:
     for _id, _datos in OBJETOS.items():
@@ -106,7 +117,15 @@ screen reloj_hud():
         background Solid("#071e22e6")
         add "hud_reloj" xalign 0.5 yalign 0.5
     add "hud_penalizacion" xpos 1262 xanchor 1.0 ypos 72
-    add "hud_apertura" xalign 0.5 ypos 76
+    frame:
+        xalign 0.5
+        ypos 72
+        padding (2, 2)
+        background "hud_apertura_borde"
+        frame:
+            padding (18, 6)
+            background "hud_apertura_fondo"
+            add "hud_apertura"
 
 screen sala(nombre):
     for zona, etiqueta, zx, zy, ancho, alto in ZONAS[nombre]:
@@ -282,23 +301,4 @@ screen candado(codigo, aviso):
                 spacing 16
                 textbutton "Probar el código" action Return(codigo_de(digitos)) style "boton"
                 textbutton "Cerrar" action Return(False) style "boton"
-    key "game_menu" action Show("pausa")
-
-# Sustituye a cada reto hasta que se implemente (pasos 3 y 4 del plan).
-screen reto_provisional(numero):
-    modal True
-    add Solid("#071e22b8")
-    frame:
-        align (0.5, 0.5)
-        xmaximum 720
-        padding (38, 32)
-        background Solid("#10292e")
-        vbox:
-            spacing 19
-            text ("Reto %d · provisional" % numero) color "#a6ead5" size 22
-            text RETOS[numero] size 36
-            text ("La mecánica de este reto llega en el paso %d del plan. De momento solo comprueba que el objeto o la zona lo desbloquean." % (3 if numero == 1 else 4)) size 24
-            if config.developer:
-                textbutton "Marcar como resuelto (prueba)" action Return(True) style "boton"
-            textbutton "Volver" action Return(False) style "boton"
     key "game_menu" action Show("pausa")

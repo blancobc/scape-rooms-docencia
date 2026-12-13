@@ -55,6 +55,7 @@ init python:
             ),
         ],
         clasificar=clasificar_reto1,
+        objetivo="Un vaso, un euro: abonar 1 € solo cuando el vaso cae al depósito, y nada si se retira o no se mete.",
         resumen="El abono está solo en la transición que confirma que el vaso ha caído al depósito: un vaso, un euro.",
         diagnostico=dict(
             diagrama_titulo="Diagrama instalado anoche",
@@ -80,6 +81,7 @@ init python:
                 "todos_eventos": "No todos los eventos abonan dinero. Solo suman las transiciones que llevan / abonar(1 €).",
             },
             retro_otro="No coincide. Recorre el ticket evento a evento sobre el diagrama y suma 1 € cada vez que se dispare una transición con / abonar(1 €).",
-            explicacion="La máquina abonó 4 €: 1 € en cada una de las tres validaciones y otro al confirmar la recogida, por un solo vaso. Ahora repara el diagrama en el editor de transiciones del panel técnico.",
+            conclusion="La máquina abonó 4 €: 1 € en cada una de las tres validaciones y otro al confirmar la recogida, por un solo vaso.",
+            siguiente="Ahora repara el diagrama en el editor de transiciones del panel técnico.",
         ),
     )

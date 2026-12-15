@@ -1,0 +1,90 @@
+:: StoryTitle
+Título de la novela visual
+
+
+:: StoryData
+{
+  "ifid": "REEMPLAZAR-POR-UUID-V4-EN-MAYUSCULAS",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Inicio",
+  "zoom": 1
+}
+
+
+:: ConceptosClave [meta] {"position":"0,0","size":"100,100"}
+c01: Primer concepto clave
+c02: Segundo concepto clave
+c03: Tercer concepto clave
+
+
+:: StoryInit [meta] {"position":"150,0","size":"100,100"}
+<<set $vistos to []>>
+<<set $aciertos to 0>>
+
+
+:: Inicio {"position":"0,300","size":"100,100"}
+Presentación: quiénes son los personajes, dónde están y qué problema cotidiano tienen.
+El problema necesita los tres conceptos para resolverse.
+[[Empezar|Hub]]
+
+
+:: Hub [hub] {"position":"300,300","size":"100,100"}
+Lugar central (p. ej. la cafetería de la facultad). ¿A dónde vas?
+<<if not $vistos.includes("c01")>>[[Ir a la zona 1|C01_Escena]]<</if>>
+<<if not $vistos.includes("c02")>>[[Ir a la zona 2|C02_Escena]]<</if>>
+<<if not $vistos.includes("c03")>>[[Ir a la zona 3|C03_Escena]]<</if>>
+<<if $vistos.includesAll("c01","c02","c03")>>[[Reunir a todos|Puerta]]<</if>>
+
+
+:: C01_Escena [c:c01] {"position":"600,150","size":"100,100"}
+<<run $vistos.pushUnique("c01")>>
+Situación de la historia que necesita el concepto 1. Explicación (si el modo es adquisición).
+[[Continuar|C01_P1]]
+
+
+:: C01_P1 [pregunta c:c01] {"position":"750,150","size":"100,100"}
+Pregunta situada sobre el concepto 1.
+[[Respuesta correcta (correcta)|Hub][$aciertos++]]
+[[Distractor basado en error frecuente|Hub]]
+[[Otro distractor|Hub]]
+
+
+:: C02_Escena [c:c02] {"position":"600,300","size":"100,100"}
+<<run $vistos.pushUnique("c02")>>
+Situación de la historia que necesita el concepto 2.
+[[Continuar|C02_P1]]
+
+
+:: C02_P1 [pregunta c:c02] {"position":"750,300","size":"100,100"}
+Pregunta situada sobre el concepto 2.
+[[Respuesta correcta (correcta)|Hub][$aciertos++]]
+[[Distractor|Hub]]
+[[Otro distractor|Hub]]
+
+
+:: C03_Escena [c:c03 ods] {"position":"600,450","size":"100,100"}
+<<run $vistos.pushUnique("c03")>>
+Situación que necesita el concepto 3 y donde aparece el vínculo con el ODS.
+[[Continuar|C03_P1]]
+
+
+:: C03_P1 [pregunta c:c03] {"position":"750,450","size":"100,100"}
+Pregunta situada sobre el concepto 3.
+[[Respuesta correcta (correcta)|Hub][$aciertos++]]
+[[Distractor|Hub]]
+[[Otro distractor|Hub]]
+
+
+:: Puerta [gate req:c01 req:c02 req:c03] {"position":"300,600","size":"100,100"}
+Con todo lo aprendido, el grupo resuelve el problema principal. Elección narrativa final:
+[[Celebrarlo en la fiesta de la facultad|Final_Fiesta]]
+[[Contárselo a todo el mundo en redes|Final_Redes]]
+
+
+:: Final_Fiesta [final] {"position":"600,600","size":"100,100"}
+Final A (tono distinto, mismo contenido). Has acertado $aciertos preguntas.
+
+
+:: Final_Redes [final] {"position":"600,750","size":"100,100"}
+Final B (tono distinto, mismo contenido). Has acertado $aciertos preguntas.

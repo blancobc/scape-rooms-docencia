@@ -1,0 +1,213 @@
+{
+ "estilo": "anime/manga visual novel style, clean lineart, cel shading, soft pastel colors with vivid accents",
+ "estilo_tags": "anime coloring, clean lineart, cel shading, pastel colors, vivid accents",
+ "imagenes": [
+  {
+   "archivo": "bg comisaria.png",
+   "tipo": "fondo",
+   "prompt": "police station",
+   "tags": "no humans, scenery, indoors, police station office, police department, desks with computers and case files, large cork board with pinned photos, map and red string, police caps on desk, holding cell bars in background, window blinds, filing cabinets",
+   "negativo_extra": "school, classroom"
+  },
+  {
+   "archivo": "bg sala interrogatorio.png",
+   "tipo": "fondo",
+   "prompt": "interrogation room",
+   "tags": "no humans, scenery, indoors, small police interrogation room, bare concrete grey walls, one metal table in the center, two chairs facing each other, big dark one-way mirror on the wall, single hanging lamp over the table, no windows, dark, gloomy, security camera in corner",
+   "negativo_extra": "classroom, school desks, windows, many chairs, prison bars"
+  },
+  {
+   "archivo": "bg hospital pasillo.png",
+   "tipo": "fondo",
+   "prompt": "hospital corridor",
+   "tags": "no humans, scenery, indoors, hospital corridor, clean white and light green walls, handrails, patient room doors, nurse station counter, empty wheelchair, bright fluorescent lights, polished floor"
+  },
+  {
+   "archivo": "bg habitacion hospital.png",
+   "tipo": "fondo",
+   "prompt": "hospital room",
+   "tags": "no humans, scenery, indoors, hospital room, hospital bed with white sheets, heart monitor, IV drip stand, curtain, window with daylight, bedside table with flowers, visitor chair"
+  },
+  {
+   "archivo": "bg consulta medica.png",
+   "tipo": "fondo",
+   "prompt": "doctor office",
+   "tags": "no humans, scenery, indoors, doctor office, clinic consultation room, desk with computer, examination table with paper sheet, anatomy poster, blood pressure monitor on wall, cabinet, bright"
+  },
+  {
+   "archivo": "bg cabina telefono.png",
+   "tipo": "fondo",
+   "prompt": "phone booth at night",
+   "tags": "no humans, scenery, outdoors, night, sidewalk, one single classic red telephone box in the foreground, glass panels, telephone inside, glowing light inside the booth, street lamp, wet pavement reflections, european street, closed shops",
+   "negativo_extra": "japanese text, kanji, katakana, text, multiple booths"
+  },
+  {
+   "archivo": "bg parque.png",
+   "tipo": "fondo",
+   "prompt": "city park",
+   "tags": "no humans, scenery, outdoors, city park, gravel path, wooden benches, big trees, small pond with ducks, flower beds, lamp posts, city buildings in background, blue sky, sunny"
+  },
+  {
+   "archivo": "bg calle comercial.png",
+   "tipo": "fondo",
+   "prompt": "shopping street",
+   "tags": "no humans, scenery, outdoors, pedestrian shopping street, european city, shop fronts with awnings, signs, balconies, cobblestone, potted plants, daytime, blue sky",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg callejon noche.png",
+   "tipo": "fondo",
+   "prompt": "back alley at night",
+   "tags": "no humans, scenery, outdoors, narrow back alley at night, european city, old brick walls, metal fire escape stairs, trash bins, single wall lamp over a back door, puddles, moonlight, blue shadows, mysterious",
+   "negativo_extra": "japanese text, kanji, katakana, text, neon signs, chinese characters"
+  },
+  {
+   "archivo": "bg plaza ciudad.png",
+   "tipo": "fondo",
+   "prompt": "town square",
+   "tags": "no humans, scenery, outdoors, european town square, plaza, stone fountain in center, old buildings with arcades, cafe terrace with tables and umbrellas, town hall with clock, pigeons, sunny day",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg estacion tren.png",
+   "tipo": "fondo",
+   "prompt": "train station",
+   "tags": "no humans, scenery, train station, railway platform, modern passenger train stopped at the platform, railway tracks, overhead catenary, large arched glass roof, departure board, platform clock, benches, daylight",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg metro.png",
+   "tipo": "fondo",
+   "prompt": "subway platform",
+   "tags": "no humans, scenery, indoors, underground subway station platform, tiled walls, metro map on wall, bench, yellow safety line, tunnel, fluorescent lights",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg parada autobus.png",
+   "tipo": "fondo",
+   "prompt": "bus stop",
+   "tags": "no humans, scenery, outdoors, bus stop shelter with bench and advertising panel, city street, crosswalk, traffic lights, trees, apartment buildings, cloudy morning",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg supermercado.png",
+   "tipo": "fondo",
+   "prompt": "supermarket",
+   "tags": "no humans, scenery, indoors, supermarket aisle, shelves full of colorful products, fruit and vegetable stand, shopping cart, price tags, bright lights",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg mercado.png",
+   "tipo": "fondo",
+   "prompt": "food market",
+   "tags": "no humans, scenery, indoors, traditional covered food market, market stalls with fruit, vegetables, fish and bread, wooden crates, hanging lamps, iron and glass roof",
+   "negativo_extra": "japanese text, kanji"
+  },
+  {
+   "archivo": "bg restaurante.png",
+   "tipo": "fondo",
+   "prompt": "restaurant dining room",
+   "tags": "no humans, scenery, indoors, cozy restaurant dining room, tables with white tablecloths, wine glasses, candles, wooden floor, bar counter, warm evening light, plants"
+  },
+  {
+   "archivo": "bg cocina restaurante.png",
+   "tipo": "fondo",
+   "prompt": "professional kitchen",
+   "tags": "no humans, scenery, indoors, professional restaurant kitchen, stainless steel counters, stoves with pots and pans, hanging utensils, extractor hood, order tickets, bright light"
+  },
+  {
+   "archivo": "bg oficina.png",
+   "tipo": "fondo",
+   "prompt": "open-plan office",
+   "tags": "no humans, scenery, indoors, modern open plan office, desks with monitors, office chairs, large windows with city skyline view, plants, whiteboard, daylight"
+  },
+  {
+   "archivo": "bg sala reuniones.png",
+   "tipo": "fondo",
+   "prompt": "meeting room",
+   "tags": "no humans, scenery, indoors, small corporate meeting room, one single oval conference table, eight office chairs around it, glass wall partition, large wall-mounted tv screen showing charts, whiteboard, coffee cups, laptop, modern office",
+   "negativo_extra": "classroom, rows of desks, school"
+  },
+  {
+   "archivo": "bg plato television.png",
+   "tipo": "fondo",
+   "prompt": "TV news studio",
+   "tags": "no humans, scenery, indoors, television news studio, news desk, big screens, studio lights, cameras on tripods, blue and white set design"
+  },
+  {
+   "archivo": "bg sala juicio.png",
+   "tipo": "fondo",
+   "prompt": "courtroom",
+   "tags": "no humans, scenery, indoors, courtroom, raised judge bench with gavel, wooden panels, witness stand, lawyer tables, public benches, flag, scales of justice emblem",
+   "negativo_extra": "church, altar"
+  },
+  {
+   "archivo": "bg taller mecanico.png",
+   "tipo": "fondo",
+   "prompt": "car repair garage",
+   "tags": "no humans, scenery, indoors, car repair garage, car on hydraulic lift, tool wall, red toolbox, tires, oil stains on floor, open garage door, daylight"
+  },
+  {
+   "archivo": "bg invernadero.png",
+   "tipo": "fondo",
+   "prompt": "greenhouse",
+   "tags": "no humans, scenery, indoors, greenhouse, glass roof, rows of potted plants and flowers, seedlings on wooden tables, watering can, hanging plants, sunlight"
+  },
+  {
+   "archivo": "bg obra.png",
+   "tipo": "fondo",
+   "prompt": "construction site",
+   "tags": "no humans, scenery, outdoors, construction site, building under construction with scaffolding, tower crane, concrete mixer, steel beams, safety fence, site office container, blue sky"
+  },
+  {
+   "archivo": "bg polideportivo.png",
+   "tipo": "fondo",
+   "prompt": "sports hall",
+   "tags": "no humans, scenery, indoors, sports hall, gymnasium, wooden court floor with lines, basketball hoop, bleachers, balls in a cart, high windows"
+  },
+  {
+   "archivo": "bg sala servidores.png",
+   "tipo": "fondo",
+   "prompt": "server room",
+   "tags": "no humans, scenery, indoors, data center, server room, rows of server racks with blinking lights, cables, raised floor, cool blue light, monitor on a desk"
+  },
+  {
+   "archivo": "bg laboratorio quimica.png",
+   "tipo": "fondo",
+   "prompt": "chemistry lab",
+   "tags": "no humans, scenery, indoors, research laboratory, chemistry lab, lab benches, glassware, flasks and test tubes, microscope, fume hood, shelves with reagent bottles, white walls, bright"
+  },
+  {
+   "archivo": "bg aula colegio.png",
+   "tipo": "fondo",
+   "prompt": "school classroom",
+   "tags": "no humans, scenery, indoors, primary school classroom, small desks and chairs in rows, green chalkboard, children drawings on wall, world map, bookshelves, windows, daylight",
+   "negativo_extra": "japanese text, kanji, school lockers"
+  },
+  {
+   "archivo": "bg salon casa.png",
+   "tipo": "fondo",
+   "prompt": "living room",
+   "tags": "no humans, scenery, indoors, apartment living room, sofa with cushions, coffee table, television, bookshelf, rug, plants, window, afternoon light"
+  },
+  {
+   "archivo": "bg cocina casa.png",
+   "tipo": "fondo",
+   "prompt": "home kitchen",
+   "tags": "no humans, scenery, indoors, home kitchen, kitchen counter, fridge with magnets, small dining table with chairs, window, plants, morning light"
+  },
+  {
+   "archivo": "bg azotea.png",
+   "tipo": "fondo",
+   "prompt": "rooftop at sunset",
+   "tags": "no humans, scenery, outdoors, building rooftop terrace, railing, water tank, city skyline, sunset, orange and purple sky"
+  },
+  {
+   "archivo": "bg paseo maritimo.png",
+   "tipo": "fondo",
+   "prompt": "seaside promenade",
+   "tags": "no humans, scenery, outdoors, seaside promenade, ocean horizon, wide sandy beach, waves, white railing along the promenade, palm trees, benches, street lamps, seagulls, sunny, blue sky",
+   "negativo_extra": "pool, canal, river"
+  }
+ ]
+}

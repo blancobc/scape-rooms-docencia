@@ -1,0 +1,195 @@
+{
+  "estilo": "anime/manga visual novel style, clean lineart, cel shading, soft pastel colors with vivid accents",
+  "estilo_tags": "anime coloring, clean lineart, cel shading, pastel colors, vivid accents",
+  "imagenes": [
+    {
+      "archivo": "carmen normal.png",
+      "tipo": "sprite",
+      "personaje": "carmen",
+      "categoria": "prehistoria",
+      "prompt": "50-year-old woman archaeologist, excavation director",
+      "tags": "1girl, solo, mature female, middle-aged woman, 55 years old, wrinkles, crow's feet, nasolabial folds, short grey bob hair, tanned skin, sunglasses on head, khaki field vest, many pockets, beige shirt, rolled up sleeves, holding small trowel, cowboy shot, waist up, head fully visible, gentle smile, looking at viewer, open eyes",
+      "negativo_extra": "bird, crow, animal"
+    },
+    {
+      "archivo": "carmen explicando.png",
+      "tipo": "sprite",
+      "personaje": "carmen",
+      "categoria": "prehistoria",
+      "prompt": "explaining",
+      "tags": "1girl, solo, mature female, middle-aged woman, 55 years old, wrinkles, crow's feet, nasolabial folds, short grey bob hair, tanned skin, sunglasses on head, khaki field vest, many pockets, beige shirt, rolled up sleeves, holding small trowel, cowboy shot, waist up, head fully visible, explaining, talking, open mouth, open eyes, index finger raised",
+      "negativo_extra": "bird, crow, animal"
+    },
+    {
+      "archivo": "carmen sonriente.png",
+      "tipo": "sprite",
+      "personaje": "carmen",
+      "categoria": "prehistoria",
+      "prompt": "warm smile",
+      "tags": "1girl, solo, mature female, middle-aged woman, 55 years old, wrinkles, crow's feet, nasolabial folds, short grey bob hair, tanned skin, sunglasses on head, khaki field vest, many pockets, beige shirt, rolled up sleeves, holding small trowel, cowboy shot, waist up, head fully visible, happy, big warm smile, open eyes",
+      "negativo_extra": "bird, crow, animal"
+    },
+    {
+      "archivo": "carmen pensativa.png",
+      "tipo": "sprite",
+      "personaje": "carmen",
+      "categoria": "prehistoria",
+      "prompt": "thinking",
+      "tags": "1girl, solo, mature female, middle-aged woman, 55 years old, wrinkles, crow's feet, nasolabial folds, short grey bob hair, tanned skin, sunglasses on head, khaki field vest, many pockets, beige shirt, rolled up sleeves, holding small trowel, cowboy shot, waist up, head fully visible, thinking, hand on own chin, looking up, closed mouth",
+      "negativo_extra": "bird, crow, animal"
+    },
+    {
+      "archivo": "carmen sorprendida.png",
+      "tipo": "sprite",
+      "personaje": "carmen",
+      "categoria": "prehistoria",
+      "prompt": "surprised",
+      "tags": "1girl, solo, mature female, middle-aged woman, 55 years old, wrinkles, crow's feet, nasolabial folds, short grey bob hair, tanned skin, sunglasses on head, khaki field vest, many pockets, beige shirt, rolled up sleeves, holding small trowel, cowboy shot, waist up, head fully visible, surprised, wide eyes, open mouth, eyebrows raised",
+      "negativo_extra": "bird, crow, animal"
+    },
+    {
+      "archivo": "nerea normal.png",
+      "tipo": "sprite",
+      "personaje": "nerea",
+      "categoria": "prehistoria",
+      "prompt": "21-year-old archaeology student on field practice",
+      "tags": "1girl, solo, adult, 21 years old, olive skin, short wavy brown hair, red bandana headband, white t-shirt, dirt stains, denim overalls, work gloves, holding brush, cowboy shot, waist up, head fully visible, friendly smile, looking at viewer, open eyes"
+    },
+    {
+      "archivo": "nerea contenta.png",
+      "tipo": "sprite",
+      "personaje": "nerea",
+      "categoria": "prehistoria",
+      "prompt": "excited",
+      "tags": "1girl, solo, adult, 21 years old, olive skin, short wavy brown hair, red bandana headband, white t-shirt, dirt stains, denim overalls, work gloves, holding brush, cowboy shot, waist up, head fully visible, excited, big smile, open mouth, sparkling eyes"
+    },
+    {
+      "archivo": "nerea concentrada.png",
+      "tipo": "sprite",
+      "personaje": "nerea",
+      "categoria": "prehistoria",
+      "prompt": "focused",
+      "tags": "1girl, solo, adult, 21 years old, olive skin, short wavy brown hair, red bandana headband, white t-shirt, dirt stains, denim overalls, work gloves, holding brush, cowboy shot, waist up, head fully visible, focused, serious, determined, closed mouth, open eyes"
+    },
+    {
+      "archivo": "nerea preocupada.png",
+      "tipo": "sprite",
+      "personaje": "nerea",
+      "categoria": "prehistoria",
+      "prompt": "worried",
+      "tags": "1girl, solo, adult, 21 years old, olive skin, short wavy brown hair, red bandana headband, white t-shirt, dirt stains, denim overalls, work gloves, holding brush, cowboy shot, waist up, head fully visible, worried, frown, sweatdrop, open eyes"
+    },
+    {
+      "archivo": "nerea sorprendida.png",
+      "tipo": "sprite",
+      "personaje": "nerea",
+      "categoria": "prehistoria",
+      "prompt": "surprised",
+      "tags": "1girl, solo, adult, 21 years old, olive skin, short wavy brown hair, red bandana headband, white t-shirt, dirt stains, denim overalls, work gloves, holding brush, cowboy shot, waist up, head fully visible, surprised, wide eyes, open mouth"
+    },
+    {
+      "archivo": "bg cafeteria.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "university cafeteria",
+      "tags": "no humans, scenery, indoors, cafe, university cafeteria, service counter, espresso machine, menu board, pastries display case, bar stools, small round tables, large windows, morning light",
+      "negativo_extra": "classroom, blackboard, lockers"
+    },
+    {
+      "archivo": "bg salon actos.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "assembly hall",
+      "tags": "no humans, scenery, indoors, auditorium, assembly hall, rows of red seats, stage with lectern, projection screen, stage lights"
+    },
+    {
+      "archivo": "bg biblioteca.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "university library",
+      "tags": "no humans, scenery, indoors, university library, tall bookshelves, reading tables with desk lamps, warm light, quiet"
+    },
+    {
+      "archivo": "bg aula magistral.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "lecture hall",
+      "tags": "no humans, scenery, indoors, lecture hall, tiered seating, amphitheater classroom, long desks, blackboard, projector screen, daylight"
+    },
+    {
+      "archivo": "bg pasillo facultad.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "faculty hallway",
+      "tags": "no humans, scenery, indoors, university corridor, wide hallway, classroom doors with number plates, cork notice board with posters, wooden benches, large windows, plants, modern building",
+      "negativo_extra": "lockers, school lockers, shoe lockers"
+    },
+    {
+      "archivo": "bg despacho tutoria.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "professor office",
+      "tags": "no humans, scenery, indoors, professor office, desk with papers and computer, bookshelves full of books, window, two chairs"
+    },
+    {
+      "archivo": "bg campus jardines.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "campus gardens",
+      "tags": "no humans, scenery, outdoors, university campus, green lawn, trees, modern faculty buildings, benches, blue sky, sunny day"
+    },
+    {
+      "archivo": "bg residencia.png",
+      "tipo": "fondo",
+      "categoria": "universidad",
+      "prompt": "student dorm room",
+      "tags": "no humans, scenery, indoors, student dorm room, bed, desk with laptop, posters on wall, window, cozy, evening light"
+    },
+    {
+      "archivo": "bg yacimiento excavacion.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "archaeological excavation",
+      "tags": "no humans, scenery, outdoors, archaeological dig, excavation trench, brown soil, dirt, square excavation pits, measuring strings grid, stone wall foundations in the ground, wheelbarrow, buckets, sieves, shovels, tarp shade, green hills, sunny",
+      "negativo_extra": "water, pool, grass inside pits, castle"
+    },
+    {
+      "archivo": "bg laboratorio arqueologia.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "archaeology lab",
+      "tags": "no humans, scenery, indoors, archaeology laboratory, large table with broken pottery sherds, ancient bones, skull, stone tools, labeled plastic bags, magnifying lamp, brushes, shelves with cardboard boxes, bright",
+      "negativo_extra": "test tubes, chemistry, flasks"
+    },
+    {
+      "archivo": "bg museo prehistoria.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "prehistory museum",
+      "tags": "no humans, scenery, indoors, museum gallery, glass display cases, ancient pottery, stone tools, bronze axes, spotlights, dark walls"
+    },
+    {
+      "archivo": "bg dolmen.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "dolmen",
+      "tags": "no humans, scenery, outdoors, dolmen, megalithic tomb, three upright stones supporting one huge flat horizontal capstone, stone chamber underneath, portal tomb, green meadow, rolling hills, cloudy sky",
+      "negativo_extra": "stonehenge, standing stones, menhir, stone circle, castle"
+    },
+    {
+      "archivo": "bg castro hierro.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "iron age hillfort",
+      "tags": "no humans, scenery, outdoors, archaeological ruins, iron age hillfort, many circular stone house foundations, low round dry stone walls, ruined roundhouses without roofs, defensive stone rampart, grassy hilltop, mountains, sea in distance",
+      "negativo_extra": "castle, tower, medieval, battlements, palace, roof, building"
+    },
+    {
+      "archivo": "bg poblado neolitico.png",
+      "tipo": "fondo",
+      "categoria": "prehistoria",
+      "prompt": "neolithic village reconstruction",
+      "tags": "no humans, scenery, outdoors, neolithic village, wooden huts with thatched roofs, wattle and daub walls, wheat field, wooden fence, smoke, morning"
+    }
+  ]
+}

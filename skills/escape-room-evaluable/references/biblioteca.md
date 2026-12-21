@@ -1,0 +1,62 @@
+# Biblioteca de imágenes
+
+Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-biblioteca`, que no hace falta para usarlas.
+
+**Estado (21/12/2026):** la biblioteca está vacía y el resto de esta skill, sin escribir. Cuando se diseñe, este documento será su referencia para las imágenes.
+
+## Archivos
+
+```
+assets/biblioteca/
+  catalogo.yaml     registro: qué hay y cómo se coloca
+  LICENCIA.md       origen de las imágenes y texto para los créditos
+  salas/            sala-<id>.webp y capa-<id>.webp
+  objetos/          objeto-<id>.webp y detalle-<id>.webp
+  personajes/       <personaje>-<expresion>.webp
+```
+
+## `catalogo.yaml`
+
+```yaml
+version: 1
+assets:
+  cafeteria:
+    archivo: salas/sala-cafeteria.webp
+    tipo: sala
+    uso: Cafetería de la facultad.
+    tamano: [1536, 864]
+    zonas:
+      - {id: maquina, etiqueta: Máquina de devolución, x: 905, y: 145, ancho: 205, alto: 495}
+    procedencia: {modelo: …, semilla: …, lote: …, posicion: …, prompt: …}
+  papelera:
+    archivo: salas/capa-papelera.webp
+    tipo: capa
+    uso: Papelera del centro.
+    tamano: [114, 162]
+    sala: cafeteria
+    posicion: {x: 790, y: 555, ancho: 95, alto: 135}
+    procedencia: {…}
+```
+
+- **Coordenadas:** `zonas` y `posicion` están en píxeles del juego, a 1280 × 720.
+- **`tamano`:** píxeles reales del archivo. En salas y capas es 1,2 veces lo que se ve.
+- **`procedencia`:** datos para repetir la imagen. El juego no los necesita.
+- **`version`:** cambia solo si cambia el formato.
+
+## Cómo se muestra cada tipo
+
+| Tipo | En el juego |
+|---|---|
+| `sala` | A pantalla completa, 1280 × 720. Es la versión **sin** sus capas |
+| `capa` | En su `posicion`, con ese ancho y alto. Se muestra mientras el objeto sigue en la sala |
+| `objeto` | A 52 px en el inventario y a 300 px al examinarlo |
+| `detalle` | Soporte en blanco, hasta 600 px de alto. El texto lo escribe Ren'Py encima |
+| `personaje` | Dentro de una caja de 660 × 610, abajo a la izquierda. Todas las expresiones comparten tamaño y postura |
+
+## Reglas para quien diseña un juego
+
+- Las zonas de una sala se pueden recortar o quitar, pero no inventar sobre algo que no se ve.
+- Cada zona mide al menos 70 × 70 px y no se solapa con otra.
+- La franja superior (y < 64) la ocupan el inventario y el reloj; en la inferior (y > 640) aparecen la ayuda y el botón de volver.
+- Una pista nunca depende solo del color.
+- Al publicar, declara el uso de IA con el texto de `LICENCIA.md`.

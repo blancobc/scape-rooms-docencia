@@ -1,0 +1,136 @@
+# Fase 1: kit de la cafetería de Operación Vaso Doble y la encargada.
+# Cómo se usa: references/produccion.md. Los textos en inglés son lo que recibe el modelo;
+# el cierre de estilo de cada tipo lo añade generar.py (se ve con --simular).
+
+trabajo: ~/IA/escape-assets/fase-1     # originales y hojas de revisión, fuera del repositorio
+
+assets:
+
+  # --- Sala principal ---------------------------------------------------------
+  - id: cafeteria
+    tipo: sala
+    uso: Cafetería de la facultad, a las 07:30 y sin público.
+    contenido: >-
+      A bright modern university cafeteria in the early morning, wide view.
+      On the left, a wooden service counter with a coffee machine.
+      In the center background, large windows with a green campus outside.
+      On the right, standing against the wall, a tall dark green cup return machine with one large round opening
+      and a small dark screen above it.
+      To the right of the machine, a small wooden side table with a tray full of white paper cups.
+      In the center of the floor, standing alone, one metal waste bin with a crumpled paper sticking out of it.
+      On the back left, two empty wooden tables with chairs.
+      The floor in front is clear and empty.
+    # Las zonas se rellenan después de elegir la imagen (revisar.py zonas). Coordenadas de 1280 × 720.
+    # Hacen falta: maquina, bandeja, mostrador, mesas y papelera, los nombres que usa el piloto.
+    zonas: []
+
+  - id: bandeja-vasos
+    tipo: capa
+    sala: cafeteria
+    uso: Vasos de la bandeja. Desaparecen cuando el jugador coge los de prueba.
+    cambio: Remove all the white paper cups from the tray on the side table, leaving the tray empty
+
+  - id: papelera
+    tipo: capa
+    sala: cafeteria
+    uso: Papelera del centro. Contiene el ticket.
+    cambio: Remove the metal waste bin and its shadow, leaving only the clean floor
+
+  # --- Vistas cercanas --------------------------------------------------------
+  # Parten de la cafetería para que la máquina sea la misma. Si no se parece, quitar «de».
+  - id: maquina-cerrada
+    tipo: sala
+    de: cafeteria
+    uso: Frontal de la máquina fuera de servicio, con la compuerta cerrada.
+    contenido: >-
+      Close-up front view of the same dark green cup return machine from the reference image, filling most of the frame,
+      in the same cafeteria. In the center, one large round metal opening closed by a dark metal shutter.
+      Above it, a blank dark screen that is turned off.
+      On the right side of the machine, a small brass keyhole on a side panel, and below it a ventilation grille.
+    zonas: []       # pantalla, compuerta, cerradura y rejilla
+
+  - id: maquina-abierta
+    tipo: sala
+    de: maquina-cerrada
+    uso: Frontal de la máquina en servicio, con la compuerta abierta.
+    cambio: >-
+      Open the metal shutter of the large round opening, so that the empty dark interior is visible,
+      and turn on the blank screen with a soft plain mint green light
+    zonas: []       # las mismas que maquina-cerrada
+
+  - id: panel-tecnico
+    tipo: sala
+    uso: Interior del panel técnico, con sitio para el editor, el banco de pruebas y el candado.
+    contenido: >-
+      Close-up front view of the inside of an open technical panel of a dark green machine, seen straight on.
+      On the left, one very large blank dark screen with a metal frame.
+      On the upper right, one smaller blank dark screen with a row of five small round lights below it.
+      On the lower right, a closed metal cover with yellow and black warning stripes around it and a small steel padlock.
+      A few colored cables between the parts.
+    zonas: []       # editor, banco y candado
+
+  # --- Personaje --------------------------------------------------------------
+  - id: encargada-neutra
+    tipo: personaje
+    uso: Encargada de la cafetería. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A woman about 50 years old, the manager of a university cafeteria.
+      Short straight black bob hair with a single grey streak at the front, thin round glasses, brown eyes,
+      light wrinkles around the eyes and the mouth.
+      Mustard yellow t-shirt with rolled up sleeves and a plain dark green apron. No earrings, clean skin.
+
+  - id: encargada-contenta
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada contenta.
+    cambio: "Change only her facial expression: she now smiles warmly and happy"
+
+  - id: encargada-preocupada
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada preocupada.
+    cambio: "Change only her facial expression: she now looks worried, with raised inner eyebrows and a slightly open mouth"
+
+  - id: encargada-pensativa
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada pensativa.
+    cambio: "Change only her facial expression: she now looks thoughtful, looking up to one side, with her mouth closed"
+
+  # --- Objetos de inventario --------------------------------------------------
+  - id: llave
+    tipo: objeto
+    uso: Inventario. Llave del panel técnico.
+    contenido: >-
+      One antique golden key, with a simple round ring as the head, a short thick shaft and two large teeth
+      on one side of the end.
+
+  - id: ticket
+    tipo: objeto
+    uso: Inventario. Ticket con el registro de eventos de la noche (reto 1).
+    contenido: >-
+      One long blank cream colored paper receipt, slightly curled, wide and thick, with a zigzag cut at the bottom edge.
+
+  - id: vasos
+    tipo: objeto
+    uso: Inventario. Tres vasos de prueba de 7,9, 8,0 y 8,1 cm (reto 2).
+    contenido: >-
+      One compact group of three white paper cups standing side by side and touching each other, seen from the front.
+      Each cup has a wide band of colored tape around it: one yellow, one blue and one red.
+    colocacion: The group stands upright
+
+  - id: nota
+    tipo: objeto
+    uso: Inventario. Nota de la encargada con la programación de la revisión (reto 4).
+    contenido: One blank square yellow sticky note with one corner folded, large and thick.
+
+  # --- Primeros planos en blanco: el texto lo escribe Ren'Py ------------------
+  - id: ticket-blanco
+    tipo: detalle
+    uso: Ticket para leer.
+    contenido: One long blank cream colored paper receipt, flat, tall and narrow, with a zigzag cut at the bottom edge.
+
+  - id: nota-blanca
+    tipo: detalle
+    uso: Nota para leer.
+    contenido: One blank square yellow sticky note, flat, with a small piece of tape at the top.

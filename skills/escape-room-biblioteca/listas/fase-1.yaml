@@ -22,9 +22,13 @@ assets:
       In the center of the floor, standing alone, one metal waste bin with a crumpled paper sticking out of it.
       On the back left, two empty wooden tables with chairs.
       The floor in front is clear and empty.
-    # Las zonas se rellenan después de elegir la imagen (revisar.py zonas). Coordenadas de 1280 × 720.
-    # Hacen falta: maquina, bandeja, mostrador, mesas y papelera, los nombres que usa el piloto.
-    zonas: []
+    # Coordenadas de 1280 × 720. Nombres de zona: los que usa el piloto.
+    zonas:
+      - {id: maquina, etiqueta: Máquina de devolución, x: 785, y: 160, ancho: 222, alto: 470}
+      - {id: bandeja, etiqueta: Bandeja de vasos, x: 1015, y: 360, ancho: 255, alto: 110}
+      - {id: mostrador, etiqueta: Mostrador, x: 0, y: 190, ancho: 270, alto: 380}
+      - {id: mesas, etiqueta: Mesas, x: 300, y: 390, ancho: 215, alto: 160}
+      - {id: papelera, etiqueta: Papelera, x: 570, y: 440, ancho: 110, alto: 200}
 
   - id: bandeja-vasos
     tipo: capa
@@ -61,7 +65,11 @@ assets:
     conservar: >-
       same green machine, same dark screen, same brass keyhole plate, same windows, same trees and building outside,
       same wall, same positions, same framing, same camera angle, same colors and same drawing style
-    zonas: []       # pantalla, compuerta, cerradura y rejilla
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 765, y: 150, ancho: 215, alto: 205}
+      - {id: compuerta, etiqueta: Compuerta, x: 790, y: 445, ancho: 160, alto: 190}
+      - {id: cerradura, etiqueta: Cerradura del panel, x: 1000, y: 385, ancho: 100, alto: 100}
+      - {id: rejilla, etiqueta: Rejilla del depósito, x: 1000, y: 490, ancho: 115, alto: 100}
 
   - id: maquina-abierta
     tipo: sala
@@ -74,7 +82,11 @@ assets:
     conservar: >-
       same machine, same keyhole, same ventilation grille at the bottom, same white daylight in the windows, same furniture,
       same positions, same camera angle, same colors and same drawing style
-    zonas: []       # las mismas que maquina-cerrada
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 765, y: 150, ancho: 215, alto: 205}
+      - {id: compuerta, etiqueta: Compuerta, x: 790, y: 445, ancho: 160, alto: 190}
+      - {id: cerradura, etiqueta: Cerradura del panel, x: 1000, y: 385, ancho: 100, alto: 100}
+      - {id: rejilla, etiqueta: Rejilla del depósito, x: 1000, y: 490, ancho: 115, alto: 100}
 
   - id: panel-tecnico
     tipo: sala
@@ -85,7 +97,10 @@ assets:
       On the upper right, one smaller blank dark screen with a row of five small round lights below it.
       On the lower right, a closed metal cover with yellow and black warning stripes around it and a small steel padlock.
       A few colored cables between the parts.
-    zonas: []       # editor, banco y candado
+    zonas:
+      - {id: editor, etiqueta: Editor de transiciones, x: 95, y: 85, ancho: 525, alto: 515}
+      - {id: banco, etiqueta: Banco de pruebas, x: 715, y: 75, ancho: 410, alto: 250}
+      - {id: candado, etiqueta: Candado de puesta en servicio, x: 720, y: 375, ancho: 405, alto: 262}
 
   # --- Personaje --------------------------------------------------------------
   - id: encargada-neutra

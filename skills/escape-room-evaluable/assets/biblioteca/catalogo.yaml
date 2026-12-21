@@ -1,4 +1,510 @@
 # Registro de la biblioteca. Lo escribe la skill escape-room-biblioteca: no lo edites a mano.
 # Formato: references/biblioteca.md.
 version: 1
-assets: {}
+assets:
+  cafeteria:
+    archivo: salas/sala-cafeteria.webp
+    tipo: sala
+    uso: Cafetería de la facultad, a las 07:30 y sin público.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: maquina
+      etiqueta: Máquina de devolución
+      x: 785
+      y: 160
+      ancho: 222
+      alto: 470
+    - id: bandeja
+      etiqueta: Bandeja de vasos
+      x: 1015
+      y: 360
+      ancho: 255
+      alto: 110
+    - id: mostrador
+      etiqueta: Mostrador
+      x: 0
+      y: 190
+      ancho: 270
+      alto: 380
+    - id: mesas
+      etiqueta: Mesas
+      x: 300
+      y: 390
+      ancho: 215
+      alto: 160
+    - id: papelera
+      etiqueta: Papelera
+      x: 570
+      y: 440
+      ancho: 110
+      alto: 200
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 525170595
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel background illustration. A bright modern university cafeteria in the early morning,
+        wide view. On the left, a wooden service counter with a coffee machine. In the center background, large
+        windows with a green campus outside. On the right, standing against the wall, a dark green cup return machine,
+        about as tall as a person, with plenty of empty wall above it. The front of the machine has a small blank
+        dark screen built into its upper part and one large round opening below the screen. The machine is turned
+        off, with no lights and no buttons. On the side panel of the machine, one brass keyhole plate. To the right
+        of the machine, a small wooden side table with a tray full of white paper cups. In the center of the floor,
+        standing alone, one metal waste bin with a crumpled paper sticking out of it. On the back left, two empty
+        wooden tables with chairs. The floor in front is clear and empty. Empty scene, no people. Every object is
+        clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight,
+        slightly muted colors. No text, no letters, no logos.
+      original: cafeteria-06.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 464561014
+        lote: 2
+        posicion: 1
+        prompt: 'Remove the small white sticker from the top left corner of the green machine, leaving plain green
+          metal, and remove the black cable on the floor behind the legs of the side table, leaving the clean wall
+          skirting and floor. Keep everything else exactly the same: same room, same objects, same positions, same
+          camera angle, same colors and same drawing style.'
+        original: cafeteria-11.png
+        pegado: entera
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1751240296
+        lote: 2
+        posicion: 2
+        prompt: 'In the background dining area by the window, there are four wooden chairs. Remove the rightmost
+          of these four chairs, showing the window and the white wall behind it. Keep everything else exactly the
+          same: same service counter, same metal waste bin, same green machine, same small table with the tray of
+          paper cups, same positions, same camera angle, same colors and same drawing style.'
+        original: cafeteria-20.png
+        pegado: solo la zona cambiada
+        zona:
+        - 587
+        - 462
+        - 58
+        - 190
+  bandeja-vasos:
+    archivo: salas/capa-bandeja-vasos.webp
+    tipo: capa
+    uso: Vasos de la bandeja. Desaparecen cuando el jugador coge los de prueba.
+    tamano:
+    - 324
+    - 150
+    sala: cafeteria
+    posicion:
+      x: 1010
+      y: 355
+      ancho: 270
+      alto: 125
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1095193105
+      lote: 2
+      posicion: 1
+      prompt: 'Remove all the white paper cups from the tray on the side table, leaving the tray empty. Keep everything
+        else exactly the same: same room, same objects, same positions, same camera angle, same colors and same
+        drawing style.'
+      original: bandeja-vasos-01.png
+      de: cafeteria
+      pegado: solo la zona cambiada
+      zona:
+      - 1240
+      - 425
+      - 290
+      - 122
+  papelera:
+    archivo: salas/capa-papelera.webp
+    tipo: capa
+    uso: Papelera del centro. Contiene el ticket.
+    tamano:
+    - 222
+    - 354
+    sala: cafeteria
+    posicion:
+      x: 550
+      y: 425
+      ancho: 185
+      alto: 295
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 851774444
+      lote: 2
+      posicion: 1
+      prompt: 'Remove the metal waste bin and its shadow, leaving only the clean floor. Keep everything else exactly
+        the same: same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: papelera-01.png
+      de: cafeteria
+      pegado: solo la zona cambiada
+      zona:
+      - 650
+      - 515
+      - 230
+      - 349
+  maquina-cerrada:
+    archivo: salas/sala-maquina-cerrada.webp
+    tipo: sala
+    uso: Frontal de la máquina fuera de servicio, con la compuerta cerrada.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 765
+      y: 150
+      ancho: 215
+      alto: 205
+    - id: compuerta
+      etiqueta: Compuerta
+      x: 790
+      y: 445
+      ancho: 160
+      alto: 190
+    - id: cerradura
+      etiqueta: Cerradura del panel
+      x: 1000
+      y: 385
+      ancho: 100
+      alto: 100
+    - id: rejilla
+      etiqueta: Rejilla del depósito
+      x: 1000
+      y: 490
+      ancho: 115
+      alto: 100
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1631490696
+      lote: 2
+      posicion: 2
+      prompt: 'Redraw this image with crisp clean dark outlines and sharp details. The round hole in the lower half
+        of the green machine is now covered by a closed round grey metal lid that fills the whole circle, with one
+        horizontal seam across its middle. The rectangular screen in the upper half stays a smooth plain black glass,
+        turned off. On the green angled side panel, directly below the brass keyhole plate, there is now one dark
+        ventilation grille. Remove the corner of the wooden table at the bottom right. Keep everything else exactly
+        the same: same green machine, same dark screen, same brass keyhole plate, same windows, same trees and building
+        outside, same wall, same positions, same framing, same camera angle, same colors and same drawing style.'
+      original: maquina-cerrada-16.png
+      de: maquina-encuadre
+      pegado: entera
+  maquina-abierta:
+    archivo: salas/sala-maquina-abierta.webp
+    tipo: sala
+    uso: Frontal de la máquina en servicio, con la compuerta abierta.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 765
+      y: 150
+      ancho: 215
+      alto: 205
+    - id: compuerta
+      etiqueta: Compuerta
+      x: 790
+      y: 445
+      ancho: 160
+      alto: 190
+    - id: cerradura
+      etiqueta: Cerradura del panel
+      x: 1000
+      y: 385
+      ancho: 100
+      alto: 100
+    - id: rejilla
+      etiqueta: Rejilla del depósito
+      x: 1000
+      y: 490
+      ancho: 115
+      alto: 100
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 218103691
+      lote: 2
+      posicion: 1
+      prompt: 'Remove the round grey metal lid from the round hole of the green machine: the hole is now open, showing
+        deep, empty, smooth black darkness inside the same round frame. The blank screen of the machine now glows
+        with a soft plain mint green light. Keep everything else exactly the same: same machine, same keyhole, same
+        ventilation grille at the bottom, same white daylight in the windows, same furniture, same positions, same
+        camera angle, same colors and same drawing style.'
+      original: maquina-abierta-09.png
+      de: maquina-cerrada
+      pegado: solo la zona cambiada
+      zona:
+      - 860
+      - 200
+      - 560
+      - 500
+  panel-tecnico:
+    archivo: salas/sala-panel-tecnico.webp
+    tipo: sala
+    uso: Interior del panel técnico, con sitio para el editor, el banco de pruebas y el candado.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: editor
+      etiqueta: Editor de transiciones
+      x: 95
+      y: 85
+      ancho: 525
+      alto: 515
+    - id: banco
+      etiqueta: Banco de pruebas
+      x: 715
+      y: 75
+      ancho: 410
+      alto: 250
+    - id: candado
+      etiqueta: Candado de puesta en servicio
+      x: 720
+      y: 375
+      ancho: 405
+      alto: 262
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 196551504
+      lote: 4
+      posicion: 1
+      prompt: Anime visual novel background illustration. Close-up front view of the inside of an open technical
+        panel of a dark green machine, seen straight on. On the left, one very large blank dark screen with a metal
+        frame. On the upper right, one smaller blank dark screen with a row of five small round lights below it.
+        On the lower right, a closed metal cover with yellow and black warning stripes around it and a small steel
+        padlock. A few colored cables between the parts. Empty scene, no people. Every object is clearly separated
+        from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted
+        colors. No text, no letters, no logos.
+      original: panel-tecnico-01.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 845185726
+        lote: 2
+        posicion: 2
+        prompt: 'Remove the small steel padlock from the grey metal cover at the lower right, leaving a smooth plain
+          grey metal surface there. Keep everything else exactly the same: same room, same objects, same positions,
+          same camera angle, same colors and same drawing style.'
+        original: panel-tecnico-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1080
+        - 555
+        - 130
+        - 150
+  encargada-neutra:
+    archivo: personajes/encargada-neutra.webp
+    tipo: personaje
+    uso: Encargada de la cafetería. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1790466011
+      lote: 2
+      posicion: 1
+      prompt: Anime visual novel character illustration of one adult. A woman about 50 years old, the manager of
+        a university cafeteria. Short straight black bob hair with a single grey streak at the front, thin round
+        glasses, brown eyes, a few fine smile lines at the corners of the eyes, smooth matte skin. Mustard yellow
+        t-shirt with rolled up sleeves and a plain dark green apron. No earrings, clean skin. Waist-up portrait,
+        facing the viewer, arms relaxed at the sides, calm relaxed face, eyebrows level, mouth closed. Head, hair
+        and both arms fully inside the frame. Clean dark outlines, cel shading, slightly muted colors. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, no text, no logos.
+      original: encargada-neutra-07.png
+  encargada-contenta:
+    archivo: personajes/encargada-contenta.webp
+    tipo: personaje
+    uso: Encargada contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 479762209
+      lote: 2
+      posicion: 1
+      prompt: 'Change only her facial expression: she now smiles warmly and happy. Keep everything else exactly
+        the same: same person, same age, same wrinkles, same hair, same clothes, same pose, same framing, same drawing
+        style and same flat background color.'
+      original: encargada-contenta-01.png
+      de: encargada-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 230
+      - 120
+      - 370
+      - 330
+  encargada-preocupada:
+    archivo: personajes/encargada-preocupada.webp
+    tipo: personaje
+    uso: Encargada preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1804337724
+      lote: 2
+      posicion: 1
+      prompt: 'Change only her facial expression: she now looks a little worried and concerned, with a gentle frown,
+        mouth closed. Keep everything else exactly the same: same person, same age, same wrinkles, same hair, same
+        clothes, same pose, same framing, same drawing style and same flat background color.'
+      original: encargada-preocupada-03.png
+      de: encargada-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 230
+      - 120
+      - 370
+      - 330
+  encargada-pensativa:
+    archivo: personajes/encargada-pensativa.webp
+    tipo: personaje
+    uso: Encargada pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1420883484
+      lote: 2
+      posicion: 2
+      prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+        glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same person,
+        same age, same wrinkles, same hair, same clothes, same pose, same framing, same drawing style and same flat
+        background color.'
+      original: encargada-pensativa-04.png
+      de: encargada-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 230
+      - 120
+      - 370
+      - 330
+  llave:
+    archivo: objetos/objeto-llave.webp
+    tipo: objeto
+    uso: Inventario. Llave del panel técnico.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1398377887
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One antique golden key, with a simple round
+        ring as the head, a short thick shaft and two large teeth on one side of the end. It lies diagonally, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: llave-02.png
+  ticket:
+    archivo: objetos/objeto-ticket.webp
+    tipo: objeto
+    uso: Inventario. Ticket con el registro de eventos de la noche (reto 1).
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 335975465
+      lote: 2
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One long blank cream colored paper receipt,
+        slightly curled, wide and thick, with a zigzag cut at the bottom edge. It lies diagonally, fully visible,
+        and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small
+        size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
+        else in the image, no text, no letters.
+      original: ticket-02.png
+  vasos:
+    archivo: objetos/objeto-vasos.webp
+    tipo: objeto
+    uso: Inventario. Tres vasos de prueba de 7,9, 8,0 y 8,1 cm (reto 2).
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 810000578
+      lote: 2
+      posicion: 1
+      prompt: 'Anime style illustration of a single game inventory item. One compact group of three white paper
+        cups standing side by side and touching each other, seen from the front. Each cup has a wide band of colored
+        tape around it: one yellow, one blue and one red. The group stands upright, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.'
+      original: vasos-01.png
+  nota:
+    archivo: objetos/objeto-nota.webp
+    tipo: objeto
+    uso: Inventario. Nota de la encargada con la programación de la revisión (reto 4).
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1629651533
+      lote: 2
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One blank square yellow sticky note with
+        one corner folded, large and thick. It lies diagonally, fully visible, and fills most of the square frame.
+        Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid
+        bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: nota-03.png
+  ticket-blanco:
+    archivo: objetos/detalle-ticket-blanco.webp
+    tipo: detalle
+    uso: Ticket para leer.
+    tamano:
+    - 440
+    - 875
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 34772113
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration, close-up view from directly above. One long blank cream colored paper receipt,
+        flat, tall and narrow, with a zigzag cut at the bottom edge. Fully visible, upright, and fills most of the
+        square frame. The surface is completely blank, with no text, no letters and no lines. Clean dark outlines,
+        cel shading. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image.
+      original: ticket-blanco-04.png
+  nota-blanca:
+    archivo: objetos/detalle-nota-blanca.webp
+    tipo: detalle
+    uso: Nota para leer.
+    tamano:
+    - 574
+    - 627
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1709243121
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration, close-up view from directly above. One blank square yellow sticky note,
+        flat, with a small piece of tape at the top. Fully visible, upright, and fills most of the square frame.
+        The surface is completely blank, with no text, no letters and no lines. Clean dark outlines, cel shading.
+        Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else
+        in the image.
+      original: nota-blanca-01.png

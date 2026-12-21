@@ -55,4 +55,5 @@ Hacen falta el mismo flujo, texto, tamaño, semilla **y lote**: la imagen es la 
 | Rechaza la petición con `value_not_in_list` | Falta un modelo o tiene otro nombre |
 | PyTorch no ve la GPU (AMD) | Falta el grupo `render`, o no se ha cerrado la sesión |
 | Sin memoria o el escritorio va a tirones | `python main.py --reserve-vram 3` |
+| Se cierra con «Memory access fault by GPU» y `Fatal Python error: Aborted` | Fallo esporádico de ROCm: pasó tres veces en la fase 1, con lotes de 4 y de 2, y también con `--reserve-vram 3`. Vuelve a abrirlo y repite la orden. Si se hace frecuente, revisa la versión de ROCm o del controlador |
 | Imagen negra o distorsionada | Volver a la versión de PyTorch anotada arriba |

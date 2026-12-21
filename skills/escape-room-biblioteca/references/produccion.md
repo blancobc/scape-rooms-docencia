@@ -49,18 +49,23 @@ $PY validar.py                             # 5. sin errores
 |---|---|
 | `elegir.py` no encuentra ningún cambio | El modelo no ha hecho caso. Otro candidato, o un texto más concreto |
 | Pega de más o de menos | `--zona X Y ANCHO ALTO`, en píxeles de la imagen generada; `--entera` como último recurso |
-| Avisa de desplazamiento o cambio excesivo | Otro candidato: ese ha redibujado la escena |
-| Quedan restos de color al recortar | `fondo: verde` o `fondo: blanco` en la lista, y volver a generar |
+| Un retoque pequeño o una capa encuentra cambios en otros sitios | El modelo retoca un poco todo y a veces quita otro objeto (al quitar los vasos se llevó la papelera). Usa siempre `--zona` alrededor del objeto |
+| En un personaje, la zona editada es casi toda la imagen | La edición cambia el tono del fondo y el contorno del cuerpo. Pega solo la cabeza con `--zona` (en la encargada, `230 120 370 330`); así el cuerpo es idéntico en todas las expresiones. El aviso de cambio fuera de la zona sale por el fondo, que luego se recorta |
+| Un objeto oscuro sobre fondo oscuro se quita a medias (un cable sobre el rodapié) | `--entera`, si aún no hay capas ni vistas sacadas de esa imagen y el aviso de cambio fuera es pequeño |
+| Un candidato borra de más, pero deja bien el fondo | Sirve: `--zona` solo sobre lo que querías quitar |
+| Avisa de desplazamiento o cambio excesivo | Otro candidato: ese ha redibujado la escena. Si has usado `--zona`, mira el resultado: el aviso mide toda la imagen |
+| Quedan restos de color al recortar | Si es una sombra, otro candidato. Si es el color, `fondo: verde` o `fondo: blanco` en la lista, y volver a generar |
 | Dos capas se tocan | Júntalas en una |
-| Una vista cercana no se parece a la sala | Quita su campo `de` y describe la máquina con las mismas palabras que en la sala |
+| Una vista cercana no se parece a la sala | Parte de un recorte de la sala: toma la zona de la sala ya preparada sin capas, amplíala a 1536 × 864 e impórtala como imagen intermedia (`final: false`, con el recorte anotado en `uso`) con `elegir.py --importar`. La vista va con `de` a ese recorte y un `cambio` que pide redibujarla nítida; se elige con `--entera`. Así salió `maquina-cerrada` |
+| ComfyUI se cierra con «Memory access fault» | Fallo esporádico del controlador ([comfyui.md](comfyui.md)). Vuelve a abrirlo y repite la orden: no se pierde nada |
 
 ## Fase 1: por dónde empezar
 
-Esto aún no se ha comprobado con el modelo real. Resuélvelo antes de generar en serie:
+Comprobaciones hechas el 21/12/2026, antes de generar en serie:
 
-1. **Fondo de color plano.** Genera `llave` y `encargada-neutra` con el fondo magenta de serie, prepáralas y mira el recorte. Si el color no es plano o tiñe los bordes, prueba `verde` y después `blanco`. Anota el resultado en [assets.md](assets.md).
-2. **Vista cercana por referencia.** Comprueba si `maquina-cerrada`, generada a partir de la cafetería, conserva la misma máquina.
-3. **Primeros planos en blanco.** Comprueba que `ticket-blanco` y `nota-blanca` salen sin letras ni líneas.
+1. **Fondo de color plano:** el magenta sirve. Hay que descartar los candidatos con sombra ([assets.md](assets.md), sección 3).
+2. **Vista cercana por referencia:** conserva la máquina, pero se inventa el fondo. Funciona mejor partir de un recorte de la sala (tabla de arriba).
+3. **Primeros planos en blanco:** salen sin letras ni líneas.
 
 La lista está en `listas/fase-1.yaml`: 16 imágenes. Las finales van a `skills/escape-room-evaluable/assets/biblioteca/`. Falta rellenar las zonas de las cuatro salas. **Integrar las imágenes en `operacion-vaso-doble-escape/` es otra tarea** y se habla antes: hay que cambiar los nombres `.png` de `escape_pantallas.rpy` y `script.rpy`, las zonas de `escape_datos.rpy` y la posición de las capas en `escape_flujo.rpy`.
 

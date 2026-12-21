@@ -20,16 +20,22 @@ def diferencia_tolerante(a, b):
     return np.minimum(de_a, de_b)
 
 
-def mascara_cambio(original, editada, zona=None, umbral=30, minimo=10):
+def mascara_cambio(original, editada, zona=None, umbral=30, minimo=10, suave=8):
     """Máscara (0-1, borde suave) de lo que la edición ha cambiado de verdad.
 
     La edición redibuja toda la imagen, así que siempre varía un poco el tono y el borde
     de los contornos. Eso se descarta; se conserva lo que cambia de verdad, aunque sea un
     trazo fino como una ceja. zona = (x, y, ancho, alto) limita la búsqueda.
     minimo = píxeles que debe tener un cambio para no tratarlo como ruido.
+    suave = diferencia mínima para seguir un cambio ya encontrado hasta su borde.
     """
     alto, ancho = original.shape[:2]
-    cambio = diferencia_tolerante(original, editada) > umbral
+    dif = diferencia_tolerante(original, editada)
+    # Dos umbrales: el alto dice dónde hay un cambio y el bajo, hasta dónde llega. Así no se
+    # pierden las partes claras de un objeto sobre un fondo claro (papel blanco en la pared).
+    manchas, _ = ndi.label(ndi.binary_dilation(ndi.gaussian_filter(dif.astype(np.float32), 1) > suave, np.ones((3, 3))))
+    fuertes = np.unique(manchas[dif > umbral])
+    cambio = np.isin(manchas, fuertes[fuertes > 0])
     if zona:
         x, y, w, h = zona
         dentro = np.zeros((alto, ancho), bool)

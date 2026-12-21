@@ -26,9 +26,14 @@ Una pista nunca depende solo del color, para no dejar fuera a quien no lo distin
 El modelo entiende frases normales en inglés. En la lista solo se escribe el **contenido**; `scripts/comun.py` añade el cierre de estilo de cada tipo.
 
 - **Salas:** un objeto por frase, con su posición y separado de los muebles. En la prueba, una mochila sobre una silla se mezcló con ella en tres de cuatro.
-- **Expresiones:** describe la emoción, no la mueca. «Smiles warmly and happy» funcionó; «eyes slightly narrowed» dio una sonrisa inquietante.
-- **Personajes:** rasgos de edad explícitos y sin accesorios pequeños. Un lápiz tras la oreja no salió bien ninguna vez.
+- **Expresiones:** describe la emoción, no la mueca, y con intensidad suave. «Smiles warmly and happy» funcionó; «eyes slightly narrowed» dio una sonrisa inquietante. «Worried, with raised inner eyebrows and a slightly open mouth» dio cara de susto y arrugas; «a little worried and concerned, with a gentle frown, mouth closed» salió bien. Para pensativa, «calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile» (sin eso, parecía triste).
+- **Personajes:** rasgos de edad explícitos y sin accesorios pequeños. Un lápiz tras la oreja no salió bien ninguna vez. «Light wrinkles» salió como gotas de sudor; «a few fine smile lines at the corners of the eyes, smooth matte skin» quedó limpio.
 - **Ediciones:** un solo cambio cada vez, y decir qué se conserva.
+- **Ediciones: describe el resultado, no la acción.** «Open the shutter» solo encendió la pantalla; «a deep, empty, open round hole, no slats» salió bien en las cuatro.
+- **Partes parecidas:** nombra la forma y di qué no cambia. «A shutter with horizontal slats» acabó en la pantalla rectangular; «a round lid that fills the whole circle; the screen stays plain black glass» acertó.
+- **Posiciones relativas:** «the chair on the right side of the table» borró otra mesa en cuatro de cuatro. Señala por lo que hay alrededor y, si aun así falla, aprovecha un candidato que borre de más pegando solo una zona (`elegir.py --zona`).
+- **Colores que se contagian:** al pedir una pantalla verde, también se tiñeron las ventanas. Dilo en `conservar` («same white daylight in the windows») y pega solo la zona del objeto.
+- **Vistas cercanas:** pedirlas «de frente» hace que el modelo invente la máquina y el fondo. Mejor partir de un recorte de la sala ([produccion.md](produccion.md), «Si algo sale mal»).
 - **Palabras con doble sentido:** evítalas. «Bow» es la cabeza de una llave, pero también un lazo.
 
 ## 2. Especificación
@@ -63,7 +68,7 @@ En diagonal, gruesos, sin sombra y ocupando casi todo el cuadro. Si no se recono
 
 ### Primeros planos
 
-Para lo que hay que leer: ticket, nota, carta, plano. La imagen es el soporte en blanco y Ren'Py escribe encima, así el contenido docente se corrige o traduce sin regenerar nada. **Por probar.**
+Para lo que hay que leer: ticket, nota, carta, plano. La imagen es el soporte en blanco y Ren'Py escribe encima, así el contenido docente se corrige o traduce sin regenerar nada. Comprobado en la fase 1: los ocho candidatos de ticket y nota salieron sin letras ni líneas.
 
 ### Personajes
 
@@ -77,7 +82,9 @@ Diagramas, editor, candados con números, reloj, botones, la marca de zona y tod
 
 Personajes, objetos y detalles se piden sobre un **color plano**, que permite recortar también los huecos interiores sin borrar dientes, ojos o papel blanco. Por defecto, `fondo: magenta`. Usa `verde` si la imagen lleva rosa o morado, y `blanco` como último recurso.
 
-El recorte se ha probado con imágenes reales sobre fondo blanco y con color plano simulado. Falta comprobar que FLUX.2 klein da un color plano y no tiñe los contornos: **por probar** al empezar la fase 1.
+Comprobado en la fase 1 (21/12/2026): con FLUX.2 klein, el magenta sale bastante plano y no tiñe los contornos. El fallo es otro: a veces dibuja una sombra bajo el objeto aunque se pida sin ella, y al recortar queda un borde morado (5 de 16 candidatos). Descarta esos candidatos y mira siempre el recorte, porque `preparar.py` no avisa en todos los casos.
+
+En las ediciones de personajes el tono del magenta varía un poco. No importa, porque el fondo se recorta después.
 
 ## 4. Controles
 

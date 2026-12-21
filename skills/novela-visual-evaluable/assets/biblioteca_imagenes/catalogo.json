@@ -1,0 +1,445 @@
+{
+  "version": 2,
+  "formato": "webp (sprites con transparencia)",
+  "estilo": "anime/manga de novela visual, color pastel, línea limpia (Animagine XL 4.0)",
+  "tamano_sprites": "832x1216, plano medio (cintura para arriba), fondo transparente",
+  "tamano_fondos": "1344x768 (16:9, Ren'Py lo ajusta a 1920x1080)",
+  "personajes": {
+    "sara": {
+      "nombre_original": "Sara",
+      "genero": "mujer",
+      "edad_aparente": "20-22",
+      "descripcion_visual": "Piel morena, pelo negro largo en coleta baja, gafas rectangulares negras, rebeca mostaza amplia sobre camiseta gris, pantalón oscuro, sujeta un portátil azul.",
+      "encaja_como": "estudiante experta, calmada y rigurosa; la que explica los conceptos",
+      "color_dialogo": "#2a9d8f",
+      "base_marcador": "girl",
+      "expresiones": {
+        "normal": "neutra, tranquila",
+        "explicando": "hablando, explicando algo",
+        "sonrisa ligera": "satisfecha, aprobando",
+        "seria": "seria, preocupada, cejas fruncidas",
+        "exasperada": "fastidiada, ojos entrecerrados (humor)"
+      },
+      "categoria": "universidad"
+    },
+    "iker": {
+      "nombre_original": "Iker",
+      "genero": "hombre",
+      "edad_aparente": "21-23",
+      "descripcion_visual": "Pelo castaño ondulado por los hombros peinado hacia atrás, americana azul marino con escudo genérico, camiseta blanca, vaqueros, reloj inteligente, móvil en la mano.",
+      "encaja_como": "líder entusiasta, emprendedor, delegado, organizador; algo impulsivo",
+      "color_dialogo": "#e76f51",
+      "base_marcador": "boy",
+      "expresiones": {
+        "normal": "sonrisa confiada",
+        "entusiasmado": "muy contento, eufórico",
+        "agobiado": "estresado, preocupado (gota de sudor)",
+        "sorprendido": "sorpresa, susto, boca abierta",
+        "pensativo": "dudando, pensando"
+      },
+      "categoria": "universidad"
+    },
+    "miguel": {
+      "nombre_original": "Miguel",
+      "genero": "hombre",
+      "edad_aparente": "19-21",
+      "descripcion_visual": "Pelo rojo rizado, pecas, sudadera verde con capucha bajada, cascos azules al cuello, manos en los bolsillos.",
+      "encaja_como": "compañero simpático e impulsivo que comete los errores típicos y hace las preguntas",
+      "color_dialogo": "#8e7dbe",
+      "base_marcador": "boy",
+      "expresiones": {
+        "normal": "sonrisa amable",
+        "contento": "feliz",
+        "confundido": "confuso, ceño fruncido, signo de interrogación",
+        "avergonzado": "avergonzado, sonrojado",
+        "emocionado": "emocionado, con ganas de contar algo"
+      },
+      "categoria": "universidad"
+    },
+    "carmen": {
+      "nombre_original": "Carmen",
+      "categoria": "prehistoria",
+      "genero": "mujer",
+      "edad_aparente": "40-55",
+      "descripcion_visual": "Pelo gris corto, piel curtida, gafas de sol sobre la cabeza, chaleco de campo verde con muchos bolsillos, camisa beige remangada, paleta de arqueóloga en la mano. Aparenta algo menos edad de la pensada: el estilo anime rejuvenece.",
+      "encaja_como": "directora de excavación, profesora de Prehistoria o Arqueología, conservadora de museo; mentora con experiencia",
+      "color_dialogo": "#b5651d",
+      "base_marcador": "girl",
+      "expresiones": {
+        "normal": "sonrisa tranquila",
+        "explicando": "explicando, hablando",
+        "sonriente": "contenta, aprobando un acierto",
+        "pensativa": "dudando, analizando un hallazgo",
+        "sorprendida": "sorpresa ante un hallazgo o un error"
+      }
+    },
+    "nerea": {
+      "nombre_original": "Nerea",
+      "categoria": "prehistoria",
+      "genero": "mujer",
+      "edad_aparente": "20-22",
+      "descripcion_visual": "Pelo castaño ondulado por los hombros, pañuelo rojo en la cabeza, camiseta blanca, peto vaquero, guantes de trabajo, pincel de excavación en la mano.",
+      "encaja_como": "estudiante en prácticas de excavación o de laboratorio; también cualquier estudiante en trabajo de campo (Geología, Biología, Historia del Arte)",
+      "color_dialogo": "#c0392b",
+      "base_marcador": "girl",
+      "expresiones": {
+        "normal": "sonrisa amable",
+        "contenta": "entusiasmada, ha encontrado algo",
+        "concentrada": "trabajando, decidida",
+        "preocupada": "preocupada, algo no cuadra",
+        "sorprendida": "sorpresa"
+      }
+    },
+    "leo": {
+      "nombre_original": "Leo",
+      "genero": "hombre",
+      "edad_aparente": "21-23",
+      "descripcion_visual": "Piel morena, pelo negro corto con undercut y despeinado por arriba, cascos azules al cuello, cazadora bomber naranja sobre camiseta negra, acreditación colgada.",
+      "encaja_como": "delegado, streamer u organizador de eventos; carismático e impulsivo, propone soluciones rápidas (los errores típicos)",
+      "color_dialogo": "#e76f51",
+      "base_marcador": "boy",
+      "expresiones": {
+        "normal": "sonrisa confiada",
+        "entusiasmado": "animado, sonrisa amplia (cambio sutil respecto a normal)",
+        "agobiado": "preocupado, gota de sudor",
+        "sorprendido": "sorprendido, boca entreabierta",
+        "risa": "riendo, boca abierta"
+      },
+      "categoria": "universidad"
+    },
+    "ainhoa": {
+      "nombre_original": "Ainhoa",
+      "genero": "mujer",
+      "edad_aparente": "20-22",
+      "descripcion_visual": "Pelo castaño claro en coleta alta, ojos color avellana, camiseta deportiva morada con franjas blancas y sin texto, guantes sin dedos, pendientes; brazos cruzados.",
+      "encaja_como": "capitana de equipo, deportista o usuaria exigente; competitiva y directa",
+      "color_dialogo": "#8e7dbe",
+      "base_marcador": "girl",
+      "expresiones": {
+        "normal": "neutra, segura de sí misma",
+        "enfadada": "molesta, ceño fruncido",
+        "seria": "seria, decidida",
+        "sonrisa": "satisfecha, sonrisa confiada",
+        "sorprendida": "sorprendida, boca abierta"
+      },
+      "categoria": "universidad"
+    },
+    "jon": {
+      "nombre_original": "Jon",
+      "genero": "hombre",
+      "edad_aparente": "22-24",
+      "descripcion_visual": "Pelo castaño rojizo corto y despeinado, gafas redondas finas, ojeras, barba de pocos días, sudadera gris con capucha, lata de bebida azul en la mano. Encuadre más cercano que el resto: usar alto_sprite.",
+      "encaja_como": "programador o estudiante que trasnocha; sabe mucho pero comete errores por cansancio; tranquilo y autocrítico",
+      "color_dialogo": "#2a9d8f",
+      "base_marcador": "boy",
+      "alto_sprite": 640,
+      "expresiones": {
+        "normal": "tranquilo, sonrisa leve",
+        "pensativo": "pensativo, mirada de lado",
+        "avergonzado": "incómodo, sonrisa forzada",
+        "cansado": "agotado, ojos entrecerrados",
+        "aliviado": "aliviado, sonrisa"
+      },
+      "categoria": "universidad"
+    }
+  },
+  "fondos": {
+    "laboratorio": {
+      "descripcion": "Laboratorio de informática de la facultad de día: filas de ordenadores, ventanales. Sirve como aula de prácticas o sala de ordenadores.",
+      "categoria": "universidad"
+    },
+    "laboratorio noche": {
+      "descripcion": "El mismo laboratorio de noche: pantallas encendidas, cajas de pizza. Para escenas de última hora, trabajo nocturno o crisis.",
+      "categoria": "universidad"
+    },
+    "sala estudio": {
+      "descripcion": "Aula o sala de trabajo en grupo con pared de notas adhesivas de colores (tablero de tareas). Para planificar, reuniones de equipo, hub de tareas.",
+      "categoria": "universidad"
+    },
+    "sala ensayo": {
+      "descripcion": "Aula con gran pantalla/proyector y mesas. Para presentaciones, pruebas, exámenes, ensayos generales.",
+      "categoria": "universidad"
+    },
+    "explanada concierto": {
+      "descripcion": "Explanada del campus al atardecer con gradas y escenario. Para finales, eventos, celebraciones al aire libre.",
+      "categoria": "universidad"
+    },
+    "cafeteria": {
+      "categoria": "universidad",
+      "descripcion": "Cafetería de la facultad: barra con cafetera, vitrina de bollería, taburetes y mesas. Para conversaciones informales, inicio de historias."
+    },
+    "salon actos": {
+      "categoria": "universidad",
+      "descripcion": "Salón de actos con butacas rojas, escenario, atril y pantalla. Para presentaciones, defensas de TFG, jornadas, finales."
+    },
+    "biblioteca": {
+      "categoria": "universidad",
+      "descripcion": "Biblioteca con estanterías altas y mesas de lectura con lámparas. Para estudio, búsqueda de información, exámenes."
+    },
+    "aula magistral": {
+      "categoria": "universidad",
+      "descripcion": "Aula en anfiteatro con pupitres corridos, pizarra y pantalla de proyección. Para clases teóricas, exámenes."
+    },
+    "pasillo facultad": {
+      "categoria": "universidad",
+      "descripcion": "Pasillo de la facultad con puertas de aulas, tablones de anuncios y ventanales. Para transiciones, encuentros, notas publicadas."
+    },
+    "despacho tutoria": {
+      "categoria": "universidad",
+      "descripcion": "Despacho de profesor con estanterías llenas de libros, mesa y ordenador. Para tutorías, revisiones, consultas."
+    },
+    "campus jardines": {
+      "categoria": "universidad",
+      "descripcion": "Jardines del campus de día con césped, árboles, bancos y edificios de facultad. Para exteriores, descansos, eventos al aire libre."
+    },
+    "residencia": {
+      "categoria": "universidad",
+      "descripcion": "Habitación de residencia o piso de estudiantes al atardecer: cama, escritorio con portátil, pósteres. Para estudio en casa, noches antes del examen."
+    },
+    "yacimiento excavacion": {
+      "categoria": "prehistoria",
+      "descripcion": "Yacimiento arqueológico en excavación: zanja con muros y niveles al descubierto, cubos, carretilla y herramientas, paisaje de colinas. Para prácticas de campo, estratigrafía, hallazgos."
+    },
+    "laboratorio arqueologia": {
+      "categoria": "prehistoria",
+      "descripcion": "Laboratorio de arqueología con mesas largas para material (cerámica, restos), estanterías con cajas. Para clasificar, datar o analizar hallazgos."
+    },
+    "museo prehistoria": {
+      "categoria": "prehistoria",
+      "descripcion": "Sala de museo con vitrinas de cerámica e industria lítica. Para visitas, comparar piezas, preguntas de identificación."
+    },
+    "dolmen": {
+      "categoria": "prehistoria",
+      "descripcion": "Dolmen en un prado: ortostatos verticales con gran losa de cubierta y cámara. Más sencillo de estilo que el resto (se generó a partir de un boceto para que la forma fuera correcta). Megalitismo, ritual funerario neolítico/calcolítico."
+    },
+    "castro hierro": {
+      "categoria": "prehistoria",
+      "descripcion": "Restos de una cabaña circular de piedra en una ladera con vistas al mar/ría, como en un castro de la Edad del Hierro. Para poblamiento castreño, arquitectura doméstica."
+    },
+    "poblado neolitico": {
+      "categoria": "prehistoria",
+      "descripcion": "Reconstrucción idealizada de un poblado con cabañas de techo vegetal y campo de cereal. Para economía productora, sedentarización, Neolítico. Revisar con el profesor: es una recreación genérica."
+    },
+    "comisaria": {
+      "categoria": "ciudad",
+      "descripcion": "Despacho de investigación de una comisaría: mesa con ordenador, archivadores, mapas y una gorra. Para casos, investigaciones, resolver un misterio (detective, vigilante)."
+    },
+    "sala interrogatorio": {
+      "categoria": "ciudad",
+      "descripcion": "Sala de interrogatorios gris y vacía con una mesa, una silla y cámara de vigilancia. Para interrogar, contrastar versiones, preguntas difíciles."
+    },
+    "hospital pasillo": {
+      "categoria": "ciudad",
+      "descripcion": "Pasillo de hospital con puertas de habitaciones, control de enfermería y silla de ruedas. Para urgencias, esperas, casos clínicos (enfermero, médica)."
+    },
+    "habitacion hospital": {
+      "categoria": "ciudad",
+      "descripcion": "Habitación de hospital con cama, monitor, gotero y ventana. Para visitar a un paciente, casos clínicos, recuperación."
+    },
+    "consulta medica": {
+      "categoria": "ciudad",
+      "descripcion": "Consulta médica con mesa, ordenador, camilla y póster de anatomía. Para diagnósticos, entrevistas clínicas, atención al paciente."
+    },
+    "cabina telefono": {
+      "categoria": "ciudad",
+      "descripcion": "Calle de noche con una cabina telefónica roja iluminada y suelo mojado. Para llamadas misteriosas, pistas, escenas de suspense."
+    },
+    "parque": {
+      "categoria": "ciudad",
+      "descripcion": "Parque urbano con camino, bancos, árboles y estanque. Para paseos, conversaciones tranquilas, encuentros, medio ambiente."
+    },
+    "calle comercial": {
+      "categoria": "ciudad",
+      "descripcion": "Calle peatonal comercial con tiendas, toldos y balcones, de día. Para compras, economía, encuentros en la ciudad."
+    },
+    "callejon noche": {
+      "categoria": "ciudad",
+      "descripcion": "Callejón estrecho de noche con ladrillo, escalera de incendios y luz de neón. Para misterio, persecuciones, momentos de tensión."
+    },
+    "plaza ciudad": {
+      "categoria": "ciudad",
+      "descripcion": "Plaza mayor con fuente, soportales, ayuntamiento con reloj y terraza. Para el centro de la ciudad, citas, vida pública, política local."
+    },
+    "estacion tren": {
+      "categoria": "ciudad",
+      "descripcion": "Andén de estación de tren con techo de cristal, tren y panel de salidas. Para viajes, despedidas, llegadas, inicio de una aventura."
+    },
+    "metro": {
+      "categoria": "ciudad",
+      "descripcion": "Andén de metro con paredes de azulejo, plano y túnel. Para desplazamientos diarios, transiciones, encuentros casuales."
+    },
+    "parada autobus": {
+      "categoria": "ciudad",
+      "descripcion": "Calle de la ciudad con paso de cebra, árboles y una marquesina. Para esperas, trayectos, conversaciones de camino."
+    },
+    "supermercado": {
+      "categoria": "ciudad",
+      "descripcion": "Pasillo de supermercado con estanterías llenas y carro. Para consumo, nutrición, precios, economía doméstica."
+    },
+    "mercado": {
+      "categoria": "ciudad",
+      "descripcion": "Mercado de abastos cubierto con puestos de fruta, verdura, pescado y pan. Para comercio local, alimentación, negociar."
+    },
+    "restaurante": {
+      "categoria": "ciudad",
+      "descripcion": "Comedor de restaurante con manteles, velas y barra, luz cálida. Para cenas, celebraciones, atención al cliente (camarera)."
+    },
+    "cocina restaurante": {
+      "categoria": "ciudad",
+      "descripcion": "Cocina profesional de acero inoxidable con fogones y utensilios. Para cocinar, seguridad alimentaria, trabajo en equipo (cocinero)."
+    },
+    "oficina": {
+      "categoria": "ciudad",
+      "descripcion": "Oficina diáfana moderna con puestos, pantallas y vistas a la ciudad. Para empresa, proyectos, trabajo diario (ejecutivo, informático)."
+    },
+    "sala reuniones": {
+      "categoria": "ciudad",
+      "descripcion": "Sala de reuniones con mesa larga, paredes de cristal y pantalla con gráficos. Para reuniones, negociaciones, presentar resultados."
+    },
+    "plato television": {
+      "categoria": "ciudad",
+      "descripcion": "Plató de informativos con mesa de presentador, pantallas y cámaras. Para noticias, entrevistas, debates, comunicación (periodista)."
+    },
+    "sala juicio": {
+      "categoria": "ciudad",
+      "descripcion": "Sala de juicio con estrado del juez, mazo, banquillo de testigos y mesas de abogados. Para juicios, argumentar, Derecho (abogada)."
+    },
+    "taller mecanico": {
+      "categoria": "ciudad",
+      "descripcion": "Taller mecánico con coche en elevador, panel de herramientas y neumáticos. Para reparar, diagnosticar averías, tecnología (mecánica)."
+    },
+    "invernadero": {
+      "categoria": "ciudad",
+      "descripcion": "Invernadero con techo de cristal, plantas en macetas y semilleros. Para botánica, agricultura, sostenibilidad (jardinera)."
+    },
+    "obra": {
+      "categoria": "ciudad",
+      "descripcion": "Obra en construcción con andamios, grúa torre y hormigonera. Para ingeniería, arquitectura, seguridad laboral (ingeniero)."
+    },
+    "polideportivo": {
+      "categoria": "ciudad",
+      "descripcion": "Pabellón deportivo con pista de madera, canasta y gradas. Para deporte, salud, entrenamientos, competiciones (entrenador)."
+    },
+    "sala servidores": {
+      "categoria": "ciudad",
+      "descripcion": "Centro de datos con armarios de servidores, cables y luz azul. Para informática, redes, ciberseguridad (informático)."
+    },
+    "laboratorio quimica": {
+      "categoria": "ciudad",
+      "descripcion": "Laboratorio de investigación con material de vidrio, microscopio y campana. Para química, biología, experimentos (científica, investigadora)."
+    },
+    "aula colegio": {
+      "categoria": "ciudad",
+      "descripcion": "Aula de colegio con pupitres pequeños, pizarra verde y dibujos infantiles. Para Magisterio, prácticas docentes, didáctica (profesora)."
+    },
+    "salon casa": {
+      "categoria": "ciudad",
+      "descripcion": "Salón de un piso con sofá, televisión, estantería y plantas. Para escenas en casa, familia, conversaciones privadas."
+    },
+    "cocina casa": {
+      "categoria": "ciudad",
+      "descripcion": "Cocina de casa con encimera, nevera con imanes y mesa pequeña. Para desayunos, vida cotidiana, nutrición."
+    },
+    "azotea": {
+      "categoria": "ciudad",
+      "descripcion": "Azotea de un edificio al atardecer con vistas a la ciudad. Para confidencias, reflexiones, finales emotivos."
+    },
+    "paseo maritimo": {
+      "categoria": "ciudad",
+      "descripcion": "Paseo marítimo con barandilla, playa, palmeras y mar en calma. Para paseos, vacaciones, medio ambiente costero."
+    }
+  },
+  "vestuario": {
+    "_info": "Vestuario: una imagen completa por combinación de pose (cuerpo entero con ropa y objeto de una profesión) y cara. Archivos vestuario/<id>/<pose>_<cara>.webp, lienzo 1024x1216 con el cuello centrado. En Ren'Py: show <nombre> <pose> <cara>. Licencia: la misma que el resto de la biblioteca (LICENCIA.md).",
+    "sara": {
+      "poses": {
+        "casual": "ropa habitual del personaje, brazos relajados",
+        "camarera": "camisa blanca, chaleco negro, pajarita y delantal; bandeja con bebidas",
+        "detective": "gabardina beige con cinturón y sombrero fedora; lupa en la mano",
+        "estudiante": "rebeca mostaza y camiseta gris, portátil azul cerrado bajo el brazo",
+        "investigadora": "bata blanca de laboratorio abierta; tubo de ensayo",
+        "limpiadora": "túnica azul claro de trabajo, delantal y guantes; pulverizador",
+        "vigilante": "uniforme azul marino de seguridad con placa y gorra de plato; walkie-talkie",
+        "cruzados": "ropa habitual, brazos cruzados",
+        "saludo": "ropa habitual, saludando con la mano derecha"
+      },
+      "caras": [
+        "normal",
+        "explicando",
+        "sonrisa_ligera",
+        "seria",
+        "exasperada"
+      ]
+    },
+    "iker": {
+      "poses": {
+        "casual": "ropa habitual del personaje, brazos relajados",
+        "cocinero": "chaqueta de chef cruzada y gorro de cocinero; cucharón",
+        "ejecutivo": "traje gris marengo, camisa blanca y corbata azul; tableta",
+        "ingeniero": "casco amarillo, chaleco reflectante y camisa azul de trabajo; planos",
+        "periodista": "americana azul y acreditación de prensa; micrófono",
+        "cruzados": "ropa habitual, brazos cruzados",
+        "saludo": "ropa habitual, saludando con la mano derecha"
+      },
+      "caras": [
+        "normal",
+        "entusiasmado",
+        "agobiado",
+        "sorprendido",
+        "pensativo"
+      ]
+    },
+    "miguel": {
+      "poses": {
+        "casual": "ropa habitual del personaje, brazos relajados",
+        "enfermero": "pijama sanitario verde azulado y fonendoscopio; carpeta",
+        "entrenador": "chándal azul marino con rayas blancas y silbato; balón",
+        "informatico": "sudadera gris oscuro con tarjeta identificativa; portátil abierto",
+        "repartidor": "polo rojo y gorra roja de repartidor; caja de cartón",
+        "cruzados": "ropa habitual, brazos cruzados",
+        "saludo": "ropa habitual, saludando con la mano derecha"
+      },
+      "caras": [
+        "normal",
+        "contento",
+        "confundido",
+        "avergonzado",
+        "emocionado"
+      ]
+    },
+    "carmen": {
+      "poses": {
+        "casual": "ropa habitual del personaje, brazos relajados",
+        "abogada": "traje negro y blusa blanca; documentos abrazados",
+        "medica": "bata blanca, camisa azul claro y fonendoscopio; carpeta",
+        "profesora": "rebeca granate y blusa crema; libros abrazados",
+        "cruzados": "ropa habitual, brazos cruzados",
+        "saludo": "ropa habitual, saludando con la mano derecha"
+      },
+      "caras": [
+        "normal",
+        "explicando",
+        "sonriente",
+        "pensativa",
+        "sorprendida"
+      ]
+    },
+    "nerea": {
+      "poses": {
+        "casual": "ropa habitual del personaje, brazos relajados",
+        "cientifica": "bata blanca de laboratorio abierta; matraz con líquido azul",
+        "jardinera": "camisa crema y delantal verde de jardinería; maceta con planta",
+        "mecanica": "mono de trabajo azul marino con manchas de grasa y guantes; llave inglesa",
+        "cruzados": "ropa habitual, brazos cruzados",
+        "saludo": "ropa habitual, saludando con la mano derecha"
+      },
+      "caras": [
+        "normal",
+        "contenta",
+        "concentrada",
+        "preocupada",
+        "sorprendida"
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "estilo": "anime/manga visual novel style, clean lineart, cel shading, soft pastel colors with vivid accents, expressive faces, modern Spanish university setting, high quality, consistent character design",
+  "estilo_tags": "anime coloring, clean lineart, cel shading, pastel colors, vivid accents, modern university",
+  "imagenes": [
+    {
+      "archivo": "leo normal.png",
+      "tipo": "sprite",
+      "personaje": "leo",
+      "prompt": "22-year-old man, short black hair with undercut and messy top, warm brown skin, gaming headset around his neck, oversized orange bomber jacket over a black t-shirt, lanyard with blank badge, friendly confident smile, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 22 years old, short hair, black hair, undercut, messy hair, dark skin, brown skin, headphones around neck, orange bomber jacket, black t-shirt, lanyard, smile, looking at viewer"
+    },
+    {
+      "archivo": "leo entusiasmado.png",
+      "tipo": "sprite",
+      "personaje": "leo",
+      "prompt": "22-year-old man, short black hair with undercut and messy top, warm brown skin, gaming headset around his neck, oversized orange bomber jacket over a black t-shirt, lanyard with blank badge, very enthusiastic expression, big grin, one fist raised, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 22 years old, short hair, black hair, undercut, messy hair, dark skin, brown skin, headphones around neck, orange bomber jacket, black t-shirt, lanyard, excited, grin, open mouth, fist pump"
+    },
+    {
+      "archivo": "leo agobiado.png",
+      "tipo": "sprite",
+      "personaje": "leo",
+      "prompt": "22-year-old man, short black hair with undercut and messy top, warm brown skin, gaming headset around his neck, oversized orange bomber jacket over a black t-shirt, lanyard with blank badge, stressed panicked expression, hand on forehead, sweat drop, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 22 years old, short hair, black hair, undercut, messy hair, dark skin, brown skin, headphones around neck, orange bomber jacket, black t-shirt, lanyard, panicking, sweatdrop, hand on own forehead, worried"
+    },
+    {
+      "archivo": "leo sorprendido.png",
+      "tipo": "sprite",
+      "personaje": "leo",
+      "prompt": "22-year-old man, short black hair with undercut and messy top, warm brown skin, gaming headset around his neck, oversized orange bomber jacket over a black t-shirt, lanyard with blank badge, surprised expression, wide eyes, open mouth, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 22 years old, short hair, black hair, undercut, messy hair, dark skin, brown skin, headphones around neck, orange bomber jacket, black t-shirt, lanyard, surprised, wide-eyed, open mouth"
+    },
+    {
+      "archivo": "leo risa.png",
+      "tipo": "sprite",
+      "personaje": "leo",
+      "prompt": "22-year-old man, short black hair with undercut and messy top, warm brown skin, gaming headset around his neck, oversized orange bomber jacket over a black t-shirt, lanyard with blank badge, laughing out loud, eyes closed, happy, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 22 years old, short hair, black hair, undercut, messy hair, dark skin, brown skin, headphones around neck, orange bomber jacket, black t-shirt, lanyard, laughing, closed eyes, open mouth, happy"
+    },
+    {
+      "archivo": "ainhoa normal.png",
+      "tipo": "sprite",
+      "personaje": "ainhoa",
+      "prompt": "21-year-old woman, long straight light brown hair in a high ponytail, fair skin, sharp hazel eyes, purple team jersey with plain white stripes and no text, fingerless gloves, small silver earrings, confident neutral expression, arms crossed, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, mature female, 21 years old, long hair, light brown hair, high ponytail, hazel eyes, purple jersey, white stripes, fingerless gloves, earrings, light smile, arms crossed, looking at viewer"
+    },
+    {
+      "archivo": "ainhoa enfadada.png",
+      "tipo": "sprite",
+      "personaje": "ainhoa",
+      "prompt": "21-year-old woman, long straight light brown hair in a high ponytail, fair skin, sharp hazel eyes, purple team jersey with plain white stripes and no text, fingerless gloves, small silver earrings, angry annoyed expression, frowning, hands on hips, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, mature female, 21 years old, long hair, light brown hair, high ponytail, hazel eyes, purple jersey, white stripes, fingerless gloves, earrings, angry, frown, hands on hips"
+    },
+    {
+      "archivo": "ainhoa seria.png",
+      "tipo": "sprite",
+      "personaje": "ainhoa",
+      "prompt": "21-year-old woman, long straight light brown hair in a high ponytail, fair skin, sharp hazel eyes, purple team jersey with plain white stripes and no text, fingerless gloves, small silver earrings, serious determined expression, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, mature female, 21 years old, long hair, light brown hair, high ponytail, hazel eyes, purple jersey, white stripes, fingerless gloves, earrings, serious, closed mouth, determined"
+    },
+    {
+      "archivo": "ainhoa sonrisa.png",
+      "tipo": "sprite",
+      "personaje": "ainhoa",
+      "prompt": "21-year-old woman, long straight light brown hair in a high ponytail, fair skin, sharp hazel eyes, purple team jersey with plain white stripes and no text, fingerless gloves, small silver earrings, satisfied confident smile, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, mature female, 21 years old, long hair, light brown hair, high ponytail, hazel eyes, purple jersey, white stripes, fingerless gloves, earrings, smile, smug, confident"
+    },
+    {
+      "archivo": "ainhoa sorprendida.png",
+      "tipo": "sprite",
+      "personaje": "ainhoa",
+      "prompt": "21-year-old woman, long straight light brown hair in a high ponytail, fair skin, sharp hazel eyes, purple team jersey with plain white stripes and no text, fingerless gloves, small silver earrings, surprised expression, wide eyes, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, mature female, 21 years old, long hair, light brown hair, high ponytail, hazel eyes, purple jersey, white stripes, fingerless gloves, earrings, surprised, wide-eyed, open mouth"
+    },
+    {
+      "archivo": "jon normal.png",
+      "tipo": "sprite",
+      "personaje": "jon",
+      "prompt": "23-year-old man, masculine face, short messy dark auburn brown hair, light stubble, light skin, tired eyes with faint dark circles, round thin-framed glasses, oversized grey hoodie with hood down, holding a can of iced coffee, calm tired neutral expression, slight smile, waist-up, facing viewer",
+      "tags": "1boy, male focus, solo, adult, 23 years old, short hair, messy hair, dark brown hair, auburn hair, stubble, round eyewear, glasses, bags under eyes, grey hoodie, holding can, light smile, tired, looking at viewer"
+    },
+    {
+      "archivo": "jon pensativo.png",
+      "tipo": "sprite",
+      "personaje": "jon",
+      "prompt": "23-year-old man, masculine face, short messy dark auburn brown hair, light stubble, light skin, tired eyes with faint dark circles, round thin-framed glasses, oversized grey hoodie with hood down, holding a can of iced coffee, thoughtful expression, hand on chin, waist-up, facing viewer",
+      "tags": "1boy, male focus, solo, adult, 23 years old, short hair, messy hair, dark brown hair, auburn hair, stubble, round eyewear, glasses, bags under eyes, grey hoodie, holding can, thinking, hand on own chin, looking up"
+    },
+    {
+      "archivo": "jon avergonzado.png",
+      "tipo": "sprite",
+      "personaje": "jon",
+      "prompt": "23-year-old man, masculine face, short messy dark auburn brown hair, light stubble, light skin, tired eyes with faint dark circles, round thin-framed glasses, oversized grey hoodie with hood down, holding a can of iced coffee, embarrassed expression, scratching the back of his head, awkward smile, waist-up, facing viewer",
+      "tags": "1boy, male focus, solo, adult, 23 years old, short hair, messy hair, dark brown hair, auburn hair, stubble, round eyewear, glasses, bags under eyes, grey hoodie, holding can, embarrassed, blush, scratching head, awkward smile"
+    },
+    {
+      "archivo": "jon cansado.png",
+      "tipo": "sprite",
+      "personaje": "jon",
+      "prompt": "23-year-old man, masculine face, short messy dark auburn brown hair, light stubble, light skin, tired eyes with faint dark circles, round thin-framed glasses, oversized grey hoodie with hood down, holding a can of iced coffee, exhausted sleepy expression, half-closed eyes, waist-up, facing viewer",
+      "tags": "1boy, male focus, solo, adult, 23 years old, short hair, messy hair, dark brown hair, auburn hair, stubble, round eyewear, glasses, bags under eyes, grey hoodie, holding can, tired, sleepy, half-closed eyes, yawning"
+    },
+    {
+      "archivo": "jon aliviado.png",
+      "tipo": "sprite",
+      "personaje": "jon",
+      "prompt": "23-year-old man, masculine face, short messy dark auburn brown hair, light stubble, light skin, tired eyes with faint dark circles, round thin-framed glasses, oversized grey hoodie with hood down, holding a can of iced coffee, relieved happy expression, sighing with relief, waist-up, facing viewer",
+      "tags": "1boy, male focus, solo, adult, 23 years old, short hair, messy hair, dark brown hair, auburn hair, stubble, round eyewear, glasses, bags under eyes, grey hoodie, holding can, relieved, smile, closed eyes, happy"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "estilo": "anime/manga visual novel style, clean lineart, cel shading, soft pastel colors with vivid accents, expressive faces, modern Spanish university setting, high quality, consistent character design",
+  "imagenes": [
+    {
+      "archivo": "iker normal.png",
+      "tipo": "sprite",
+      "personaje": "iker",
+      "prompt": "21-year-old man, medium-length wavy dark brown hair swept back, light olive skin, light stubble, navy blue blazer over a white t-shirt, slim jeans, white sneakers, smartwatch, holding a smartphone, confident relaxed smile, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 21 years old, medium hair, wavy hair, dark brown hair, swept back hair, light stubble, olive skin, navy blue blazer, white t-shirt, jeans, smartwatch, confident smile, looking at viewer, holding phone"
+    },
+    {
+      "archivo": "iker entusiasmado.png",
+      "tipo": "sprite",
+      "personaje": "iker",
+      "prompt": "21-year-old man, medium-length wavy dark brown hair swept back, light olive skin, light stubble, navy blue blazer over a white t-shirt, slim jeans, smartwatch, holding a smartphone, very enthusiastic expression, big grin, one fist raised, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 21 years old, medium hair, wavy hair, dark brown hair, swept back hair, light stubble, olive skin, navy blue blazer, white t-shirt, jeans, smartwatch, excited, grin, open mouth, fist pump, holding phone"
+    },
+    {
+      "archivo": "iker agobiado.png",
+      "tipo": "sprite",
+      "personaje": "iker",
+      "prompt": "21-year-old man, medium-length wavy dark brown hair swept back, light olive skin, light stubble, navy blue blazer over a white t-shirt, slim jeans, smartwatch, stressed panicked expression, hand on forehead, sweat drop, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 21 years old, medium hair, wavy hair, dark brown hair, swept back hair, light stubble, olive skin, navy blue blazer, white t-shirt, jeans, smartwatch, panicking, sweatdrop, hand on own forehead, worried"
+    },
+    {
+      "archivo": "iker sorprendido.png",
+      "tipo": "sprite",
+      "personaje": "iker",
+      "prompt": "21-year-old man, medium-length wavy dark brown hair swept back, light olive skin, light stubble, navy blue blazer over a white t-shirt, slim jeans, smartwatch, holding a smartphone, surprised expression, wide eyes, open mouth, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 21 years old, medium hair, wavy hair, dark brown hair, swept back hair, light stubble, olive skin, navy blue blazer, white t-shirt, jeans, smartwatch, shocked, surprised, wide eyes, small pupils, open mouth, eyebrows raised, sweat"
+    },
+    {
+      "archivo": "iker pensativo.png",
+      "tipo": "sprite",
+      "personaje": "iker",
+      "prompt": "21-year-old man, medium-length wavy dark brown hair swept back, light olive skin, light stubble, navy blue blazer over a white t-shirt, slim jeans, smartwatch, thoughtful doubtful expression, hand on chin, eyes looking up, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 21 years old, medium hair, wavy hair, dark brown hair, swept back hair, light stubble, olive skin, navy blue blazer, white t-shirt, jeans, smartwatch, thinking, hand on own chin, looking up, closed mouth"
+    },
+    {
+      "archivo": "sara normal.png",
+      "tipo": "sprite",
+      "personaje": "sara",
+      "prompt": "21-year-old woman, long straight black hair in a low ponytail, warm brown skin, rectangular black glasses, oversized mustard yellow cardigan over a grey t-shirt, dark trousers, holding a laptop covered in geometric stickers, calm neutral expression, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, 21 years old, dark skin, dark-skinned female, black hair, long hair, low ponytail, black-framed eyewear, rectangular glasses, mustard yellow cardigan, oversized cardigan, grey t-shirt, dark pants, neutral expression, calm, open eyes, closed mouth, looking at viewer, holding laptop"
+    },
+    {
+      "archivo": "sara explicando.png",
+      "tipo": "sprite",
+      "personaje": "sara",
+      "prompt": "21-year-old woman, long straight black hair in a low ponytail, warm brown skin, rectangular black glasses, oversized mustard yellow cardigan over a grey t-shirt, dark trousers, explaining something, index finger raised, focused friendly expression, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, 21 years old, dark skin, dark-skinned female, black hair, long hair, low ponytail, black-framed eyewear, rectangular glasses, mustard yellow cardigan, oversized cardigan, grey t-shirt, dark pants, explaining, one hand raised, index finger up, pointing up, open mouth, talking, open eyes, holding laptop with other arm"
+    },
+    {
+      "archivo": "sara sonrisa ligera.png",
+      "tipo": "sprite",
+      "personaje": "sara",
+      "prompt": "21-year-old woman, long straight black hair in a low ponytail, warm brown skin, rectangular black glasses, oversized mustard yellow cardigan over a grey t-shirt, dark trousers, holding a laptop covered in geometric stickers, subtle satisfied half smile, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, 21 years old, dark skin, dark-skinned female, black hair, long hair, low ponytail, black-framed eyewear, rectangular glasses, mustard yellow cardigan, oversized cardigan, grey t-shirt, dark pants, light smile, closed mouth, open eyes, holding laptop"
+    },
+    {
+      "archivo": "sara seria.png",
+      "tipo": "sprite",
+      "personaje": "sara",
+      "prompt": "21-year-old woman, long straight black hair in a low ponytail, warm brown skin, rectangular black glasses, oversized mustard yellow cardigan over a grey t-shirt, dark trousers, arms crossed, serious concerned expression, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, 21 years old, dark skin, dark-skinned female, black hair, long hair, low ponytail, black-framed eyewear, rectangular glasses, mustard yellow cardigan, oversized cardigan, grey t-shirt, dark pants, serious, frown, crossed arms, open eyes"
+    },
+    {
+      "archivo": "sara exasperada.png",
+      "tipo": "sprite",
+      "personaje": "sara",
+      "prompt": "21-year-old woman, long straight black hair in a low ponytail, warm brown skin, rectangular black glasses, oversized mustard yellow cardigan over a grey t-shirt, dark trousers, exasperated comedic expression, pinching the bridge of her nose under the glasses, waist-up, facing viewer",
+      "tags": "1girl, solo, adult, 21 years old, dark skin, dark-skinned female, black hair, long hair, low ponytail, black-framed eyewear, rectangular glasses, mustard yellow cardigan, oversized cardigan, grey t-shirt, dark pants, exasperated, annoyed, closed eyes, frown, facepalm, hand on own face, sigh"
+    },
+    {
+      "archivo": "miguel normal.png",
+      "tipo": "sprite",
+      "personaje": "miguel",
+      "prompt": "20-year-old man, short curly red hair, fair freckled skin, green hoodie with the hood down, cargo trousers, wireless earbuds around his neck, tall and lanky, friendly neutral expression, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 20 years old, red hair, short hair, curly hair, freckles, pale skin, green hoodie, hood down, cargo pants, earphones around neck, tall, slim, cowboy shot, waist up, upper body visible, head fully visible, friendly smile, looking at viewer, open eyes"
+    },
+    {
+      "archivo": "miguel contento.png",
+      "tipo": "sprite",
+      "personaje": "miguel",
+      "prompt": "20-year-old man, short curly red hair, fair freckled skin, green hoodie with the hood down, cargo trousers, wireless earbuds around his neck, tall and lanky, happy cheerful smile, thumbs up, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 20 years old, red hair, short hair, curly hair, freckles, pale skin, green hoodie, hood down, cargo pants, earphones around neck, tall, slim, cowboy shot, waist up, upper body visible, head fully visible, happy, big smile, thumbs up, open eyes"
+    },
+    {
+      "archivo": "miguel confundido.png",
+      "tipo": "sprite",
+      "personaje": "miguel",
+      "prompt": "20-year-old man, short curly red hair, fair freckled skin, green hoodie with the hood down, cargo trousers, wireless earbuds around his neck, tall and lanky, confused expression, scratching his head, question-mark mood, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 20 years old, red hair, short hair, curly hair, freckles, pale skin, green hoodie, hood down, cargo pants, earphones around neck, tall, slim, cowboy shot, waist up, upper body visible, head fully visible, confused, tilted head, raised eyebrow, one hand scratching head, question mark, open mouth"
+    },
+    {
+      "archivo": "miguel avergonzado.png",
+      "tipo": "sprite",
+      "personaje": "miguel",
+      "prompt": "20-year-old man, short curly red hair, fair freckled skin, green hoodie with the hood down, cargo trousers, wireless earbuds around his neck, tall and lanky, embarrassed sheepish smile, blushing, hand behind his head, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 20 years old, red hair, short hair, curly hair, freckles, pale skin, green hoodie, hood down, cargo pants, earphones around neck, tall, slim, cowboy shot, waist up, upper body visible, head fully visible, embarrassed, blush, sheepish smile, hand behind head"
+    },
+    {
+      "archivo": "miguel emocionado.png",
+      "tipo": "sprite",
+      "personaje": "miguel",
+      "prompt": "20-year-old man, short curly red hair, fair freckled skin, green hoodie with the hood down, cargo trousers, wireless earbuds around his neck, tall and lanky, excited sparkling eyes, showing a smartphone to the viewer, waist-up, facing viewer",
+      "tags": "1boy, solo, adult, 20 years old, red hair, short hair, curly hair, freckles, pale skin, green hoodie, hood down, cargo pants, earphones around neck, tall, slim, cowboy shot, waist up, upper body visible, head fully visible, excited, sparkling eyes, holding phone, showing phone to viewer, open mouth smile"
+    },
+    {
+      "archivo": "bg laboratorio.png",
+      "tipo": "fondo",
+      "prompt": "university computer lab interior in daytime, rows of desks with desktop computers, large whiteboard with abstract diagrams, big windows with sunlight, backpacks on chairs, no people",
+      "tags": "no humans, scenery, indoors, computer room, university computer lab, many desktop computers, monitors on desks, rows of computer desks, office chairs, keyboards, whiteboard, large windows, daylight"
+    },
+    {
+      "archivo": "bg laboratorio noche.png",
+      "tipo": "fondo",
+      "prompt": "the same university computer lab at night, room lit only by glowing monitors and a desk lamp, open pizza boxes and energy drink cans on a desk, dark windows with city lights, no people",
+      "tags": "no humans, scenery, indoors, university computer lab, night, dark room, glowing monitors, desk lamp, pizza box, window, city lights"
+    },
+    {
+      "archivo": "bg sala estudio.png",
+      "tipo": "fondo",
+      "prompt": "university group study room, large table with laptops and coffee cups, wall covered with a task board full of colorful sticky notes in columns with no readable text, two sticky notes in red, afternoon light, no people",
+      "tags": "no humans, scenery, indoors, small meeting room, group study room, one large table, laptops on table, coffee cups, wall covered with colorful sticky notes, kanban board, cork board, afternoon sunlight, window"
+    },
+    {
+      "archivo": "bg sala ensayo.png",
+      "tipo": "fondo",
+      "prompt": "university classroom with a projector screen showing an abstract line chart with sharp peaks, laptops and cables on a table, tense atmosphere, evening light, no people",
+      "tags": "no humans, scenery, indoors, classroom, projector screen, line chart on screen, laptops, cables, evening"
+    },
+    {
+      "archivo": "bg explanada concierto.png",
+      "tipo": "fondo",
+      "prompt": "university campus esplanade at sunset with an outdoor concert stage set up, string lights, crowd of young adult students seen from behind in the distance, festive atmosphere",
+      "tags": "no humans, scenery, outdoors, university campus, open-air concert stage, string lights, sunset, festive"
+    }
+  ],
+  "estilo_tags": "anime coloring, clean lineart, cel shading, pastel colors, vivid accents, modern university"
+}

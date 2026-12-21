@@ -150,6 +150,9 @@ def main():
     else:
         trabajos = []
         for ident in lista.elegir_ids(a.solo):
+            if reg["elegidas"].get(ident, {}).get("importada") and not a.simular:
+                print(f"- {ident}: imagen importada con elegir.py --importar; no se genera")
+                continue
             tiene = any(c["id"] == ident for c in reg["candidatos"].values())
             if tiene and not (a.otra or a.semilla is not None or a.simular):
                 print(f"- {ident}: ya tiene candidatos (usa --otra para generar más)")

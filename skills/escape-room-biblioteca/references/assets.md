@@ -34,6 +34,8 @@ El modelo entiende frases normales en inglés. En la lista solo se escribe el **
 - **Posiciones relativas:** «the chair on the right side of the table» borró otra mesa en cuatro de cuatro. Señala por lo que hay alrededor y, si aun así falla, aprovecha un candidato que borre de más pegando solo una zona (`elegir.py --zona`).
 - **Colores que se contagian:** al pedir una pantalla verde, también se tiñeron las ventanas. Dilo en `conservar` («same white daylight in the windows») y pega solo la zona del objeto.
 - **Vistas cercanas:** pedirlas «de frente» hace que el modelo invente la máquina y el fondo. Mejor partir de un recorte de la sala ([produccion.md](produccion.md), «Si algo sale mal»).
+- **Detalles pequeños en una sala:** en la sala entera, el modelo no añadió tres vasos de color a la bandeja en ocho intentos, o los puso en lugar de los blancos. Sobre un recorte ampliado salió a la primera. Para un retoque pequeño, retoca un recorte (`elegir.py --recortar` y `--pegar`).
+- **Iconos de papel:** un papel en blanco es, a 52 px, un rectángulo sin rasgos. Para el icono, unas franjas grises de impresión (sin letras) lo hacen reconocible; el primer plano para leer sigue en blanco.
 - **Palabras con doble sentido:** evítalas. «Bow» es la cabeza de una llave, pero también un lazo.
 
 ## 2. Especificación

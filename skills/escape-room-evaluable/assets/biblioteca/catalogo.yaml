@@ -86,58 +86,46 @@ assets:
         - 462
         - 58
         - 190
-  bandeja-vasos:
-    archivo: salas/capa-bandeja-vasos.webp
-    tipo: capa
-    uso: Vasos de la bandeja. Desaparecen cuando el jugador coge los de prueba.
-    tamano:
-    - 324
-    - 150
-    sala: cafeteria
-    posicion:
-      x: 1010
-      y: 355
-      ancho: 270
-      alto: 125
-    procedencia:
-      modelo: flux-2-klein-4b-fp8
-      flujo: editar-flux.json
-      semilla: 1095193105
-      lote: 2
-      posicion: 1
-      prompt: 'Remove all the white paper cups from the tray on the side table, leaving the tray empty. Keep everything
-        else exactly the same: same room, same objects, same positions, same camera angle, same colors and same
-        drawing style.'
-      original: bandeja-vasos-01.png
-      de: cafeteria
-      pegado: solo la zona cambiada
-      zona:
-      - 1240
-      - 425
-      - 290
-      - 122
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 582231888
+        lote: 2
+        posicion: 1
+        prompt: 'Redraw this image with crisp clean dark outlines. The tray now has two rows. The back row keeps
+          all the stacks of plain white paper cups. In a new front row, at the front edge of the tray, stand exactly
+          three single paper cups, each with a wide tape band around the middle: yellow on the left, blue in the
+          middle, red on the right. Keep everything else exactly the same: same stacks of plain white cups at the
+          back of the tray, same side table, same wall, same green machine, same positions, same framing, same camera
+          angle, same colors and same drawing style.'
+        original: bandeja-vasos-prueba-01.png
+        pegado: recorte retocado y reducido
+        recorte:
+        - 1152
+        - 390
+        - 384
+        - 216
   papelera:
     archivo: salas/capa-papelera.webp
     tipo: capa
     uso: Papelera del centro. Contiene el ticket.
     tamano:
-    - 222
+    - 258
     - 354
     sala: cafeteria
     posicion:
-      x: 550
+      x: 520
       y: 425
-      ancho: 185
+      ancho: 215
       alto: 295
     procedencia:
       modelo: flux-2-klein-4b-fp8
       flujo: editar-flux.json
-      semilla: 851774444
+      semilla: 2047244438
       lote: 2
-      posicion: 1
+      posicion: 2
       prompt: 'Remove the metal waste bin and its shadow, leaving only the clean floor. Keep everything else exactly
         the same: same room, same objects, same positions, same camera angle, same colors and same drawing style.'
-      original: papelera-01.png
+      original: papelera-04.png
       de: cafeteria
       pegado: solo la zona cambiada
       zona:
@@ -432,6 +420,18 @@ assets:
         size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
         else in the image, no text, no letters.
       original: ticket-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 11
+        lote: 2
+        posicion: 1
+        prompt: 'Add three thin grey horizontal printed bars across the paper receipt, like faded lines of print,
+          with no letters and no numbers, and make the zigzag cut at the bottom edge deeper and clearly visible.
+          Keep everything else exactly the same: same object, same shape, same position, same colors, same drawing
+          style and same flat background color.'
+        original: ticket-07.png
+        pegado: entera
   vasos:
     archivo: objetos/objeto-vasos.webp
     tipo: objeto
@@ -508,3 +508,34 @@ assets:
         Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else
         in the image.
       original: nota-blanca-01.png
+  vasos-prueba:
+    archivo: salas/capa-vasos-prueba.webp
+    tipo: capa
+    uso: Los tres vasos de prueba de la bandeja. Desaparecen cuando el jugador los coge; los blancos se quedan.
+    tamano:
+    - 192
+    - 102
+    sala: cafeteria
+    posicion:
+      x: 1055
+      y: 390
+      ancho: 160
+      alto: 85
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 643162450
+      lote: 2
+      posicion: 2
+      prompt: 'Remove only the three paper cups with yellow, blue and red tape bands from the front of the tray,
+        leaving the stacks of plain white cups behind them and the empty front of the tray. Keep everything else
+        exactly the same: same room, same objects, same positions, same camera angle, same colors and same drawing
+        style.'
+      original: vasos-prueba-02.png
+      de: cafeteria
+      pegado: solo la zona cambiada
+      zona:
+      - 1290
+      - 495
+      - 150
+      - 85

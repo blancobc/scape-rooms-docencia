@@ -8,9 +8,6 @@ define encargada = Character("Encargada", color="#a6ead5")
 init python:
     gui.init(1280, 720)
 
-image cafeteria = Transform("images/cafeteria.png", xysize=(1280, 720), fit="cover")
-image maquina con_vaso = Transform("images/maquina.png", xysize=(1280, 720), fit="cover")
-image maquina vacia = Transform("images/maquina-vacia.png", xysize=(1280, 720), fit="cover")
 
 define cambio_vaso = Dissolve(0.2)
 image encargada hablando = Transform("images/encargada-neutra.webp", xysize=(660, 610), fit="contain")

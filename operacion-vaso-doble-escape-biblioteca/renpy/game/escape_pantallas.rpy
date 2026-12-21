@@ -72,12 +72,14 @@ image fondo_maquina_cerrada = fondo("sala-maquina-cerrada.webp", alternativa=Sol
 image fondo_maquina_abierta = fondo("sala-maquina-abierta.webp", alternativa=Solid("#203030"))
 image fondo_panel = fondo("sala-panel-tecnico.webp", alternativa=marcador_panel())
 # Capas recortadas de la propia sala: tamaño y posición en catalogo.yaml de la biblioteca.
-image capa_papelera = imagen_o_marcador("capa-papelera.webp", "Papelera", 185, 295, fondo="#3a4a4c", tam=16)
-image capa_bandeja = imagen_o_marcador("capa-bandeja-vasos.webp", "Bandeja", 270, 125, fondo="#3a4a4c", tam=16)
+image capa_papelera = imagen_o_marcador("capa-papelera.webp", "Papelera", 215, 295, fondo="#3a4a4c", tam=16)
+image capa_vasos_prueba = imagen_o_marcador("capa-vasos-prueba.webp", "Vasos", 160, 85, fondo="#3a4a4c", tam=14)
 # La sala de la biblioteca va sin los objetos de las capas: se montan aquí para que estén en todas las escenas.
+# Los vasos de prueba desaparecen cuando el jugador los coge; los blancos siguen en la bandeja.
 image fondo_cafeteria = Fixed(fondo("sala-cafeteria.webp", alternativa=Solid("#203030")),
-                              Transform("capa_bandeja", xpos=1010, ypos=355),
-                              Transform("capa_papelera", xpos=550, ypos=425), xysize=(1280, 720))
+                              ConditionSwitch("'vasos' not in inventario", Transform("capa_vasos_prueba", xpos=1055, ypos=390),
+                                              "True", Null()),
+                              Transform("capa_papelera", xpos=520, ypos=425), xysize=(1280, 720))
 
 image hud_reloj = DynamicDisplayable(hud_reloj)
 image hud_penalizacion = DynamicDisplayable(hud_penalizacion)

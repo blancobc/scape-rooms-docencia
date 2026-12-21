@@ -30,11 +30,39 @@ assets:
       - {id: mesas, etiqueta: Mesas, x: 300, y: 390, ancho: 215, alto: 160}
       - {id: papelera, etiqueta: Papelera, x: 570, y: 440, ancho: 110, alto: 200}
 
-  - id: bandeja-vasos
+  # Vasos de prueba: el modelo no los añade sobre la sala entera, porque la bandeja se ve pequeña.
+  # Se retoca un recorte ampliado y se devuelve a la sala (references/produccion.md):
+  #   elegir.py L bandeja-encuadre --recortar cafeteria 1152 390 384 216
+  #   generar.py L --solo bandeja-vasos-prueba   ·   elegir.py L bandeja-vasos-prueba N --entera
+  #   elegir.py L cafeteria --pegar bandeja-vasos-prueba
+  # Después, las capas: se generan sobre la sala ya con los vasos.
+  - id: bandeja-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado de la bandeja de la cafetería (x 1152, y 390, 384 × 216). Se hace con elegir.py --recortar.
+    contenido: Crop of the cafeteria.   # no se genera
+
+  - id: bandeja-vasos-prueba
+    tipo: sala
+    final: false
+    de: bandeja-encuadre
+    uso: El recorte con los tres vasos de prueba delante de los vasos blancos. Se pega en la cafetería.
+    cambio: >-
+      Redraw this image with crisp clean dark outlines.
+      The tray now has two rows. The back row keeps all the stacks of plain white paper cups.
+      In a new front row, at the front edge of the tray, stand exactly three single paper cups,
+      each with a wide tape band around the middle: yellow on the left, blue in the middle, red on the right
+    conservar: >-
+      same stacks of plain white cups at the back of the tray, same side table, same wall, same green machine,
+      same positions, same framing, same camera angle, same colors and same drawing style
+
+  - id: vasos-prueba
     tipo: capa
     sala: cafeteria
-    uso: Vasos de la bandeja. Desaparecen cuando el jugador coge los de prueba.
-    cambio: Remove all the white paper cups from the tray on the side table, leaving the tray empty
+    uso: Los tres vasos de prueba de la bandeja. Desaparecen cuando el jugador los coge; los blancos se quedan.
+    cambio: >-
+      Remove only the three paper cups with yellow, blue and red tape bands from the front of the tray,
+      leaving the stacks of plain white cups behind them and the empty front of the tray
 
   - id: papelera
     tipo: capa

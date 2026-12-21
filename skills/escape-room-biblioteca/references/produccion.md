@@ -56,7 +56,8 @@ $PY validar.py                             # 5. sin errores
 | Avisa de desplazamiento o cambio excesivo | Otro candidato: ese ha redibujado la escena. Si has usado `--zona`, mira el resultado: el aviso mide toda la imagen |
 | Quedan restos de color al recortar | Si es una sombra, otro candidato. Si es el color, `fondo: verde` o `fondo: blanco` en la lista, y volver a generar |
 | Dos capas se tocan | Júntalas en una |
-| Una vista cercana no se parece a la sala | Parte de un recorte de la sala: toma la zona de la sala ya preparada sin capas, amplíala a 1536 × 864 e impórtala como imagen intermedia (`final: false`, con el recorte anotado en `uso`) con `elegir.py --importar`. La vista va con `de` a ese recorte y un `cambio` que pide redibujarla nítida; se elige con `--entera`. Así salió `maquina-cerrada` |
+| Una vista cercana no se parece a la sala | Parte de un recorte de la sala: `elegir.py L <recorte> --recortar <sala> X Y ANCHO ALTO` (imagen intermedia con `final: false`, en proporción 16:9). La vista va con `de` al recorte y un `cambio` que pide redibujarla nítida; se elige con `--entera`. Así salió `maquina-cerrada` (entonces se recortó a mano y se importó) |
+| El modelo no añade o no cambia algo pequeño de una sala (tres vasos en una bandeja) | Retoca un recorte ampliado y devuélvelo: `--recortar` la zona, un asset intermedio con `de` y `cambio` que se elige con `--entera`, y `elegir.py L <sala> --pegar <retoque>`, que lo reduce y pega solo lo que ha cambiado. Queda como una edición más de la sala. Después hay que rehacer sus capas. Así salieron los vasos de prueba |
 | ComfyUI se cierra con «Memory access fault» | Fallo esporádico del controlador ([comfyui.md](comfyui.md)). Vuelve a abrirlo y repite la orden: no se pierde nada |
 
 ## Fase 1: por dónde empezar

@@ -30,7 +30,8 @@ def guardar_webp(img, ruta):
 
 def procedencia(e):
     """Datos para repetir la imagen: los de su creación y los de cada edición."""
-    campos = ("modelo", "flujo", "semilla", "lote", "posicion", "prompt", "original", "de", "pegado", "zona", "importada")
+    campos = ("modelo", "flujo", "semilla", "lote", "posicion", "prompt", "original", "de", "pegado", "zona", "recorte",
+              "importada")
     datos = {k: e[k] for k in campos if e.get(k) is not None}
     if e.get("ediciones"):
         datos["ediciones"] = [{k: x[k] for k in campos if x.get(k) is not None} for x in e["ediciones"]]

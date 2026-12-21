@@ -150,9 +150,9 @@ label final_escape:
             encargada "El móvil y la cola me lo han dicho a la vez."
 
     if tipo_final == "abandono":
-        call screen tarjeta("Fin de la partida", "Operación Vaso Doble", "La máquina se queda fuera de servicio. Tus respuestas hasta ahora quedan registradas.", "Responder encuesta final")
+        call screen tarjeta("Fin de la partida", "Operación Vaso Doble", "La máquina se queda fuera de servicio. Tus respuestas hasta ahora quedan registradas.", "Responder encuesta final", xalign=0.96)
     else:
-        call screen tarjeta("Reparación completada", "Operación Vaso Doble", "Reparaste los cinco fallos y configuraste el aviso de capacidad. El circuito de devolución permite lavar los vasos y volver a usarlos.", "Responder encuesta final")
+        call screen tarjeta("Reparación completada", "Operación Vaso Doble", "Reparaste los cinco fallos y configuraste el aviso de capacidad. El circuito de devolución permite lavar los vasos y volver a usarlos.", "Responder encuesta final", xalign=0.96)
     $ registro_actual.cerrar_reto()
     $ registro_actual.anotar("fin_juego")
     call encuesta_posterior

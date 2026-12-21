@@ -1,6 +1,6 @@
 # Recorridos automáticos del modo escape.
 # Ejecutar desde la carpeta del SDK, pasando la carpeta del proyecto (la que contiene game/):
-#   ./renpy.sh ~/Claude_Workspace/GitHub/scape-rooms-docencia/operacion-vaso-doble-escape/renpy test --overwrite-screenshots
+#   ./renpy.sh ~/Claude_Workspace/GitHub/scape-rooms-docencia/operacion-vaso-doble-escape-biblioteca/renpy test --overwrite-screenshots
 # Las capturas se guardan en tests/screenshots/ (ignorado por git).
 # «default» juega la partida completa, con errores previstos, y acaba en la prórroga.
 # «abandono» empieza otra partida y la abandona desde el menú de pausa.

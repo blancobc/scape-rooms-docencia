@@ -2,9 +2,10 @@
 
 Copia de [operacion-vaso-doble-escape](../operacion-vaso-doble-escape/README.md) que usa las imágenes de la fase 1 de la biblioteca (`skills/escape-room-evaluable/assets/biblioteca/`) en lugar de las provisionales. El juego, los retos y el registro son los mismos. Cambia:
 
-- **Imágenes:** salas, capas, encargada y objetos en WebP, copiados de la biblioteca a `renpy/game/images/`. Se han quitado de esta copia los PNG con el mismo nombre que un WebP nuevo.
+- **Imágenes:** salas, capas, encargada y objetos en WebP, copiados de la biblioteca a `renpy/game/images/`. Se han quitado de esta copia los PNG antiguos y `assets.yaml`.
 - **Zonas** (`escape_datos.rpy`): las de `catalogo.yaml`.
-- **Capas** (`escape_flujo.rpy`): bandeja de vasos y papelera, en la posición que da el catálogo.
+- **Capas** (`escape_pantallas.rpy`, dentro de `fondo_cafeteria`): los tres vasos de prueba de la bandeja, que desaparecen al cogerlos, y la papelera, en la posición que da el catálogo.
+- **Pantalla final:** la tarjeta va a la derecha para que se vea a la encargada.
 - **Encargada:** neutra al hablar, preocupada al dar la llave, pensativa al plantear el aviso, contenta si se acaba a tiempo y, en el aviso, según el umbral elegido.
 - **Pantalla de la máquina** (`screens.rpy`): se coloca sobre la nueva pantalla, y el texto pasa a oscuro cuando se enciende en verde.
 - **Partidas guardadas:** en otra carpeta (`operacion-vaso-doble-escape-biblioteca`), para no mezclarlas con las del original.
@@ -21,9 +22,9 @@ Los contenidos, el ODS 12 y las encuestas comunes son los del original, para pod
 Desde la carpeta del SDK de Ren'Py (8.6), pasando la carpeta del proyecto, que es la que contiene `game/`:
 
 ```bash
-./renpy.sh <ruta>/operacion-vaso-doble-escape/renpy                                    # jugar
-./renpy.sh <ruta>/operacion-vaso-doble-escape/renpy lint                               # revisar el código
-./renpy.sh <ruta>/operacion-vaso-doble-escape/renpy test --overwrite-screenshots      # pruebas automáticas
+./renpy.sh <ruta>/operacion-vaso-doble-escape-biblioteca/renpy                                    # jugar
+./renpy.sh <ruta>/operacion-vaso-doble-escape-biblioteca/renpy lint                               # revisar el código
+./renpy.sh <ruta>/operacion-vaso-doble-escape-biblioteca/renpy test --overwrite-screenshots      # pruebas automáticas
 ```
 
 Las pruebas juegan dos partidas: una completa, con errores previstos en cada reto, que termina en la prórroga, y otra que se abandona desde el menú de pausa. Guardan capturas en `renpy/tests/screenshots/`, que git ignora.
@@ -40,9 +41,9 @@ Las pruebas juegan dos partidas: una completa, con errores previstos en cada ret
 | `maquina_estados.py` | Simulador de máquinas de estados del banco, independiente de Ren'Py |
 | `reloj_partida.py`, `registro_partida.py` | Cuenta atrás y registro CSV |
 | `prueba_recorrido.rpy` | Pruebas automáticas |
-| `../assets.yaml`, `../herramientas/dibujar_provisionales.py` | Imágenes pendientes y script de las provisionales |
+| `images/` | Imágenes de la biblioteca (WebP) y la marca de zona (`marca-zona.png`) |
 
-Para ajustar el pilotaje basta con editar los datos: `LIMITE_S`, `COSTE_PISTA_S` y `PENALIZACION_CANDADO_S` en `escape_datos.rpy`; textos, objetivos y errores en cada `escape_retoN.rpy`. Una imagen nueva con el nombre que indica `assets.yaml` sustituye al marcador sin tocar el código.
+Para ajustar el pilotaje basta con editar los datos: `LIMITE_S`, `COSTE_PISTA_S` y `PENALIZACION_CANDADO_S` en `escape_datos.rpy`; textos, objetivos y errores en cada `escape_retoN.rpy`. Las imágenes salen de la biblioteca: para cambiar una, se sustituye allí, se copia a `images/` con el mismo nombre y, si cambian sus zonas o la posición de una capa, se actualizan `escape_datos.rpy` o `escape_pantallas.rpy` con los valores de `catalogo.yaml`.
 
 ## Registro CSV (versión 2)
 
@@ -94,4 +95,4 @@ Las matrices comunes no cambian. La última pantalla añade, con la escala de ac
 
 ## Imágenes
 
-Se reutilizan los fondos y personajes del original. El panel técnico, la papelera, los objetos del inventario y la marca de zonas sin explorar son provisionales, dibujados con `herramientas/dibujar_provisionales.py`, hasta generar los definitivos (ver `assets.yaml`).
+Salen de la biblioteca de imágenes (`skills/escape-room-evaluable/assets/biblioteca/`), donde `catalogo.yaml` guarda su procedencia, sus zonas y la posición de las capas, y `LICENCIA.md` la declaración de uso de IA. Solo la marca de las zonas sin explorar sigue siendo la provisional del original.

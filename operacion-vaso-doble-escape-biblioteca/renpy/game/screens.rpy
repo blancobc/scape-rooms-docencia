@@ -47,11 +47,11 @@ screen accion(etiqueta):
     textbutton etiqueta action [Function(registrar_boton, etiqueta), Return()] style "boton" xalign 0.5 yalign 0.88
     key "game_menu" action Show("pausa")
 
-screen tarjeta(seccion, titulo, detalle, boton, acento="#fff6e5"):
+screen tarjeta(seccion, titulo, detalle, boton, acento="#fff6e5", xalign=0.5):
     modal True
     add Solid("#071e227c")
     frame:
-        xalign 0.5
+        xalign xalign
         yalign 0.5
         xmaximum 680
         padding (38, 32)

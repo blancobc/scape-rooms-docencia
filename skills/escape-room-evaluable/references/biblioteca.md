@@ -2,7 +2,7 @@
 
 Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-biblioteca`, que no hace falta para usarlas.
 
-**Estado (22/12/2026):** la biblioteca tiene 101 imágenes de las fases 1 y 2: 20 salas y vistas, 18 capas, 32 objetos, 7 primeros planos y 6 personajes con 4 expresiones cada uno. Qué salas hay y para qué sirven, en [diseño](diseno.md) §4; cómo se ponen en un juego, en [Ren'Py](renpy.md) §1.
+**Estado (22/12/2026):** la biblioteca tiene 213 imágenes: 48 salas y vistas, 46 capas, 60 objetos, 7 primeros planos y 52 de personajes (6 personajes y 7 ropas de oficio, con 4 expresiones cada uno). Qué salas hay y para qué sirven, en [diseño](diseno.md) §4; cómo se ponen en un juego, en [Ren'Py](renpy.md) §1.
 
 ## Archivos
 
@@ -12,7 +12,7 @@ assets/biblioteca/
   LICENCIA.md       origen de las imágenes y texto para los créditos
   salas/            sala-<id>.webp y capa-<id>.webp
   objetos/          objeto-<id>.webp y detalle-<id>.webp
-  personajes/       <personaje>-<expresion>.webp
+  personajes/       <personaje>-<expresion>.webp y <personaje>-<ropa>-<expresion>.webp
 ```
 
 ## `catalogo.yaml`
@@ -79,6 +79,31 @@ Cuando el jugador recoge una de estas capas, recibe este objeto:
 | `sala-servidores-armario` | `disco-armario` | `disco-duro` |
 | `cuarto-tecnico-cuadro` | `fusible-cuadro` | `fusible` |
 | `archivo-cajon` | `carpeta-cajon` | `carpeta` |
+| `oficina-fotocopiadora` | `toner-fotocopiadora` | `toner` |
+| `almacen-caja` | `lector-caja` | `lector-codigos` |
+| `consulta-medica-botiquin` | `pastillas-botiquin` | `bote-pastillas` |
+| `comisaria-taquilla` | `bolsa-taquilla` | `bolsa-pruebas` |
+| `sala-juicio-estrado` | `mazo-estrado` | `mazo` |
+| `salon-actos-atril` | `microfono-atril` | `microfono` |
+| `residencia-mesa` | `auriculares-mesa` | `auriculares` |
+| `taller-mecanico-carro` | `bujia-carro` | `bujia` |
+| `cocina-restaurante-frigorifico` | `tarro-frigorifico` | `tarro-especias` |
+| `invernadero-mesa` | `tijeras-mesa` | `tijeras-podar` |
+| `plato-television-control` | `claqueta-control` | `claqueta` |
+| `anden-estacion-consigna` | `maleta-consigna` | `maleta` |
+| `laboratorio-arqueologia-mesa` | `hacha-mesa` | `hacha-pulimentada` |
+| `museo-vitrina` | `vasija-vitrina` | `vasija` |
+
+## Personajes con ropa de oficio
+
+`tecnico-mono-neutro` es el personaje `tecnico` con la ropa `mono` y la cara `neutro`. En `juego.yaml` se usa como si fuera otro personaje, con `imagen`:
+
+```yaml
+personajes:
+  mecanico: {nombre: Mecánico, imagen: tecnico-mono, expresiones: [neutro, contento]}
+```
+
+Las ropas que hay, en [diseño](diseno.md) §4. `conserje` y `alumno` solo tienen la suya.
 
 ## Reglas para quien diseña un juego
 

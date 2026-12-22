@@ -1,6 +1,6 @@
 # Guía de assets
 
-Cómo son las imágenes de los juegos de modo escape y qué deben cumplir. El formato con el que se registran está en `../../escape-room-evaluable/references/biblioteca.md`. Lo marcado como **por probar** aún no se ha comprobado con el modelo; el resto sale de la producción de las fases 1 y 2 (diciembre de 2026) o del código del piloto.
+Cómo son las imágenes de los juegos de modo escape y qué deben cumplir. El formato con el que se registran está en `../../escape-room-evaluable/references/biblioteca.md`. Lo marcado como **por probar** aún no se ha comprobado con el modelo; el resto sale de la producción de las tres fases (diciembre de 2026) o del código del piloto.
 
 ## 1. Estilo
 
@@ -47,9 +47,16 @@ El modelo entiende frases normales en inglés. En la lista solo se escribe el **
 - **Superficies lisas:** descríbelas en positivo («plain smooth front»).
 - **Iconos que repiten una capa:** describe la capa tal como ha quedado (forma, color, cierre), no el objeto en general.
 - **Color:** en una imagen nueva, un código como `#0a50f0` acertó con el USB, pero no con el matraz. En los retoques con código, los ocho salieron demasiado oscuros; con el USB funcionó pedir una diferencia pequeña («a little less cyan»). Un color puede no salir: si el icono se reconoce, no insistas.
+- **Hueco en una mesa** para el objeto que se añadirá en la vista: «one at each end, with a wide empty stretch of table between them». Con «far from each other» salían juntos.
+- **Proporciones:** dilas de forma explícita. «Clearly wider than it is tall» arregló una batería que salía como una caja alta, y «only three times longer than it is wide», una bujía muy fina.
+- **Formas poco comunes:** describe la silueta, no el nombre. «Polished axe» daba mangos y hoces; «the simple outline of a wide water drop, with one wide thin edge at the bottom», no.
+- **Aparatos con luz:** pídelos apagados («turned off, with no glow around it»). Un foco encendido tiñe la pared y deja mala la capa.
+- **Barras finas:** evítalas en las capas. Un carro de jaula se cambió por una plataforma maciza con asa.
+- **Tren o coche junto a una pared:** di adónde va. Sin un túnel, el tren parecía chocar contra el fondo.
+- **Bata de laboratorio:** «lab coat» salía como una americana. Funcionó «loose long… straight wide work coat, without a waist shape».
 - **Papel apaisado:** «landscape format» no basta, porque el modelo llena el cuadrado. Funcionó «a long horizontal rectangle twice as wide as it is tall, with wide empty background above and below it».
 - **Esquinas y pliegues en primeros planos:** evítalos. Traen sombras o dobleces raros; «completely flat, four straight corners» salió limpio.
-- **Parecidos no buscados:** mira el icono sin leer su nombre. Un plano con cuatro habitaciones iguales parecía una ventana; el chip de la tarjeta, una moneda; y una marca de corrección, una «V».
+- **Parecidos no buscados:** mira el icono sin leer su nombre. Un borne con forma de «+» parecía una cruz y «shaped like a pistol», para un lector, dio un arma. Un plano con cuatro habitaciones iguales parecía una ventana; el chip de la tarjeta, una moneda; y una marca de corrección, una «V».
 
 ## 2. Especificación
 

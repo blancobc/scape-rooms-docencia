@@ -42,7 +42,22 @@ Este kit es mayor que el resto porque el juego ya está diseñado.
 
 ### Fase 3: ciudad, oficios y patrimonio
 
-`salon-actos`, `residencia`, `taller-mecanico`, `invernadero`, `laboratorio-arqueologia`, `museo`, `comisaria`, `sala-juicio`, `consulta-medica`, `oficina`, `cocina-restaurante`, `plato-television`, `anden-estacion` y `almacen` (nuevo).
+| Kit | Vista cercana | Capas | Objetos propios |
+| --- | --- | --- | --- |
+| `laboratorio-arqueologia` | Mesa de clasificación | Criba, hacha | Hacha pulimentada, paletín |
+| `museo` | Vitrina | Cordón, vasija | Vasija, audioguía |
+| `oficina` | Fotocopiadora | Planta, tóner | Tóner, archivador de anillas |
+| `almacen` (nuevo) | Caja de embalaje abierta | Transpaleta, lector | Lector de códigos, precinto |
+| `consulta-medica` | Botiquín | Biombo, pastillas | Bote de pastillas, fonendoscopio |
+| `comisaria` | Taquilla abierta | Pizarra con ruedas, bolsa | Bolsa de pruebas, placa |
+| `sala-juicio` | Mesa del juez | Perchero con toga, mazo | Mazo, balanza de la justicia |
+| `salon-actos` | Interior del atril | Altavoz, micrófono | Micrófono, invitación |
+| `residencia` | Mesa de estudio | Guitarra, auriculares | Auriculares, hucha |
+| `taller-mecanico` | Cajón de herramientas | Neumáticos, bujía | Bujía, batería de coche |
+| `cocina-restaurante` | Interior del frigorífico | Saco de harina, tarro | Tarro de especias, termómetro de cocina |
+| `invernadero` | Mesa de semilleros | Carretilla, tijeras | Tijeras de podar, sobre de semillas |
+| `plato-television` | Mesa de control | Foco, claqueta | Claqueta, tarjeta de memoria |
+| `anden-estacion` | Consigna abierta | Carro de equipajes, maleta | Maleta, gorra de jefe de estación |
 
 En total son 23 kits: 20 tienen equivalente en `novela-visual-evaluable` y 3 son nuevos, típicos del género.
 
@@ -51,7 +66,7 @@ En total son 23 kits: 20 tienen equivalente en `novela-visual-evaluable` y 3 son
 - **Exteriores abiertos** (parque, plaza, paseo marítimo, dolmen, castro…): cuesta justificar un encierro y tienen pocos objetos. Si un juego los necesita, sirven como imagen de introducción o de final.
 - **Lugares casi iguales a otro ya elegido** (laboratorio de noche, sala de ensayo, sala de reuniones, cocina de casa…): se obtienen editando la luz o los muebles de un kit. **Por probar.**
 
-En `museo` y `laboratorio-arqueologia`, el docente de la asignatura revisa el rigor antes de usarlos, como ya advierte `novela-visual-evaluable`.
+`museo` y `laboratorio-arqueologia` se terminaron **sin la revisión del docente de Prehistoria**, que está pendiente y puede traer cambios. Lo más dudoso: los fragmentos de cerámica, que parecen carne; el hacha de la mesa, que parece un canto rodado; y la forma de la criba, la vasija y las puntas de piedra.
 
 ## Personajes
 
@@ -68,7 +83,19 @@ En un escape room hablan menos que en una novela. Tienen tres funciones: dar la 
 
 - **Fases:** `encargada` en la 1; `conserje`, `profesora`, `tecnico`, `alumna` y `alumno` en la 2. Son los seis definitivos: `investigadora` y `vigilante`, previstos al principio, se resuelven con ropa.
 - **Expresiones:** `neutra`, `contenta`, `preocupada` y `pensativa`, con la concordancia que toque en cada nombre.
-- **Ropa de oficios:** funciona. En la fase 2 se probaron una bata, un mono y un uniforme sanitario, y los tres pasaron sin costura y con la misma cabeza. Se produce en la fase 3; el método está en [produccion.md](produccion.md), «Zonas de cada personaje». **Por probar:** combinar cabeza y cuerpo sin ComfyUI, para que cada ropa necesite una sola edición en lugar de cuatro.
+- **Ropa de oficios** (fase 3): siete prendas con las cuatro caras. Se llaman `<personaje>-<ropa>-<expresion>`, como `tecnico-mono-neutro`. El método está en [produccion.md](produccion.md), «Ropa de oficios».
+
+| Prenda | Para |
+| --- | --- |
+| `tecnico-mono` | Taller y almacén |
+| `tecnico-vigilante` | Museo, comisaría y estación |
+| `profesora-sanitaria` | Consulta médica |
+| `profesora-investigadora` | Laboratorios |
+| `profesora-toga` | Sala de juicio |
+| `encargada-cocinera` | Cocina de restaurante |
+| `alumna-campo` | Arqueología e invernadero |
+
+`conserje` y `alumno` no cambian de ropa.
 
 ## Objetos comunes
 
@@ -92,6 +119,6 @@ Los que se leen tienen además un primer plano en blanco, y algunos valen para v
 | --- | --- | --- |
 | 1 | Kit de la cafetería, `encargada` y dos primeros planos | 16 |
 | 2 | 8 kits, 5 personajes, objetos comunes y 5 primeros planos | 85 |
-| 3 | 14 kits y ropa de oficios | Unas 84 de los kits, más la ropa que se decida |
+| 3 | 14 kits y siete ropas de oficios | 112 |
 
-Cada fase se puede usar sin esperar a la siguiente. Entre una y otra se revisa el método, y la lista de la fase 3 se decide con lo que pidan los docentes.
+En total, 213 imágenes. Las tres fases están terminadas; lo que se añada después depende de lo que pidan los docentes.

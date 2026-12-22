@@ -62,7 +62,11 @@ $PY validar.py                             # 5. sin errores
 | Una sala cambia después de sacar un recorte con `--recortar` | **Los scripts no avisan** de que la vista cercana ha quedado antigua (con las capas, sí). Vuelve a recortar, genera otra vez la vista y rehaz su capa |
 | Un objeto de una sala sale enredado o fusionado con otro | Retocarlo conserva el enredo. Quítalo primero («Remove…») y pídelo de nuevo sobre el hueco. Así salieron los libros, el fusible y la carpeta |
 | Un ojo mira hacia otro lado | Retoque con `--zona` solo sobre ese ojo |
-| Tres tandas y sigue sin salir | Para y propón otra solución: otra forma, un retoque o aceptar la diferencia |
+| El objeto añadido a una vista sale pequeño o flota delante del mueble | Cierra más el recorte de la sala y di dónde se apoya («its bottom edge rests on the flat desk top») |
+| Al quitar un objeto queda un parche o un rectángulo en la pared | Es el tono. Da a la capa un `conservar` propio que fije los colores («exactly the same blue tones and the same soft light on the wall»), o amplía la zona hasta incluir el mueble entero de detrás |
+| Al quitar un objeto queda su sombra o su reflejo | Amplía la `--zona` hasta incluirlos |
+| Borrar algo pequeño estropea lo que tiene al lado | Si no molesta, déjalo. Pegar una zona mínima junto a otro objeto lo daña |
+| Tres tandas y sigue sin salir | Para y propón otra solución: otra forma, un retoque o aceptar la diferencia. Con un objeto, cámbialo por otro más macizo: el silbato de la estación acabó siendo una gorra |
 | ComfyUI se cierra con «Memory access fault» | Fallo esporádico del controlador. Vuelve a abrirlo ([comfyui.md](comfyui.md), «Abrir y reiniciar») y repite la orden: no se pierde nada |
 
 ## Zonas de cada personaje
@@ -74,17 +78,34 @@ Para `elegir.py --zona X Y ANCHO ALTO`. La ropa usa `0 Y 832 (1216−Y)`, con la
 | `tecnico` | 330 190 210 214 | 404 |
 | `profesora` | 325 185 210 295 | 485 |
 | `conserje` | 335 100 190 308 | 408 |
-| `alumna` | 300 140 240 305 | 655, por debajo del pañuelo |
+| `encargada` | 230 120 370 330 (cabeza entera, fase 1) | 466 |
+| `alumna` | 300 140 240 305 | 480 |
 | `alumno` | 310 180 235 300 | 484 |
 
-En `conserje` y `alumno`, el cuello de la ropa sube a los lados por encima del corte (desde Y=365 y Y=450): con otra prenda quedarían restos, y hay que resolverlo en la fase 3. Falta medir `encargada`: en la fase 1 se pegó la cabeza entera (`230 120 370 330`).
+- **`encargada`:** no subas el corte de 466, porque sus expresiones ocupan hasta Y=465.
+- **`alumna`:** el corte cruza el pañuelo, pero solo se pega lo que cambia y los pliegues se conservan. Más abajo no vale: los hombros de la rebeca empiezan hacia Y=530.
+- **`conserje` y `alumno`:** el cuello de su ropa sube a los lados por encima del corte (desde Y=365 y Y=450). Con otra prenda quedarían restos; está sin resolver y por eso no cambian de ropa.
+
+### Ropa de oficios
+
+Cada prenda se genera una sola vez, sobre la cara neutra. Las demás caras se combinan con las que ya existen, sin ComfyUI:
+
+```bash
+$PY elegir.py $L tecnico-neutro --traer ~/IA/escape-assets/fase-2       # 1. caras de otra fase («final: false»)
+$PY generar.py $L --solo tecnico-mono-neutro                            # 2. la prenda, sobre la cara neutra
+$PY elegir.py $L tecnico-mono-neutro 1 --zona 0 404 832 812             # 3. pegar por debajo de la línea de corte
+$PY elegir.py $L tecnico-mono-contento --combinar tecnico-contento      # 4. las otras tres caras
+```
+
+Mira después las cuatro caras juntas y el cuello ampliado. `elegir.py` avisa de cambio fuera de la zona y de zona muy grande: es normal al cambiar de ropa. También avisa si la ropa toca más del 10 % de la cara; en `tecnico` pasa y no se nota.
 
 ## Tandas grandes
 
 - Lanza las imágenes en una sola serie, no en paralelo: `generar.py` guarda el registro al terminar cada una. **No uses `elegir.py` mientras genera**, porque se perdería la elección.
 - Si ComfyUI se cierra, ábrelo y repite la orden: continúa por donde iba. Con `--otra` no: repite solo los `id` que falten.
 - Enseña los iconos juntos: a 52 px reales sobre `#103c3b` y al lado de su capa.
-- Cuenta con unos 20 s por cada cuatro objetos nuevos y unos 35 s por cada cuatro retoques.
+- Cuenta, por cada cuatro imágenes, con unos 18 s los objetos, 22 s las salas nuevas, 31 s la ropa y 43 s las ediciones de una sala.
+- Genera juntas las salas de varios kits, y después sus vistas, sus capas y sus objetos. Así se elige una hoja por paso y se espera menos.
 
 ## Fases hechas
 
@@ -92,6 +113,7 @@ En `conserje` y `alumno`, el cuello de la ropa sube a los lados por encima del c
 |---|---|---|
 | 1 | `listas/fase-1.yaml` | 16 |
 | 2 | `listas/fase-2.yaml` | 85 |
+| 3 | `listas/fase-3.yaml` | 112 |
 
 Las finales están en `skills/escape-room-evaluable/assets/biblioteca/`, con las zonas de todas las salas.
 

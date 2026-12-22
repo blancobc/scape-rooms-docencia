@@ -40,7 +40,7 @@ Va después del último reto. No se corrige: queda registrada.
 
 ## 4. Salas disponibles
 
-Elige las salas al proponer la historia, porque limitan lo que se puede contar. **Mira antes las láminas:** [1](laminas/salas-1.jpg) (cafetería y despacho), [2](laminas/salas-2.jpg) (informática, servidores y biblioteca), [3](laminas/salas-3.jpg) (aula, química y cuarto técnico) y [4](laminas/salas-4.jpg) (archivo). Se ven con sus capas puestas y el nombre de cada zona. Cada una tiene una vista cercana. Entre paréntesis, los identificadores de las zonas; la **capa** es lo que se puede quitar o hacer aparecer.
+Elige las salas al proponer la historia, porque limitan lo que se puede contar. **Mira antes las láminas:** [1](laminas/salas-1.jpg) (cafetería y despacho), [2](laminas/salas-2.jpg) (informática, servidores y biblioteca), [3](laminas/salas-3.jpg) (aula, química y cuarto técnico) y [4](laminas/salas-4.jpg) (archivo). Las otras 14 salas de la tabla, desde `oficina`, aún no tienen lámina: abre sus archivos, `assets/biblioteca/salas/sala-<id>.webp`. En las láminas, las salas se ven con sus capas puestas y el nombre de cada zona. Cada una tiene una vista cercana. Entre paréntesis, los identificadores de las zonas; la **capa** es lo que se puede quitar o hacer aparecer.
 
 | Sala | Zonas | Capa | Vista cercana, zonas y capa | Cerraduras que encajan |
 |---|---|---|---|---|
@@ -53,10 +53,25 @@ Elige las salas al proponer la historia, porque limitan lo que se puede contar. 
 | `aula-magistral` | `puerta`, `atril`, `pizarra`, `mesa`, `maletin` | `maletin` | `aula-magistral-mesa`: `pizarra`, `tizas`, `mando`, `papeles` · `mando-mesa` | Código o llave en `maletin`, que tiene cierres. Llave en `puerta` |
 | `cuarto-tecnico` | `estante`, `valvula`, `puerta`, `cuadro-electrico`, `caja` | `caja-carton` | `cuarto-tecnico-cuadro`: `interruptores`, `pantalla`, `cables`, `fusible` · `fusible-cuadro` | Llave en `cuadro-electrico`. Colocar `fusible` en `fusible` |
 | `cafeteria` | `maquina`, `bandeja`, `mostrador`, `mesas`, `papelera` | `papelera`, `vasos-prueba` | `maquina-cerrada` y `maquina-abierta`: `pantalla`, `compuerta`, `cerradura`, `rejilla`. `panel-tecnico`: `editor`, `banco`, `candado` | Llave en `cerradura`. Código en `candado` |
+| `oficina` | `puestos`, `planta`, `ventana`, `archivador`, `fotocopiadora` | `planta` | `oficina-fotocopiadora`: `pantalla`, `toner`, `bandeja` · `toner-fotocopiadora` | Código en `fotocopiadora`, que tiene pantalla. Colocar `toner` en `toner` |
+| `almacen` | `estanterias`, `transpaleta`, `porton`, `mesa`, `embalaje` | `transpaleta` | `almacen-caja`: `paquetes`, `lector`, `tubo` · `lector-caja` | Colocar `lector-codigos` en `lector`. `porton` sirve de paso |
+| `consulta-medica` | `camilla`, `biombo`, `ventana`, `botiquin`, `escritorio` | `biombo` | `consulta-medica-botiquin`: `vendas`, `cajas`, `pastillas`, `tensiometro` · `pastillas-botiquin` | Llave en `botiquin`, aunque la cerradura no se ve: dilo en el texto. Colocar `bote-pastillas` en `pastillas` |
+| `comisaria` | `taquillas`, `pizarra`, `mapa`, `puerta`, `escritorio` | `pizarra-ruedas` | `comisaria-taquilla`: `carpetas`, `caja`, `bolsa`, `camara` · `bolsa-taquilla` | Llave en `caja`, que tiene cierre, o en `taquillas`. `puerta` sirve de paso |
+| `sala-juicio` | `banquillo`, `toga`, `puerta`, `testigo`, `estrado` | `perchero-toga` | `sala-juicio-estrado`: `expedientes`, `mazo`, `codigo` · `mazo-estrado` | Colocar `mazo` en `mazo`. `puerta` sirve de paso |
+| `salon-actos` | `telon`, `altavoz`, `pantalla`, `puerta`, `atril` | `altavoz` | `salon-actos-atril`: `panel`, `papeles`, `microfono`, `botella` · `microfono-atril` | Código en `panel`, que tiene pantalla y mandos. Colocar `microfono` en `microfono` |
+| `residencia` | `cama`, `ventana`, `guitarra`, `armario`, `mesa` | `guitarra` | `residencia-mesa`: `auriculares`, `portatil`, `lampara` · `auriculares-mesa` | Código en `portatil`, como contraseña. Llave en `armario`, aunque la cerradura no se ve |
+| `taller-mecanico` | `coche`, `neumaticos`, `porton`, `panel`, `carro` | `neumaticos` | `taller-mecanico-carro`: `llaves`, `bujia`, `medidor`, `aceite` · `bujia-carro` | Colocar `bujia` en `bujia`. `porton` sirve de paso |
+| `cocina-restaurante` | `fogones`, `estante`, `saco`, `puerta`, `frigorifico` | `saco-harina` | `cocina-restaurante-frigorifico`: `verduras`, `leche`, `tarro`, `recipientes` · `tarro-frigorifico` | Colocar `tarro-especias` en `tarro`. `puerta` sirve de paso |
+| `invernadero` | `plantas`, `carretilla`, `puerta`, `riego`, `mesa` | `carretilla` | `invernadero-mesa`: `semillero`, `tijeras`, `macetas` · `tijeras-mesa` | Código en `riego`, que tiene pantalla. Llave en `puerta` |
+| `plato-television` | `mesa-presentador`, `foco`, `pantallas`, `camara`, `control` | `foco` | `plato-television-control`: `monitor`, `claqueta`, `mezclador` · `claqueta-control` | Código en `mezclador`, que tiene ocho botones. Colocar `claqueta` en `claqueta` |
+| `anden-estacion` | `tren`, `equipajes`, `panel`, `banco`, `consigna` | `carro-equipajes` | `anden-estacion-consigna`: `maleta`, `paraguas`, `pantalla`, `teclado` · `maleta-consigna` | Código en `teclado`, con nueve teclas en blanco. Colocar `maleta` en `maleta` |
+| `laboratorio-arqueologia` | `estantes`, `criba`, `fregadero`, `corcho`, `mesa` | `criba` | `laboratorio-arqueologia-mesa`: `bandeja`, `hacha`, `lampara` · `hacha-mesa` | Colocar `hacha-pulimentada` en `hacha`. Código en `estantes`, con cajas cerradas para numerar |
+| `museo` | `panel`, `puerta`, `cordon`, `pedestal`, `vitrina` | `cordon` | `museo-vitrina`: `vasija`, `cartela`, `puntas` · `vasija-vitrina` | `puerta` sirve de paso, tras retirar `cordon`. Colocar `vasija` en `vasija` |
 
 - **Una cerradura encaja con lo que se ve:** un ojo de cerradura se abre con llave, no con código.
 - **No inventes objetos que no están en la imagen.** Un detalle pequeño de algo que sí está, como un puerto USB en el atril, se puede contar en el texto.
 - **`cafeteria` solo sirve para historias sobre su máquina de devolución de vasos:** sus tres vistas cercanas son de ella.
+- **`laboratorio-arqueologia` y `museo` están pendientes de que los revise un docente de Prehistoria.** Si el juego es de esa materia, avisa al docente y que mire las piezas antes de usarlas.
 - **Una zona de una capa quitada se queda vacía:** adapta su texto con `despues` o con una variante.
 - **Personajes** ([lámina](laminas/personajes.jpg)), cada uno con cara neutra, contenta, preocupada y pensativa. El nombre y el carácter son libres, pero tienen que cuadrar con el aspecto:
   - `encargada`: mujer de mediana edad, con gafas y delantal verde;
@@ -65,7 +80,16 @@ Elige las salas al proponer la historia, porque limitan lo que se puede contar. 
   - `conserje`: hombre mayor, con bigote blanco y mono azul;
   - `alumna`: chica con hiyab azul y rebeca clara;
   - `alumno`: chico rubio con sudadera naranja.
-- **Objetos de inventario:** `agenda`, `cable-red`, `caja`, `candado`, `carpeta`, `carta`, `destornillador`, `disco-duro`, `examen`, `ficha-prestamo`, `frasco`, `fusible`, `guantes`, `libro`, `linterna`, `llave`, `llave-inglesa`, `llave-pequena`, `lupa`, `mando-proyector`, `matraz`, `memoria-usb`, `microfilm`, `nota`, `plano`, `reloj`, `sello`, `tarjeta-acceso`, `telefono`, `ticket`, `tizas` y `vasos`.
+- **Ropa de oficios,** con las mismas cuatro caras. En `juego.yaml` se pide con `imagen`, como `imagen: tecnico-mono`:
+  - `tecnico-mono`: mono azul, para taller o almacén;
+  - `tecnico-vigilante`: camisa celeste, corbata y hombreras, para museo, comisaría o estación;
+  - `profesora-sanitaria`: uniforme sanitario verde azulado;
+  - `profesora-investigadora`: bata blanca de laboratorio;
+  - `profesora-toga`: toga negra, para la sala de juicio;
+  - `encargada-cocinera`: chaqueta blanca de cocina;
+  - `alumna-campo`: chaleco verde de campo, para arqueología o invernadero.
+- **No uses en el mismo juego dos ropas de la misma persona como si fueran dos personajes:** tienen la misma cara.
+- **Objetos de inventario:** `agenda`, `archivador-anillas`, `audioguia`, `auriculares`, `balanza-justicia`, `bateria-coche`, `bolsa-pruebas`, `bote-pastillas`, `bujia`, `cable-red`, `caja`, `candado`, `carpeta`, `carta`, `claqueta`, `destornillador`, `disco-duro`, `examen`, `ficha-prestamo`, `fonendoscopio`, `frasco`, `fusible`, `gorra-estacion`, `guantes`, `hacha-pulimentada`, `hucha`, `invitacion`, `lector-codigos`, `libro`, `linterna`, `llave`, `llave-inglesa`, `llave-pequena`, `lupa`, `maleta`, `mando-proyector`, `matraz`, `mazo`, `memoria-usb`, `microfilm`, `microfono`, `nota`, `paletin`, `placa`, `plano`, `precinto`, `reloj`, `sello`, `sobre-semillas`, `tarjeta-acceso`, `tarjeta-memoria`, `tarro-especias`, `telefono`, `termometro-cocina`, `ticket`, `tijeras-podar`, `tizas`, `toner`, `vasija` y `vasos`.
 - **Si no hay sala que sirva,** adapta la historia a las que hay. Hacer imágenes nuevas es otro trabajo, con la skill `escape-room-biblioteca`.
 
 ## 5. Mapa

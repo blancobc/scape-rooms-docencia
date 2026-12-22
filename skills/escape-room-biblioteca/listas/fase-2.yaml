@@ -123,6 +123,11 @@ assets:
       and a brown leather chair behind it. On the desk, only one green desk lamp.
       On the far right, one window with white blinds.
       The floor in front is clear and empty.
+    zonas:
+      - {id: estanteria, etiqueta: Estantería, x: 0, y: 70, ancho: 328, alto: 570}
+      - {id: cuadro, etiqueta: Cuadro, x: 505, y: 115, ancho: 262, alto: 198}
+      - {id: globo, etiqueta: Globo terráqueo, x: 435, y: 400, ancho: 108, alto: 200}
+      - {id: escritorio, etiqueta: Escritorio, x: 690, y: 430, ancho: 530, alto: 210}
 
   # Al apartar el cuadro aparece la caja fuerte: la sala final lleva la caja y la capa es el cuadro.
   # Es una sola zona («cuadro»), del tamaño del cuadro; el juego le cambia la etiqueta.
@@ -149,6 +154,11 @@ assets:
       in the center, one small stack of blank cream envelopes;
       on the upper right, one wooden rubber stamp with a round handle;
       on the lower right, one round closed metal ink pad tin.
+    zonas:
+      - {id: agenda, etiqueta: Agenda, x: 198, y: 175, ancho: 300, alto: 398}
+      - {id: sobres, etiqueta: Sobres, x: 550, y: 265, ancho: 220, alto: 195}
+      - {id: sello, etiqueta: Sello, x: 845, y: 150, ancho: 152, alto: 155}
+      - {id: tinta, etiqueta: Tampón de tinta, x: 828, y: 392, ancho: 184, alto: 178}
 
   - id: agenda-cajon
     tipo: capa
@@ -171,6 +181,12 @@ assets:
       turned off, one plain light grey keyboard and one large white computer tower.
       In the center left of the floor, standing alone and far from the desks, one mustard yellow backpack.
       The floor in front is clear and empty.
+    zonas:
+      - {id: ordenadores, etiqueta: Ordenadores, x: 0, y: 262, ancho: 314, alto: 245}
+      - {id: pizarra, etiqueta: Pizarra, x: 318, y: 133, ancho: 342, alto: 197}
+      - {id: taquilla, etiqueta: Taquilla, x: 713, y: 150, ancho: 195, alto: 232}
+      - {id: puesto, etiqueta: Puesto del profesor, x: 908, y: 228, ancho: 352, alto: 290}
+      - {id: mochila, etiqueta: Mochila, x: 402, y: 402, ancho: 138, alto: 225}
 
   - id: mochila
     tipo: capa
@@ -199,6 +215,11 @@ assets:
     conservar: >-
       same desk, same monitor, same keyboard, same white computer tower, same wall, same positions, same framing,
       same camera angle, same colors and same drawing style
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 490, y: 66, ancho: 408, alto: 330}
+      - {id: teclado, etiqueta: Teclado, x: 318, y: 400, ancho: 520, alto: 122}
+      - {id: torre, etiqueta: Ordenador, x: 900, y: 160, ancho: 332, alto: 360}
+      - {id: usb, etiqueta: Memoria USB, x: 700, y: 524, ancho: 230, alto: 72}
 
   - id: usb-puesto
     tipo: capa

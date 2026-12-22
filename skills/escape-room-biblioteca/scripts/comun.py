@@ -169,7 +169,7 @@ def _frase(texto):
 def prompt_cambio(cambio, conservar, tipo):
     defecto = {
         "sala": "same room, same objects, same positions, same camera angle, same colors and same drawing style",
-        "personaje": "same person, same age, same wrinkles, same hair, same clothes, same pose, same framing, "
+        "personaje": "same person, same age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing, "
                      "same drawing style and same flat background color",
     }.get(tipo, "same object, same shape, same position, same colors, same drawing style and same flat background color")
     return f"{_frase(cambio)} Keep everything else exactly the same: {_frase(conservar or defecto)}"

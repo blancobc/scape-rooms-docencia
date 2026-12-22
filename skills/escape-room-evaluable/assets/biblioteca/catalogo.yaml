@@ -539,3 +539,492 @@ assets:
       - 495
       - 150
       - 85
+  tecnico-neutro:
+    archivo: personajes/tecnico-neutro.webp
+    tipo: personaje
+    uso: Técnico informático. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 918424279
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel character illustration of one adult. A man about 30 years old, a university IT
+        technician. Short tousled dark brown hair, short neat beard, brown eyes, smooth matte skin. Plain light
+        grey polo shirt with short sleeves and a buttoned collar. No glasses, no earrings, no badge. Waist-up portrait,
+        facing the viewer, arms relaxed at the sides, calm relaxed face, eyebrows level, mouth closed. Head, hair
+        and both arms fully inside the frame. Clean dark outlines, cel shading, slightly muted colors. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, no text, no logos.
+      original: tecnico-neutro-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 395394951
+        lote: 4
+        posicion: 4
+        prompt: 'His eyebrows are relaxed, softly curved and level, and his eyes are a little more open, giving
+          him a calm and friendly look. Keep everything else exactly the same: same young man about 30 years old,
+          same smooth clean skin, same nose, same closed mouth, same beard, same hair, same clothes, same pose,
+          same framing, same drawing style and same flat background color.'
+        original: tecnico-neutro-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 300
+        - 185
+        - 230
+        - 78
+  profesora-neutra:
+    archivo: personajes/profesora-neutra.webp
+    tipo: personaje
+    uso: Profesora y experta. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1935286071
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel character illustration of one adult. A woman about 40 years old, a university professor,
+        with brown skin. Curly black hair tied up in a high bun, dark brown eyes, smooth matte skin. Dark burgundy
+        blazer with long sleeves, open over a plain cream blouse. No glasses, no earrings, no necklace. Waist-up
+        portrait, facing the viewer, arms relaxed at the sides, calm relaxed face, eyebrows level, mouth closed.
+        Head, hair and both arms fully inside the frame. Clean dark outlines, cel shading, slightly muted colors.
+        Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, no text, no
+        logos.
+      original: profesora-neutra-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1111121701
+        lote: 4
+        posicion: 3
+        prompt: 'Her curly hair bun is completely filled with solid black hair, with no gaps. Keep everything else
+          exactly the same: same person, same calm face, same smooth forehead, same skin tone, same curls, same
+          clothes, same pose, same framing, same drawing style and same flat solid bright magenta background (#ff00ff).'
+        original: profesora-neutra-09.png
+        pegado: solo la zona cambiada
+        zona:
+        - 411
+        - 32
+        - 16
+        - 8
+  despacho:
+    archivo: salas/sala-despacho.webp
+    tipo: sala
+    uso: Despacho de un profesor, de día.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estanteria
+      etiqueta: Estantería
+      x: 0
+      y: 70
+      ancho: 328
+      alto: 570
+    - id: cuadro
+      etiqueta: Cuadro
+      x: 505
+      y: 115
+      ancho: 262
+      alto: 198
+    - id: globo
+      etiqueta: Globo terráqueo
+      x: 435
+      y: 400
+      ancho: 108
+      alto: 200
+    - id: escritorio
+      etiqueta: Escritorio
+      x: 690
+      y: 430
+      ancho: 530
+      alto: 210
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 765576054
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel background illustration. A tidy university professor's office in the daytime, wide
+        view. On the left, against the wall, one tall wooden bookcase full of books with plain spines. In the center
+        of the back wall, at eye level, one large framed painting of a simple mountain landscape, hanging alone
+        with plenty of empty wall around it. Below the painting and in front of the wall, standing alone on the
+        floor, one small globe on a wooden stand. On the right, one large wooden desk seen from the front, with
+        three closed drawers with round brass handles, and a brown leather chair behind it. On the desk, only one
+        green desk lamp. On the far right, one window with white blinds. The floor in front is clear and empty.
+        Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize. Clean
+        dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: despacho-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 833011047
+        lote: 2
+        posicion: 2
+        prompt: 'The wall above the framed painting is completely clean and plain, with no nail and no hook. Keep
+          everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+          and same drawing style.'
+        original: despacho-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 745
+        - 118
+        - 40
+        - 24
+  cuadro:
+    archivo: salas/capa-cuadro.webp
+    tipo: capa
+    uso: Cuadro de la pared. Al quitarlo aparece una caja fuerte.
+    tamano:
+    - 366
+    - 282
+    sala: despacho
+    posicion:
+      x: 480
+      y: 100
+      ancho: 305
+      alto: 235
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1932766282
+      lote: 4
+      posicion: 1
+      prompt: 'The framed painting is gone. In its place, in the center of that same wall area, there is one small
+        square grey metal wall safe, smaller than the painting, with one plain round dial and one small handle.
+        Around the safe there is only clean wall. Keep everything else exactly the same: same wall color, same bookcase,
+        same globe, same desk, same chair, same lamp, same window, same positions, same camera angle, same colors
+        and same drawing style.'
+      original: cuadro-01.png
+      de: despacho
+      pegado: solo la zona cambiada
+      zona:
+      - 585
+      - 118
+      - 350
+      - 280
+  despacho-cajon:
+    archivo: salas/sala-despacho-cajon.webp
+    tipo: sala
+    uso: Vista cercana del despacho. Cajón del escritorio abierto, visto desde arriba.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: agenda
+      etiqueta: Agenda
+      x: 198
+      y: 175
+      ancho: 300
+      alto: 398
+    - id: sobres
+      etiqueta: Sobres
+      x: 550
+      y: 265
+      ancho: 220
+      alto: 195
+    - id: sello
+      etiqueta: Sello
+      x: 845
+      y: 150
+      ancho: 152
+      alto: 155
+    - id: tinta
+      etiqueta: Tampón de tinta
+      x: 828
+      y: 392
+      ancho: 184
+      alto: 178
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1090186831
+      lote: 4
+      posicion: 3
+      prompt: 'Anime visual novel background illustration. Close-up view from directly above of one open wooden
+        desk drawer that fills the whole image. The drawer is the same warm brown wood as an office desk, with a
+        clean flat bottom. Inside, well separated from each other: on the left, one large closed brown leather diary
+        with a strap; in the center, one small stack of blank cream envelopes; on the upper right, one wooden rubber
+        stamp with a round handle; on the lower right, one round closed metal ink pad tin. Empty scene, no people.
+        Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: despacho-cajon-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 317002311
+        lote: 4
+        posicion: 3
+        prompt: 'The stack of cream paper in the center is now a small stack of closed cream envelopes seen from
+          the back, the top one with a clearly drawn large triangular flap. The front board of the drawer is plain
+          smooth wood. Keep everything else exactly the same: same drawer, same brown leather diary, same wooden
+          stamp, same round metal tin, same positions, same camera angle, same colors and same drawing style.'
+        original: despacho-cajon-07.png
+        pegado: solo la zona cambiada
+        zona:
+        - 650
+        - 305
+        - 290
+        - 250
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1578944077
+        lote: 2
+        posicion: 1
+        prompt: 'The outer front board of the drawer at the bottom of the image is one plain smooth dark brown wood
+          surface, with no oval, no hole and no handle. Keep everything else exactly the same: same drawer, same
+          brown leather diary, same cream envelopes, same wooden stamp, same round metal tin, same positions, same
+          camera angle, same colors and same drawing style.'
+        original: despacho-cajon-09.png
+        pegado: solo la zona cambiada
+        zona:
+        - 60
+        - 834
+        - 780
+        - 30
+  agenda-cajon:
+    archivo: salas/capa-agenda-cajon.webp
+    tipo: capa
+    uso: Agenda del cajón. Pasa al inventario (objeto «agenda»).
+    tamano:
+    - 432
+    - 522
+    sala: despacho-cajon
+    posicion:
+      x: 180
+      y: 160
+      ancho: 360
+      alto: 435
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 266094141
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the brown leather diary and its shadow from the drawer, leaving only the clean wooden bottom.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: agenda-cajon-01.png
+      de: despacho-cajon
+      pegado: solo la zona cambiada
+      zona:
+      - 215
+      - 190
+      - 410
+      - 520
+  laboratorio-informatica:
+    archivo: salas/sala-laboratorio-informatica.webp
+    tipo: sala
+    uso: Aula de ordenadores de la facultad.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: ordenadores
+      etiqueta: Ordenadores
+      x: 0
+      y: 262
+      ancho: 314
+      alto: 245
+    - id: pizarra
+      etiqueta: Pizarra
+      x: 318
+      y: 133
+      ancho: 342
+      alto: 197
+    - id: taquilla
+      etiqueta: Taquilla
+      x: 713
+      y: 150
+      ancho: 195
+      alto: 232
+    - id: puesto
+      etiqueta: Puesto del profesor
+      x: 908
+      y: 228
+      ancho: 352
+      alto: 290
+    - id: mochila
+      etiqueta: Mochila
+      x: 402
+      y: 402
+      ancho: 138
+      alto: 225
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1916156563
+      lote: 4
+      posicion: 4
+      prompt: Anime visual novel background illustration. A bright modern university computer lab, wide view. On
+        the left, against the wall, one long white desk with three black computer monitors in a row, all turned
+        off. In the center of the back wall, one large empty whiteboard. To the right of the whiteboard, against
+        the back wall, one tall grey metal locker with a closed door. On the right, in front, one large separate
+        light wood desk. On this desk, one big black computer monitor turned off, one plain light grey keyboard
+        and one large white computer tower. In the center left of the floor, standing alone and far from the desks,
+        one mustard yellow backpack. The floor in front is clear and empty. Empty scene, no people. Every object
+        is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight,
+        slightly muted colors. No text, no letters, no logos.
+      original: laboratorio-informatica-04.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1298930976
+        lote: 2
+        posicion: 1
+        prompt: 'The floor and the wall under the white desk on the left are completely clean, with no cable. The
+          black frames of the monitors are plain, with no logo and no dots. Keep everything else exactly the same:
+          same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-informatica-05.png
+        pegado: solo la zona cambiada
+        zona:
+        - 40
+        - 415
+        - 290
+        - 230
+  mochila:
+    archivo: salas/capa-mochila.webp
+    tipo: capa
+    uso: Mochila olvidada en el suelo. Contiene un objeto pequeño (memoria USB, tarjeta, nota…).
+    tamano:
+    - 258
+    - 312
+    sala: laboratorio-informatica
+    posicion:
+      x: 355
+      y: 385
+      ancho: 215
+      alto: 260
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 620118842
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the yellow backpack and its shadow, leaving only the clean floor. Keep everything else exactly
+        the same: same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: mochila-01.png
+      de: laboratorio-informatica
+      pegado: solo la zona cambiada
+      zona:
+      - 440
+      - 470
+      - 220
+      - 300
+  laboratorio-informatica-puesto:
+    archivo: salas/sala-laboratorio-informatica-puesto.webp
+    tipo: sala
+    uso: Vista cercana del laboratorio de informática. Puesto con monitor, para un reto en pantalla.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 490
+      y: 66
+      ancho: 408
+      alto: 330
+    - id: teclado
+      etiqueta: Teclado
+      x: 318
+      y: 400
+      ancho: 520
+      alto: 122
+    - id: torre
+      etiqueta: Ordenador
+      x: 900
+      y: 160
+      ancho: 332
+      alto: 360
+    - id: usb
+      etiqueta: Memoria USB
+      x: 700
+      y: 524
+      ancho: 230
+      alto: 72
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2140102692
+      lote: 4
+      posicion: 3
+      prompt: 'Redraw this image with crisp clean dark outlines and sharp details. The monitor is a smooth plain
+        black glass, turned off. On the empty desk surface, next to the keyboard, lies one large thick blue USB
+        stick with a metal connector. Keep everything else exactly the same: same desk, same monitor, same keyboard,
+        same white computer tower, same wall, same positions, same framing, same camera angle, same colors and same
+        drawing style.'
+      original: laboratorio-informatica-puesto-03.png
+      de: laboratorio-informatica-encuadre
+      pegado: entera
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2115420793
+        lote: 4
+        posicion: 2
+        prompt: 'The blue USB stick has a completely smooth plain blue body with no marks. The black frame of the
+          monitor is completely plain and smooth, with no logo, no dots and no marks. Keep everything else exactly
+          the same: same desk, same monitor, same keyboard, same blue USB stick with one metal connector, same white
+          computer tower, same wall, same positions, same framing, same camera angle, same colors and same drawing
+          style.'
+        original: laboratorio-informatica-puesto-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 875
+        - 622
+        - 235
+        - 95
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1068810854
+        lote: 4
+        posicion: 1
+        prompt: 'The small white square in the middle of the bottom frame of the monitor, just above the stand,
+          is now covered with the same dark grey plastic as the frame, so the frame is one continuous dark grey
+          strip. Keep everything else exactly the same: same desk, same black screen, same keyboard, same blue USB
+          stick, same white computer tower, same wall, same positions, same framing, same camera angle, same colors
+          and same drawing style.'
+        original: laboratorio-informatica-puesto-09.png
+        pegado: solo la zona cambiada
+        zona:
+        - 785
+        - 432
+        - 45
+        - 28
+  usb-puesto:
+    archivo: salas/capa-usb-puesto.webp
+    tipo: capa
+    uso: Memoria USB sobre la mesa. Pasa al inventario (objeto «memoria-usb»).
+    tamano:
+    - 360
+    - 192
+    sala: laboratorio-informatica-puesto
+    posicion:
+      x: 670
+      y: 480
+      ancho: 300
+      alto: 160
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 251507005
+      lote: 4
+      posicion: 3
+      prompt: 'Remove the blue USB stick and its shadow, leaving only the clean desk surface. Keep everything else
+        exactly the same: same room, same objects, same positions, same camera angle, same colors and same drawing
+        style.'
+      original: usb-puesto-03.png
+      de: laboratorio-informatica-puesto
+      pegado: solo la zona cambiada
+      zona:
+      - 832
+      - 605
+      - 320
+      - 135

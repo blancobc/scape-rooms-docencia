@@ -6423,3 +6423,1221 @@ assets:
         uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no
         text, no letters.
       original: audioguia-01.png
+  tecnico-mono-neutro:
+    archivo: personajes/tecnico-mono-neutro.webp
+    tipo: personaje
+    uso: Técnico con mono de trabajo. Taller y almacén.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1426417507
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain navy blue work coverall
+        with long sleeves, a simple collar and one front zipper. No pockets, no tools and no badge. Keep everything
+        else exactly the same: same person, same face, same calm expression, same hair, same beard, same skin tone,
+        same neck, same body size, same pose with both arms at the sides, same framing, same drawing style and same
+        flat background color.'
+      original: tecnico-mono-neutro-01.png
+      de: tecnico-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+  tecnico-vigilante-neutro:
+    archivo: personajes/tecnico-vigilante-neutro.webp
+    tipo: personaje
+    uso: Técnico con uniforme de vigilante. Museo, comisaría y estación.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1357655391
+      lote: 4
+      posicion: 2
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain light blue security guard
+        uniform shirt with short sleeves, a buttoned collar, plain shoulder straps and a plain dark navy blue tie.
+        Plain smooth chest, no pockets, no patches and no badge. Keep everything else exactly the same: same person,
+        same face, same calm expression, same hair, same beard, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: tecnico-vigilante-neutro-02.png
+      de: tecnico-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+  profesora-sanitaria-neutra:
+    archivo: personajes/profesora-sanitaria-neutra.webp
+    tipo: personaje
+    uso: Profesora con uniforme sanitario. Consulta médica.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1850517479
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain teal medical
+        scrub top with a V-neck and short sleeves. Her bare forearms are visible, with the same brown skin as her
+        face. No pocket, no stethoscope and no badge. Keep everything else exactly the same: same person, same face,
+        same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same pose
+        with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-sanitaria-neutra-02.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+  profesora-investigadora-neutra:
+    archivo: personajes/profesora-investigadora-neutra.webp
+    tipo: personaje
+    uso: Profesora con bata de investigadora. Laboratorios.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1738901104
+      lote: 4
+      posicion: 3
+      prompt: 'Change only her clothes: instead of the blazer, she now wears a loose long white scientist laboratory
+        coat, open at the front, over the same plain cream blouse. The lab coat is a straight wide work coat made
+        of thin cotton, without a waist shape, hanging straight down past the bottom edge of the image, with a small
+        flat collar, long loose sleeves and a vertical row of four plain white buttons along its front edge. Plain
+        smooth chest without pockets, no pen and no badge. Keep everything else exactly the same: same person, same
+        face, same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-investigadora-neutra-07.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+  profesora-toga-neutra:
+    archivo: personajes/profesora-toga-neutra.webp
+    tipo: personaje
+    uso: Profesora con toga. Sala de juicio.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1953008536
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain black judge
+        robe with long wide sleeves, closed at the front, over a white shirt with a small plain white collar. No
+        medal, no sash and no badge. Keep everything else exactly the same: same person, same face, same calm expression,
+        same curly hair in a high bun, same skin tone, same neck, same body size, same pose with both arms at the
+        sides, same framing, same drawing style and same flat background color.'
+      original: profesora-toga-neutra-01.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+  encargada-cocinera-neutra:
+    archivo: personajes/encargada-cocinera-neutra.webp
+    tipo: personaje
+    uso: Encargada con chaqueta de cocina. Cocina de restaurante.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 688292891
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the apron and the t-shirt, she now wears a plain white double-breasted
+        chef jacket with long sleeves, a low simple collar and two rows of plain round white buttons. No hat, no
+        apron, no pocket and no badge. Keep everything else exactly the same: same person, same face, same calm
+        expression, same straight black bob hair with a grey streak, same round glasses, same fine smile lines,
+        same skin tone, same neck, same body size, same pose with both arms at the sides, same framing, same drawing
+        style and same flat background color.'
+      original: encargada-cocinera-neutra-02.png
+      de: encargada-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 466
+      - 832
+      - 750
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 705487388
+        lote: 4
+        posicion: 2
+        prompt: 'Remove the tiny short black line to the left of the top right button of the white chef jacket,
+          leaving plain smooth white fabric around the round button. Keep everything else exactly the same: same
+          person, same face, same white chef jacket with all its round buttons, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: encargada-cocinera-neutra-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 478
+        - 590
+        - 22
+        - 24
+  alumna-campo-neutra:
+    archivo: personajes/alumna-campo-neutra.webp
+    tipo: personaje
+    uso: Alumna con chaleco de campo. Arqueología e invernadero.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 374882361
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes below the headscarf: instead of the cardigan, she now wears a plain khaki
+        sleeveless field vest, closed at the front, with two large plain front pockets, over a plain white long-sleeved
+        shirt. No tools, no bag and no badge. Keep everything else exactly the same: same young woman, 21 years
+        old, same face, same calm expression, same smooth clean skin, same plain light blue headscarf with the same
+        shape and folds covering her hair and her neck, same body size, same pose with both arms at the sides, same
+        framing, same drawing style and same flat background color.'
+      original: alumna-campo-neutra-01.png
+      de: alumna-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 480
+      - 832
+      - 736
+  tecnico-mono-contento:
+    archivo: personajes/tecnico-mono-contento.webp
+    tipo: personaje
+    uso: Técnico con mono de trabajo, contento.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1426417507
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain navy blue work coverall
+        with long sleeves, a simple collar and one front zipper. No pockets, no tools and no badge. Keep everything
+        else exactly the same: same person, same face, same calm expression, same hair, same beard, same skin tone,
+        same neck, same body size, same pose with both arms at the sides, same framing, same drawing style and same
+        flat background color.'
+      original: tecnico-mono-neutro-01.png
+      de: tecnico-mono-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2037804936
+        lote: 4
+        posicion: 3
+        prompt: 'Change only his facial expression: he now has a gentle warm happy smile, with eyes open. Keep everything
+          else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+          clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: tecnico-contento-03.png
+        pegado: solo la cara, de tecnico-contento
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  tecnico-mono-preocupado:
+    archivo: personajes/tecnico-mono-preocupado.webp
+    tipo: personaje
+    uso: Técnico con mono de trabajo, preocupado.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1426417507
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain navy blue work coverall
+        with long sleeves, a simple collar and one front zipper. No pockets, no tools and no badge. Keep everything
+        else exactly the same: same person, same face, same calm expression, same hair, same beard, same skin tone,
+        same neck, same body size, same pose with both arms at the sides, same framing, same drawing style and same
+        flat background color.'
+      original: tecnico-mono-neutro-01.png
+      de: tecnico-mono-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2069263721
+        lote: 4
+        posicion: 3
+        prompt: 'Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+          clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: tecnico-preocupado-07.png
+        pegado: solo la cara, de tecnico-preocupado
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  tecnico-mono-pensativo:
+    archivo: personajes/tecnico-mono-pensativo.webp
+    tipo: personaje
+    uso: Técnico con mono de trabajo, pensativo.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1426417507
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain navy blue work coverall
+        with long sleeves, a simple collar and one front zipper. No pockets, no tools and no badge. Keep everything
+        else exactly the same: same person, same face, same calm expression, same hair, same beard, same skin tone,
+        same neck, same body size, same pose with both arms at the sides, same framing, same drawing style and same
+        flat background color.'
+      original: tecnico-mono-neutro-01.png
+      de: tecnico-mono-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1214105831
+        lote: 4
+        posicion: 4
+        prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          person, same age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing,
+          same drawing style and same flat background color.'
+        original: tecnico-pensativo-04.png
+        pegado: solo la cara, de tecnico-pensativo
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  tecnico-vigilante-contento:
+    archivo: personajes/tecnico-vigilante-contento.webp
+    tipo: personaje
+    uso: Técnico con uniforme de vigilante, contento.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1357655391
+      lote: 4
+      posicion: 2
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain light blue security guard
+        uniform shirt with short sleeves, a buttoned collar, plain shoulder straps and a plain dark navy blue tie.
+        Plain smooth chest, no pockets, no patches and no badge. Keep everything else exactly the same: same person,
+        same face, same calm expression, same hair, same beard, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: tecnico-vigilante-neutro-02.png
+      de: tecnico-vigilante-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2037804936
+        lote: 4
+        posicion: 3
+        prompt: 'Change only his facial expression: he now has a gentle warm happy smile, with eyes open. Keep everything
+          else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+          clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: tecnico-contento-03.png
+        pegado: solo la cara, de tecnico-contento
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  tecnico-vigilante-preocupado:
+    archivo: personajes/tecnico-vigilante-preocupado.webp
+    tipo: personaje
+    uso: Técnico con uniforme de vigilante, preocupado.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1357655391
+      lote: 4
+      posicion: 2
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain light blue security guard
+        uniform shirt with short sleeves, a buttoned collar, plain shoulder straps and a plain dark navy blue tie.
+        Plain smooth chest, no pockets, no patches and no badge. Keep everything else exactly the same: same person,
+        same face, same calm expression, same hair, same beard, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: tecnico-vigilante-neutro-02.png
+      de: tecnico-vigilante-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2069263721
+        lote: 4
+        posicion: 3
+        prompt: 'Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+          clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: tecnico-preocupado-07.png
+        pegado: solo la cara, de tecnico-preocupado
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  tecnico-vigilante-pensativo:
+    archivo: personajes/tecnico-vigilante-pensativo.webp
+    tipo: personaje
+    uso: Técnico con uniforme de vigilante, pensativo.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1357655391
+      lote: 4
+      posicion: 2
+      prompt: 'Change only his clothes: instead of the polo shirt, he now wears a plain light blue security guard
+        uniform shirt with short sleeves, a buttoned collar, plain shoulder straps and a plain dark navy blue tie.
+        Plain smooth chest, no pockets, no patches and no badge. Keep everything else exactly the same: same person,
+        same face, same calm expression, same hair, same beard, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: tecnico-vigilante-neutro-02.png
+      de: tecnico-vigilante-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 404
+      - 832
+      - 812
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1214105831
+        lote: 4
+        posicion: 4
+        prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          person, same age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing,
+          same drawing style and same flat background color.'
+        original: tecnico-pensativo-04.png
+        pegado: solo la cara, de tecnico-pensativo
+        zona:
+        - 330
+        - 190
+        - 210
+        - 214
+  profesora-sanitaria-contenta:
+    archivo: personajes/profesora-sanitaria-contenta.webp
+    tipo: personaje
+    uso: Profesora con uniforme sanitario, contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1850517479
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain teal medical
+        scrub top with a V-neck and short sleeves. Her bare forearms are visible, with the same brown skin as her
+        face. No pocket, no stethoscope and no badge. Keep everything else exactly the same: same person, same face,
+        same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same pose
+        with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-sanitaria-neutra-02.png
+      de: profesora-sanitaria-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1209823230
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep
+          everything else exactly the same: same woman about 40 years old, same person and same age, same smooth
+          clean brown skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: profesora-contenta-04.png
+        pegado: solo la cara, de profesora-contenta
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-sanitaria-preocupada:
+    archivo: personajes/profesora-sanitaria-preocupada.webp
+    tipo: personaje
+    uso: Profesora con uniforme sanitario, preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1850517479
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain teal medical
+        scrub top with a V-neck and short sleeves. Her bare forearms are visible, with the same brown skin as her
+        face. No pocket, no stethoscope and no badge. Keep everything else exactly the same: same person, same face,
+        same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same pose
+        with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-sanitaria-neutra-02.png
+      de: profesora-sanitaria-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 354005982
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same woman about 40 years old, same person and same age, same smooth clean brown
+          skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing style and
+          same flat background color.'
+        original: profesora-preocupada-08.png
+        pegado: solo la cara, de profesora-preocupada
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-sanitaria-pensativa:
+    archivo: personajes/profesora-sanitaria-pensativa.webp
+    tipo: personaje
+    uso: Profesora con uniforme sanitario, pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1850517479
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain teal medical
+        scrub top with a V-neck and short sleeves. Her bare forearms are visible, with the same brown skin as her
+        face. No pocket, no stethoscope and no badge. Keep everything else exactly the same: same person, same face,
+        same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same pose
+        with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-sanitaria-neutra-02.png
+      de: profesora-sanitaria-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1886623052
+        lote: 4
+        posicion: 2
+        prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          woman about 40 years old, same person and same age, same smooth clean brown skin, same curly black hair
+          in a high bun, same clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: profesora-pensativa-02.png
+        pegado: solo la cara, de profesora-pensativa
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1986166255
+        lote: 4
+        posicion: 4
+        prompt: 'Both of her eyes look in the same direction, up and to the left side of the image: in each eye
+          the brown iris touches the left corner of the eye, with white visible only on the right side of the iris.
+          Keep everything else exactly the same: same woman, same eyebrows, same eyelashes, same closed-mouth faint
+          smile, same skin tone, same hair, same clothes, same pose, same framing, same drawing style and same flat
+          solid bright magenta background (#ff00ff).'
+        original: profesora-pensativa-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 452
+        - 303
+        - 40
+        - 16
+  profesora-investigadora-contenta:
+    archivo: personajes/profesora-investigadora-contenta.webp
+    tipo: personaje
+    uso: Profesora con bata de investigadora, contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1738901104
+      lote: 4
+      posicion: 3
+      prompt: 'Change only her clothes: instead of the blazer, she now wears a loose long white scientist laboratory
+        coat, open at the front, over the same plain cream blouse. The lab coat is a straight wide work coat made
+        of thin cotton, without a waist shape, hanging straight down past the bottom edge of the image, with a small
+        flat collar, long loose sleeves and a vertical row of four plain white buttons along its front edge. Plain
+        smooth chest without pockets, no pen and no badge. Keep everything else exactly the same: same person, same
+        face, same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-investigadora-neutra-07.png
+      de: profesora-investigadora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1209823230
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep
+          everything else exactly the same: same woman about 40 years old, same person and same age, same smooth
+          clean brown skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: profesora-contenta-04.png
+        pegado: solo la cara, de profesora-contenta
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-investigadora-preocupada:
+    archivo: personajes/profesora-investigadora-preocupada.webp
+    tipo: personaje
+    uso: Profesora con bata de investigadora, preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1738901104
+      lote: 4
+      posicion: 3
+      prompt: 'Change only her clothes: instead of the blazer, she now wears a loose long white scientist laboratory
+        coat, open at the front, over the same plain cream blouse. The lab coat is a straight wide work coat made
+        of thin cotton, without a waist shape, hanging straight down past the bottom edge of the image, with a small
+        flat collar, long loose sleeves and a vertical row of four plain white buttons along its front edge. Plain
+        smooth chest without pockets, no pen and no badge. Keep everything else exactly the same: same person, same
+        face, same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-investigadora-neutra-07.png
+      de: profesora-investigadora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 354005982
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same woman about 40 years old, same person and same age, same smooth clean brown
+          skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing style and
+          same flat background color.'
+        original: profesora-preocupada-08.png
+        pegado: solo la cara, de profesora-preocupada
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-investigadora-pensativa:
+    archivo: personajes/profesora-investigadora-pensativa.webp
+    tipo: personaje
+    uso: Profesora con bata de investigadora, pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1738901104
+      lote: 4
+      posicion: 3
+      prompt: 'Change only her clothes: instead of the blazer, she now wears a loose long white scientist laboratory
+        coat, open at the front, over the same plain cream blouse. The lab coat is a straight wide work coat made
+        of thin cotton, without a waist shape, hanging straight down past the bottom edge of the image, with a small
+        flat collar, long loose sleeves and a vertical row of four plain white buttons along its front edge. Plain
+        smooth chest without pockets, no pen and no badge. Keep everything else exactly the same: same person, same
+        face, same calm expression, same curly hair in a high bun, same skin tone, same neck, same body size, same
+        pose with both arms at the sides, same framing, same drawing style and same flat background color.'
+      original: profesora-investigadora-neutra-07.png
+      de: profesora-investigadora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1886623052
+        lote: 4
+        posicion: 2
+        prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          woman about 40 years old, same person and same age, same smooth clean brown skin, same curly black hair
+          in a high bun, same clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: profesora-pensativa-02.png
+        pegado: solo la cara, de profesora-pensativa
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1986166255
+        lote: 4
+        posicion: 4
+        prompt: 'Both of her eyes look in the same direction, up and to the left side of the image: in each eye
+          the brown iris touches the left corner of the eye, with white visible only on the right side of the iris.
+          Keep everything else exactly the same: same woman, same eyebrows, same eyelashes, same closed-mouth faint
+          smile, same skin tone, same hair, same clothes, same pose, same framing, same drawing style and same flat
+          solid bright magenta background (#ff00ff).'
+        original: profesora-pensativa-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 452
+        - 303
+        - 40
+        - 16
+  profesora-toga-contenta:
+    archivo: personajes/profesora-toga-contenta.webp
+    tipo: personaje
+    uso: Profesora con toga, contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1953008536
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain black judge
+        robe with long wide sleeves, closed at the front, over a white shirt with a small plain white collar. No
+        medal, no sash and no badge. Keep everything else exactly the same: same person, same face, same calm expression,
+        same curly hair in a high bun, same skin tone, same neck, same body size, same pose with both arms at the
+        sides, same framing, same drawing style and same flat background color.'
+      original: profesora-toga-neutra-01.png
+      de: profesora-toga-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1209823230
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep
+          everything else exactly the same: same woman about 40 years old, same person and same age, same smooth
+          clean brown skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: profesora-contenta-04.png
+        pegado: solo la cara, de profesora-contenta
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-toga-preocupada:
+    archivo: personajes/profesora-toga-preocupada.webp
+    tipo: personaje
+    uso: Profesora con toga, preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1953008536
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain black judge
+        robe with long wide sleeves, closed at the front, over a white shirt with a small plain white collar. No
+        medal, no sash and no badge. Keep everything else exactly the same: same person, same face, same calm expression,
+        same curly hair in a high bun, same skin tone, same neck, same body size, same pose with both arms at the
+        sides, same framing, same drawing style and same flat background color.'
+      original: profesora-toga-neutra-01.png
+      de: profesora-toga-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 354005982
+        lote: 4
+        posicion: 4
+        prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same woman about 40 years old, same person and same age, same smooth clean brown
+          skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing style and
+          same flat background color.'
+        original: profesora-preocupada-08.png
+        pegado: solo la cara, de profesora-preocupada
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+  profesora-toga-pensativa:
+    archivo: personajes/profesora-toga-pensativa.webp
+    tipo: personaje
+    uso: Profesora con toga, pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1953008536
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes: instead of the blazer and the blouse, she now wears a plain black judge
+        robe with long wide sleeves, closed at the front, over a white shirt with a small plain white collar. No
+        medal, no sash and no badge. Keep everything else exactly the same: same person, same face, same calm expression,
+        same curly hair in a high bun, same skin tone, same neck, same body size, same pose with both arms at the
+        sides, same framing, same drawing style and same flat background color.'
+      original: profesora-toga-neutra-01.png
+      de: profesora-toga-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 485
+      - 832
+      - 731
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1886623052
+        lote: 4
+        posicion: 2
+        prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          woman about 40 years old, same person and same age, same smooth clean brown skin, same curly black hair
+          in a high bun, same clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: profesora-pensativa-02.png
+        pegado: solo la cara, de profesora-pensativa
+        zona:
+        - 325
+        - 185
+        - 210
+        - 295
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1986166255
+        lote: 4
+        posicion: 4
+        prompt: 'Both of her eyes look in the same direction, up and to the left side of the image: in each eye
+          the brown iris touches the left corner of the eye, with white visible only on the right side of the iris.
+          Keep everything else exactly the same: same woman, same eyebrows, same eyelashes, same closed-mouth faint
+          smile, same skin tone, same hair, same clothes, same pose, same framing, same drawing style and same flat
+          solid bright magenta background (#ff00ff).'
+        original: profesora-pensativa-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 452
+        - 303
+        - 40
+        - 16
+  encargada-cocinera-contenta:
+    archivo: personajes/encargada-cocinera-contenta.webp
+    tipo: personaje
+    uso: Encargada con chaqueta de cocina, contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 688292891
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the apron and the t-shirt, she now wears a plain white double-breasted
+        chef jacket with long sleeves, a low simple collar and two rows of plain round white buttons. No hat, no
+        apron, no pocket and no badge. Keep everything else exactly the same: same person, same face, same calm
+        expression, same straight black bob hair with a grey streak, same round glasses, same fine smile lines,
+        same skin tone, same neck, same body size, same pose with both arms at the sides, same framing, same drawing
+        style and same flat background color.'
+      original: encargada-cocinera-neutra-02.png
+      de: encargada-cocinera-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 466
+      - 832
+      - 750
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 705487388
+        lote: 4
+        posicion: 2
+        prompt: 'Remove the tiny short black line to the left of the top right button of the white chef jacket,
+          leaving plain smooth white fabric around the round button. Keep everything else exactly the same: same
+          person, same face, same white chef jacket with all its round buttons, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: encargada-cocinera-neutra-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 478
+        - 590
+        - 22
+        - 24
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 479762209
+        lote: 2
+        posicion: 1
+        prompt: 'Change only her facial expression: she now smiles warmly and happy. Keep everything else exactly
+          the same: same person, same age, same wrinkles, same hair, same clothes, same pose, same framing, same
+          drawing style and same flat background color.'
+        original: encargada-contenta-01.png
+        pegado: solo la cara, de encargada-contenta
+        zona:
+        - 230
+        - 120
+        - 370
+        - 330
+  encargada-cocinera-preocupada:
+    archivo: personajes/encargada-cocinera-preocupada.webp
+    tipo: personaje
+    uso: Encargada con chaqueta de cocina, preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 688292891
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the apron and the t-shirt, she now wears a plain white double-breasted
+        chef jacket with long sleeves, a low simple collar and two rows of plain round white buttons. No hat, no
+        apron, no pocket and no badge. Keep everything else exactly the same: same person, same face, same calm
+        expression, same straight black bob hair with a grey streak, same round glasses, same fine smile lines,
+        same skin tone, same neck, same body size, same pose with both arms at the sides, same framing, same drawing
+        style and same flat background color.'
+      original: encargada-cocinera-neutra-02.png
+      de: encargada-cocinera-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 466
+      - 832
+      - 750
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 705487388
+        lote: 4
+        posicion: 2
+        prompt: 'Remove the tiny short black line to the left of the top right button of the white chef jacket,
+          leaving plain smooth white fabric around the round button. Keep everything else exactly the same: same
+          person, same face, same white chef jacket with all its round buttons, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: encargada-cocinera-neutra-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 478
+        - 590
+        - 22
+        - 24
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1804337724
+        lote: 2
+        posicion: 1
+        prompt: 'Change only her facial expression: she now looks a little worried and concerned, with a gentle
+          frown, mouth closed. Keep everything else exactly the same: same person, same age, same wrinkles, same
+          hair, same clothes, same pose, same framing, same drawing style and same flat background color.'
+        original: encargada-preocupada-03.png
+        pegado: solo la cara, de encargada-preocupada
+        zona:
+        - 230
+        - 120
+        - 370
+        - 330
+  encargada-cocinera-pensativa:
+    archivo: personajes/encargada-cocinera-pensativa.webp
+    tipo: personaje
+    uso: Encargada con chaqueta de cocina, pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 688292891
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her clothes: instead of the apron and the t-shirt, she now wears a plain white double-breasted
+        chef jacket with long sleeves, a low simple collar and two rows of plain round white buttons. No hat, no
+        apron, no pocket and no badge. Keep everything else exactly the same: same person, same face, same calm
+        expression, same straight black bob hair with a grey streak, same round glasses, same fine smile lines,
+        same skin tone, same neck, same body size, same pose with both arms at the sides, same framing, same drawing
+        style and same flat background color.'
+      original: encargada-cocinera-neutra-02.png
+      de: encargada-cocinera-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 466
+      - 832
+      - 750
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 705487388
+        lote: 4
+        posicion: 2
+        prompt: 'Remove the tiny short black line to the left of the top right button of the white chef jacket,
+          leaving plain smooth white fabric around the round button. Keep everything else exactly the same: same
+          person, same face, same white chef jacket with all its round buttons, same pose, same framing, same drawing
+          style and same flat background color.'
+        original: encargada-cocinera-neutra-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 478
+        - 590
+        - 22
+        - 24
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1420883484
+        lote: 2
+        posicion: 2
+        prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          person, same age, same wrinkles, same hair, same clothes, same pose, same framing, same drawing style
+          and same flat background color.'
+        original: encargada-pensativa-04.png
+        pegado: solo la cara, de encargada-pensativa
+        zona:
+        - 230
+        - 120
+        - 370
+        - 330
+  alumna-campo-contenta:
+    archivo: personajes/alumna-campo-contenta.webp
+    tipo: personaje
+    uso: Alumna con chaleco de campo, contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 374882361
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes below the headscarf: instead of the cardigan, she now wears a plain khaki
+        sleeveless field vest, closed at the front, with two large plain front pockets, over a plain white long-sleeved
+        shirt. No tools, no bag and no badge. Keep everything else exactly the same: same young woman, 21 years
+        old, same face, same calm expression, same smooth clean skin, same plain light blue headscarf with the same
+        shape and folds covering her hair and her neck, same body size, same pose with both arms at the sides, same
+        framing, same drawing style and same flat background color.'
+      original: alumna-campo-neutra-01.png
+      de: alumna-campo-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 480
+      - 832
+      - 736
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 714733818
+        lote: 4
+        posicion: 3
+        prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep
+          everything else exactly the same: same young woman, 21 years old, same person and same age, same smooth
+          clean skin, same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same
+          framing, same drawing style and same flat background color.'
+        original: alumna-contenta-03.png
+        pegado: solo la cara, de alumna-contenta
+        zona:
+        - 300
+        - 140
+        - 240
+        - 305
+  alumna-campo-preocupada:
+    archivo: personajes/alumna-campo-preocupada.webp
+    tipo: personaje
+    uso: Alumna con chaleco de campo, preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 374882361
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes below the headscarf: instead of the cardigan, she now wears a plain khaki
+        sleeveless field vest, closed at the front, with two large plain front pockets, over a plain white long-sleeved
+        shirt. No tools, no bag and no badge. Keep everything else exactly the same: same young woman, 21 years
+        old, same face, same calm expression, same smooth clean skin, same plain light blue headscarf with the same
+        shape and folds covering her hair and her neck, same body size, same pose with both arms at the sides, same
+        framing, same drawing style and same flat background color.'
+      original: alumna-campo-neutra-01.png
+      de: alumna-campo-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 480
+      - 832
+      - 736
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1260581189
+        lote: 4
+        posicion: 1
+        prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+          just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything
+          else exactly the same: same young woman, 21 years old, same person and same age, same smooth clean skin,
+          same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+          same drawing style and same flat background color.'
+        original: alumna-preocupada-05.png
+        pegado: solo la cara, de alumna-preocupada
+        zona:
+        - 300
+        - 140
+        - 240
+        - 305
+  alumna-campo-pensativa:
+    archivo: personajes/alumna-campo-pensativa.webp
+    tipo: personaje
+    uso: Alumna con chaleco de campo, pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 374882361
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her clothes below the headscarf: instead of the cardigan, she now wears a plain khaki
+        sleeveless field vest, closed at the front, with two large plain front pockets, over a plain white long-sleeved
+        shirt. No tools, no bag and no badge. Keep everything else exactly the same: same young woman, 21 years
+        old, same face, same calm expression, same smooth clean skin, same plain light blue headscarf with the same
+        shape and folds covering her hair and her neck, same body size, same pose with both arms at the sides, same
+        framing, same drawing style and same flat background color.'
+      original: alumna-campo-neutra-01.png
+      de: alumna-campo-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 0
+      - 480
+      - 832
+      - 736
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 29913055
+        lote: 4
+        posicion: 2
+        prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+          glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same
+          young woman, 21 years old, same person and same age, same smooth clean skin, same plain light blue headscarf
+          covering her hair and her neck, same clothes, same pose, same framing, same drawing style and same flat
+          background color.'
+        original: alumna-pensativa-02.png
+        pegado: solo la cara, de alumna-pensativa
+        zona:
+        - 300
+        - 140
+        - 240
+        - 305

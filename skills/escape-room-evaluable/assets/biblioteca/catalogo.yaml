@@ -1028,3 +1028,1300 @@ assets:
       - 605
       - 320
       - 135
+  sala-servidores:
+    archivo: salas/sala-sala-servidores.webp
+    tipo: sala
+    uso: Sala de servidores, sin ventanas.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: armarios
+      etiqueta: Armarios de servidores
+      x: 0
+      y: 118
+      ancho: 330
+      alto: 522
+    - id: puerta
+      etiqueta: Puerta
+      x: 557
+      y: 199
+      ancho: 143
+      alto: 305
+    - id: consola
+      etiqueta: Consola
+      x: 728
+      y: 335
+      ancho: 210
+      alto: 186
+    - id: armario
+      etiqueta: Armario abierto
+      x: 973
+      y: 163
+      ancho: 261
+      alto: 477
+    - id: herramientas
+      etiqueta: Caja de herramientas
+      x: 333
+      y: 503
+      ancho: 212
+      alto: 137
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1576625796
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel background illustration. A clean closed server room with plain white walls and
+        no windows, evenly lit by white ceiling lamps, wide view. On the left, a row of three tall black server
+        cabinets with closed doors and a few small green lights. In the center of the back wall, one closed grey
+        metal door. To the right of the door, one small metal desk with one blank dark monitor. On the right, in
+        front, one separate tall black server cabinet with its door open, showing metal trays inside. In the center
+        left of the floor, standing alone, one large red metal toolbox with a handle. The floor in front is clear
+        and empty. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: sala-servidores-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1279374987
+        lote: 4
+        posicion: 3
+        prompt: 'The upper part of the black server cabinet doors on the left is now a plain smooth dark grey panel,
+          without small marks, vents or tiny blue lights. Keep everything else exactly the same: same four black
+          cabinets, same small green lights in the middle of the doors, same door handles, same grey door, same
+          desk and monitor, same open cabinet with trays, same red toolbox, same positions, same camera angle, same
+          colors and same drawing style.'
+        original: sala-servidores-07.png
+        pegado: entera
+  caja-herramientas:
+    archivo: salas/capa-caja-herramientas.webp
+    tipo: capa
+    uso: Caja de herramientas en el suelo. Contiene el destornillador, la linterna u otro objeto.
+    tamano:
+    - 336
+    - 234
+    sala: sala-servidores
+    posicion:
+      x: 285
+      y: 485
+      ancho: 280
+      alto: 195
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1260903002
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the red metal toolbox and its shadow, leaving only the clean floor. Keep everything else exactly
+        the same: same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: caja-herramientas-01.png
+      de: sala-servidores
+      pegado: solo la zona cambiada
+      zona:
+      - 355
+      - 590
+      - 330
+      - 225
+  sala-servidores-armario:
+    archivo: salas/sala-sala-servidores-armario.webp
+    tipo: sala
+    uso: Vista cercana de la sala de servidores. Interior del armario, con pantalla y conexiones.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 238
+      y: 66
+      ancho: 790
+      alto: 250
+    - id: conexiones
+      etiqueta: Conexiones
+      x: 200
+      y: 338
+      ancho: 866
+      alto: 92
+    - id: bandejas
+      etiqueta: Discos
+      x: 280
+      y: 450
+      ancho: 228
+      alto: 190
+    - id: disco
+      etiqueta: Disco suelto
+      x: 782
+      y: 450
+      ancho: 246
+      alto: 190
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 104737533
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel background illustration. Close-up front view of the inside of an open black server
+        cabinet, seen straight on and filling the whole image. In the upper half, one very large blank dark screen
+        with a light grey metal frame. Below the screen, one plain smooth light grey panel with a row of six large
+        empty square sockets. At the bottom left, three identical slim upright rectangular computer drive modules
+        side by side in their slots, light grey metal, each with a flat plain smooth front and one small vertical
+        lever handle. At the bottom right, separated from the others by a wide empty dark gap, one single larger
+        computer drive module of the same light grey metal, a thick solid closed metal box with a flat plain smooth
+        front and one lever handle, sticking halfway out of its dark rectangular slot. Empty scene, no people. Every
+        object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: sala-servidores-armario-10.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1442779822
+        lote: 4
+        posicion: 1
+        prompt: 'The light grey panel below the screen has only four framed dark sockets. The areas between the
+          sockets are plain smooth light grey metal, without the three flat dark grey squares. Keep everything else
+          exactly the same: same large dark screen, same four framed sockets in the same positions, same two modules
+          on the left, same single module on the right, same black cabinet, same camera angle, same colors and same
+          drawing style.'
+        original: sala-servidores-armario-13.png
+        pegado: solo la zona cambiada
+        zona:
+        - 235
+        - 405
+        - 1050
+        - 112
+  disco-armario:
+    archivo: salas/capa-disco-armario.webp
+    tipo: capa
+    uso: Disco a medio sacar. Pasa al inventario (objeto «disco-duro»).
+    tamano:
+    - 330
+    - 318
+    sala: sala-servidores-armario
+    posicion:
+      x: 765
+      y: 435
+      ancho: 275
+      alto: 265
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2126506653
+      lote: 4
+      posicion: 1
+      prompt: 'The single pulled-out metal drive module at the bottom right is gone. In its place there is only
+        one empty dark rectangular slot in the cabinet. Keep everything else exactly the same: same room, same objects,
+        same positions, same camera angle, same colors and same drawing style.'
+      original: disco-armario-01.png
+      de: sala-servidores-armario
+      pegado: solo la zona cambiada
+      zona:
+      - 925
+      - 530
+      - 320
+      - 300
+  biblioteca:
+    archivo: salas/sala-biblioteca.webp
+    tipo: sala
+    uso: Biblioteca de la universidad, sin público.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estanteria
+      etiqueta: Estantería
+      x: 0
+      y: 70
+      ancho: 250
+      alto: 570
+    - id: mesa
+      etiqueta: Mesa de lectura
+      x: 506
+      y: 375
+      ancho: 284
+      alto: 195
+    - id: corcho
+      etiqueta: Tablón
+      x: 700
+      y: 156
+      ancho: 172
+      alto: 150
+    - id: fichero
+      etiqueta: Fichero
+      x: 898
+      y: 130
+      ancho: 382
+      alto: 510
+    - id: carrito
+      etiqueta: Carrito de libros
+      x: 314
+      y: 398
+      ancho: 190
+      alto: 242
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 224608549
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel background illustration. A quiet university library in the daytime, wide view.
+        On the left, one tall dark wood bookcase full of books with plain spines. In the center background, one
+        tall window with green trees outside. In front of the window, one long wooden reading table with one green
+        desk lamp on it. To the right of the window, on the wall, one empty cork board with a wooden frame. On the
+        right, in front, one wide wooden card catalog cabinet with rows of small closed drawers with plain smooth
+        fronts and brass handles. In the center left of the floor, standing alone, one small metal book cart with
+        two rows of books with plain spines. The floor in front is clear and empty. Empty scene, no people. Every
+        object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: biblioteca-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1343681797
+        lote: 4
+        posicion: 3
+        prompt: 'The wooden table has only one green desk lamp, the one on the right side of the table. The left
+          side of the table top is empty, and behind it there is only the window with green trees. Keep everything
+          else exactly the same: same right green lamp, same window frame, same table, same metal book cart, same
+          bookcase, same cork board, same card catalog cabinet, same positions, same camera angle, same colors and
+          same drawing style.'
+        original: biblioteca-07.png
+        pegado: solo la zona cambiada
+        zona:
+        - 455
+        - 315
+        - 120
+        - 160
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 609869275
+        lote: 4
+        posicion: 2
+        prompt: 'Remove the thin black horizontal metal handles at the top of the wooden card catalog cabinet, just
+          above the first row of drawers, leaving only clean brown wood. Keep everything else exactly the same:
+          same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: biblioteca-14.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1060
+        - 80
+        - 476
+        - 300
+  carrito-libros:
+    archivo: salas/capa-carrito-libros.webp
+    tipo: capa
+    uso: Carrito de libros. Al apartarlo deja paso o descubre un objeto.
+    tamano:
+    - 408
+    - 408
+    sala: biblioteca
+    posicion:
+      x: 200
+      y: 380
+      ancho: 340
+      alto: 340
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1103616508
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the metal book cart with all its books and its shadow, leaving only the clean floor. Keep
+        everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+        and same drawing style.'
+      original: carrito-libros-01.png
+      de: biblioteca
+      pegado: solo la zona cambiada
+      zona:
+      - 230
+      - 470
+      - 390
+      - 394
+  biblioteca-estanteria:
+    archivo: salas/sala-biblioteca-estanteria.webp
+    tipo: sala
+    uso: Vista cercana de la biblioteca. Dos baldas de la estantería.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: libros
+      etiqueta: Libros antiguos
+      x: 98
+      y: 68
+      ancho: 1090
+      alto: 170
+    - id: caja
+      etiqueta: Caja de madera
+      x: 136
+      y: 458
+      ancho: 300
+      alto: 180
+    - id: libros-balda
+      etiqueta: Libros de la balda
+      x: 548
+      y: 426
+      ancho: 160
+      alto: 202
+    - id: libro-rojo
+      etiqueta: Libro rojo
+      x: 860
+      y: 368
+      ancho: 202
+      alto: 270
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2090718211
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. Close-up front view of one dark chestnut brown wood bookcase,
+        evenly lit, seen straight on and filling the whole image, with two wide shelves. The back panel and the
+        shelves are the same muted dark chestnut brown wood. The upper shelf is full of thick old books with plain
+        spines in brown, dark green and blue. On the lower shelf, well separated from each other: on the left, one
+        closed wooden box with a plain smooth front and a brass keyhole; in the center, three books leaning on each
+        other; on the right, standing alone with empty space around it, one very thick red book with one gold band
+        on its spine. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: biblioteca-estanteria-10.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1534932596
+        lote: 2
+        posicion: 2
+        prompt: 'The center of the lower shelf is completely empty, with only clean dark brown wood between the
+          wooden box and the red book. Keep everything else exactly the same: same wooden box on the left, same
+          red book on the right, same row of books on the upper shelf, same shelves, same camera angle, same colors
+          and same drawing style.'
+        original: biblioteca-estanteria-18.png
+        pegado: solo la zona cambiada
+        zona:
+        - 585
+        - 490
+        - 345
+        - 290
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 438696957
+        lote: 4
+        posicion: 2
+        prompt: 'In the empty center of the lower shelf there are now three thick closed books seen from their spines,
+          standing on the shelf: one dark green book and one dark blue book upright side by side, and one light
+          brown book on the right leaning against them. Each book is a simple solid shape with one plain flat spine
+          facing the viewer. The wall behind them is plain dark wood. Keep everything else exactly the same: same
+          wooden box on the left, same red book on the right, same row of books on the upper shelf, same shelves,
+          same camera angle, same colors and same drawing style.'
+        original: biblioteca-estanteria-24.png
+        pegado: solo la zona cambiada
+        zona:
+        - 650
+        - 500
+        - 201
+        - 285
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 223322738
+        lote: 2
+        posicion: 2
+        prompt: 'The dark wood wall between the blue book and the red book is completely clean and empty, without
+          the tiny mark next to the blue book. Keep everything else exactly the same: same green book, same blue
+          book, same wooden box, same red book, same row of books on the upper shelf, same shelves, same camera
+          angle, same colors and same drawing style.'
+        original: biblioteca-estanteria-32.png
+        pegado: entera
+  libro-estanteria:
+    archivo: salas/capa-libro-estanteria.webp
+    tipo: capa
+    uso: Libro rojo de la balda. Pasa al inventario (objeto «libro»).
+    tamano:
+    - 330
+    - 372
+    sala: biblioteca-estanteria
+    posicion:
+      x: 845
+      y: 355
+      ancho: 275
+      alto: 310
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1101823753
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the thick red book standing alone on the right of the lower shelf, leaving only the empty
+        dark chestnut brown wood shelf. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: libro-estanteria-01.png
+      de: biblioteca-estanteria
+      pegado: solo la zona cambiada
+      zona:
+      - 1000
+      - 420
+      - 320
+      - 370
+  aula-magistral:
+    archivo: salas/sala-aula-magistral.webp
+    tipo: sala
+    uso: Aula grande, vista desde la primera fila.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: puerta
+      etiqueta: Puerta
+      x: 70
+      y: 66
+      ancho: 220
+      alto: 318
+    - id: atril
+      etiqueta: Atril
+      x: 345
+      y: 220
+      ancho: 122
+      alto: 196
+    - id: pizarra
+      etiqueta: Pizarra
+      x: 470
+      y: 66
+      ancho: 504
+      alto: 198
+    - id: mesa
+      etiqueta: Mesa del profesor
+      x: 916
+      y: 288
+      ancho: 344
+      alto: 230
+    - id: maletin
+      etiqueta: Maletín
+      x: 550
+      y: 450
+      ancho: 186
+      alto: 190
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 122686525
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel background illustration. The front of a large university lecture hall, wide view.
+        In the middle of the empty floor, in the foreground, standing alone with empty floor all around it, one
+        large light tan leather briefcase with a handle and a plain smooth front. In the center of the front wall,
+        one very wide empty dark green chalkboard with a wooden frame. On the far left of the wall, one closed wooden
+        double door. Against the wall, between the door and the chalkboard, one tall narrow wooden lectern with
+        a plain smooth front. On the right, one large wooden teacher's desk, seen slightly from above, with its
+        whole top visible and empty. The rest of the floor is clear and empty, with no seats. Empty scene, no people.
+        Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: aula-magistral-07.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1300497864
+        lote: 4
+        posicion: 4
+        prompt: 'The wall between the wooden door and the green chalkboard is one plain clean white wall, without
+          the grey vertical strip and without the small ledge behind the lectern. The wooden tray under the chalkboard
+          is empty and clean. Keep everything else exactly the same: same door, same lectern, same chalkboard with
+          wooden frame, same desk, same light tan briefcase, same window, same floor, same positions, same camera
+          angle, same colors and same drawing style.'
+        original: aula-magistral-12.png
+        pegado: entera
+  maletin:
+    archivo: salas/capa-maletin.webp
+    tipo: capa
+    uso: Maletín en el suelo. Contiene un objeto o un documento.
+    tamano:
+    - 306
+    - 324
+    sala: aula-magistral
+    posicion:
+      x: 510
+      y: 435
+      ancho: 255
+      alto: 270
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2107975848
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the light tan leather briefcase and its shadow, leaving only the clean floor. Keep everything
+        else exactly the same: same room, same objects, same positions, same camera angle, same colors and same
+        drawing style.'
+      original: maletin-01.png
+      de: aula-magistral
+      pegado: solo la zona cambiada
+      zona:
+      - 590
+      - 520
+      - 350
+      - 320
+  aula-magistral-mesa:
+    archivo: salas/sala-aula-magistral-mesa.webp
+    tipo: sala
+    uso: Vista cercana del aula magistral. Mesa del profesor, con la pizarra detrás para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pizarra
+      etiqueta: Pizarra
+      x: 0
+      y: 66
+      ancho: 482
+      alto: 312
+    - id: tizas
+      etiqueta: Tizas
+      x: 384
+      y: 404
+      ancho: 172
+      alto: 126
+    - id: mando
+      etiqueta: Mando
+      x: 558
+      y: 460
+      ancho: 234
+      alto: 102
+    - id: papeles
+      etiqueta: Papeles
+      x: 832
+      y: 434
+      ancho: 258
+      alto: 126
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 39536072
+      lote: 4
+      posicion: 2
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. On the top of the desk there are now three things, well separated from each other: on the
+        left, one open box with thick white chalk sticks; in the center, one long narrow light grey television remote
+        control lying flat on the desk, pointing diagonally, with two rows of plain blank round dark grey buttons;
+        on the right, one stack of blank white paper sheets. Keep everything else exactly the same: same wooden
+        desk, same empty dark green chalkboard, same wall, same positions, same framing, same camera angle, same
+        colors and same drawing style.'
+      original: aula-magistral-mesa-06.png
+      de: aula-magistral-encuadre
+      pegado: entera
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1120177356
+        lote: 4
+        posicion: 2
+        prompt: 'The remote control has only two neat rows of plain smooth solid dark grey round buttons, completely
+          blank, on a plain smooth light grey body. Keep everything else exactly the same: same remote control shape,
+          same size and same position, same box of chalk, same stack of paper, same desk, same chalkboard, same
+          window, same camera angle, same colors and same drawing style.'
+        original: aula-magistral-mesa-14.png
+        pegado: solo la zona cambiada
+        zona:
+        - 655
+        - 550
+        - 320
+        - 130
+  mando-mesa:
+    archivo: salas/capa-mando-mesa.webp
+    tipo: capa
+    uso: Mando sobre la mesa. Pasa al inventario (objeto «mando-proyector»).
+    tamano:
+    - 342
+    - 168
+    sala: aula-magistral-mesa
+    posicion:
+      x: 535
+      y: 440
+      ancho: 285
+      alto: 140
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 790609344
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the light grey remote control and its shadow, leaving only the clean top of the wooden desk.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: mando-mesa-02.png
+      de: aula-magistral-mesa
+      pegado: solo la zona cambiada
+      zona:
+      - 655
+      - 545
+      - 310
+      - 140
+  laboratorio-quimica:
+    archivo: salas/sala-laboratorio-quimica.webp
+    tipo: sala
+    uso: Laboratorio de prácticas de química.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: campana
+      etiqueta: Campana extractora
+      x: 80
+      y: 156
+      ancho: 202
+      alto: 380
+    - id: armario
+      etiqueta: Armario de reactivos
+      x: 468
+      y: 136
+      ancho: 268
+      alto: 378
+    - id: extintor
+      etiqueta: Extintor
+      x: 878
+      y: 120
+      ancho: 88
+      alto: 158
+    - id: mesa
+      etiqueta: Mesa de trabajo
+      x: 738
+      y: 316
+      ancho: 540
+      alto: 324
+    - id: bidon
+      etiqueta: Bidón de residuos
+      x: 314
+      y: 378
+      ancho: 152
+      alto: 250
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1259028794
+      lote: 4
+      posicion: 1
+      prompt: 'Anime visual novel background illustration. A bright clean university chemistry laboratory, wide
+        view, seen straight on at eye level, with a flat back wall and vertical lines perfectly upright. In the
+        center left of the empty floor, standing alone and upright with empty floor all around it, one yellow plastic
+        drum with a plain smooth front and a black lid. On the left, against the side wall, one large white fume
+        hood with its glass front closed and nothing inside. In the center of the back wall, one wide cabinet with
+        glass doors and rows of brown bottles with blank white labels. To the right of the cabinet, hanging alone
+        on the wall, one plain smooth red fire extinguisher. On the right, in front, one large white laboratory
+        bench with a long empty top. On the bench there are only two things, far from each other: on the left, one
+        simple metal rack with four large empty glass test tubes in a row; on the right, one white scale with a
+        plain smooth front and a blank dark display. The rest of the floor is clear and empty. Empty scene, no people.
+        Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: laboratorio-quimica-05.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 340878409
+        lote: 4
+        posicion: 1
+        prompt: 'The metal rack on the bench holds exactly four identical glass test tubes, evenly spaced. The white
+          wall behind the red fire extinguisher is one plain smooth clean surface without vertical lines. Keep everything
+          else exactly the same: same red fire extinguisher, same cabinet with brown bottles, same fume hood, same
+          yellow drum, same bench, same metal rack, same white scale, same positions, same camera angle, same colors
+          and same drawing style.'
+        original: laboratorio-quimica-09.png
+        pegado: entera
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 414672584
+        lote: 4
+        posicion: 4
+        prompt: 'Remove the single glass test tube in the middle of the metal rack, leaving two test tubes on the
+          left and two test tubes on the right. Keep everything else exactly the same: same room, same objects,
+          same positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-quimica-16.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1078
+        - 375
+        - 36
+        - 100
+  bidon-residuos:
+    archivo: salas/capa-bidon-residuos.webp
+    tipo: capa
+    uso: Bidón de residuos. Al apartarlo deja paso o descubre un objeto.
+    tamano:
+    - 282
+    - 336
+    sala: laboratorio-quimica
+    posicion:
+      x: 270
+      y: 360
+      ancho: 235
+      alto: 280
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 951500506
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the yellow plastic drum with the black lid and its shadow, leaving only the clean floor. Keep
+        everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+        and same drawing style.'
+      original: bidon-residuos-01.png
+      de: laboratorio-quimica
+      pegado: solo la zona cambiada
+      zona:
+      - 355
+      - 455
+      - 220
+      - 330
+  laboratorio-quimica-mesa:
+    archivo: salas/sala-laboratorio-quimica-mesa.webp
+    tipo: sala
+    uso: Vista cercana del laboratorio de química. Mesa con gradilla y balanza.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: gradilla
+      etiqueta: Gradilla
+      x: 54
+      y: 120
+      ancho: 566
+      alto: 242
+    - id: matraz
+      etiqueta: Matraz
+      x: 662
+      y: 218
+      ancho: 124
+      alto: 162
+    - id: balanza
+      etiqueta: Balanza
+      x: 820
+      y: 220
+      ancho: 400
+      alto: 154
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 951529496
+      lote: 4
+      posicion: 4
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. The four large test tubes in the metal rack now hold one plain colored liquid each, like
+        four rising steps from left to right: the first tube has blue liquid only at the very bottom, the second
+        tube is half full of green liquid, the third tube is three quarters full of yellow liquid, and the fourth
+        tube is full to the top with red liquid. In the empty gap between the rack and the white scale, touching
+        neither of them, stands one small conical flask filled with thick teal liquid. Keep everything else exactly
+        the same: same white bench, same metal rack, same white scale with a blank dark display, same wall, same
+        positions, same framing, same camera angle, same colors and same drawing style.'
+      original: laboratorio-quimica-mesa-12.png
+      de: laboratorio-quimica-encuadre
+      pegado: entera
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1915539805
+        lote: 4
+        posicion: 2
+        prompt: 'The red test tube is completely full of red liquid up to its rim, and the yellow test tube is three
+          quarters full of yellow liquid, clearly higher than the green one. Keep everything else exactly the same:
+          same blue tube, same green tube, same metal rack, same teal flask, same white scale, same bench, same
+          wall, same positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-quimica-mesa-14.png
+        pegado: solo la zona cambiada
+        zona:
+        - 532
+        - 140
+        - 62
+        - 275
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 463129863
+        lote: 4
+        posicion: 2
+        prompt: 'More red liquid in the red tube: the empty white part at the top of the red tube becomes red too.
+          The front panel under the bench is one plain smooth light grey surface, without the short black vertical
+          line at the bottom. Keep everything else exactly the same: same blue tube, same green tube, same yellow
+          tube, same teal flask with teal liquid, same metal rack, same white scale, same bench, same wall, same
+          positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-quimica-mesa-22.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1130
+        - 735
+        - 80
+        - 129
+  matraz-mesa:
+    archivo: salas/capa-matraz-mesa.webp
+    tipo: capa
+    uso: Matraz sobre la mesa. Pasa al inventario (objeto «matraz»).
+    tamano:
+    - 252
+    - 228
+    sala: laboratorio-quimica-mesa
+    posicion:
+      x: 625
+      y: 205
+      ancho: 210
+      alto: 190
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2129743684
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the conical flask with teal liquid and its shadow, leaving only the clean white bench. Keep
+        everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+        and same drawing style.'
+      original: matraz-mesa-02.png
+      de: laboratorio-quimica-mesa
+      pegado: solo la zona cambiada
+      zona:
+      - 775
+      - 250
+      - 200
+      - 225
+  cuarto-tecnico:
+    archivo: salas/sala-cuarto-tecnico.webp
+    tipo: sala
+    uso: Cuarto de instalaciones del edificio, sin ventanas.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estante
+      etiqueta: Estante
+      x: 50
+      y: 240
+      ancho: 172
+      alto: 384
+    - id: valvula
+      etiqueta: Válvula
+      x: 436
+      y: 218
+      ancho: 110
+      alto: 112
+    - id: puerta
+      etiqueta: Puerta
+      x: 756
+      y: 220
+      ancho: 164
+      alto: 310
+    - id: cuadro-electrico
+      etiqueta: Cuadro eléctrico
+      x: 996
+      y: 174
+      ancho: 210
+      alto: 464
+    - id: caja
+      etiqueta: Caja de cartón
+      x: 306
+      y: 410
+      ancho: 224
+      alto: 230
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 255461092
+      lote: 4
+      posicion: 1
+      prompt: Anime visual novel background illustration. A clean closed utility room in a basement, with plain
+        light grey concrete walls and no windows, evenly lit by white ceiling lamps, wide view, seen straight on
+        at eye level, with a flat back wall. In the center left of the empty floor, standing alone with empty floor
+        all around it, one large closed cardboard box with plain smooth sides. On the left, against the side wall,
+        one grey metal shelf with a few plain paint cans and plain boxes. In the center of the back wall, two thick
+        horizontal pipes with one large red valve wheel. To the right of the pipes, one closed dark grey metal door.
+        On the right, in front, one large light grey electrical cabinet on the wall, with its door closed and a
+        plain smooth front. The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly
+        separated from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly
+        muted colors. No text, no letters, no logos.
+      original: cuarto-tecnico-01.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 514917400
+        lote: 4
+        posicion: 2
+        prompt: 'The white paint cans on the shelf are completely plain white, without labels. Under the pipe next
+          to the red valve wheel there is only clean wall. Keep everything else exactly the same: same grey shelf,
+          same cans and boxes in the same positions, same pipes, same red valve wheel, same cardboard box, same
+          door, same cabinet, same lamps, same camera angle, same colors and same drawing style.'
+        original: cuarto-tecnico-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 40
+        - 270
+        - 240
+        - 290
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1587761303
+        lote: 4
+        posicion: 1
+        prompt: 'Remove the small white tap hanging below the grey pipe, to the right of the red valve wheel, and
+          its shadow, leaving only clean wall. Keep everything else exactly the same: same room, same objects, same
+          positions, same camera angle, same colors and same drawing style.'
+        original: cuarto-tecnico-09.png
+        pegado: solo la zona cambiada
+        zona:
+        - 590
+        - 290
+        - 110
+        - 115
+  caja-carton:
+    archivo: salas/capa-caja-carton.webp
+    tipo: capa
+    uso: Caja de cartón en el suelo. Contiene una herramienta u otro objeto.
+    tamano:
+    - 432
+    - 318
+    sala: cuarto-tecnico
+    posicion:
+      x: 245
+      y: 395
+      ancho: 360
+      alto: 265
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 918188186
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the large cardboard box and its shadow, leaving only the clean floor. Keep everything else
+        exactly the same: same room, same objects, same positions, same camera angle, same colors and same drawing
+        style.'
+      original: caja-carton-01.png
+      de: cuarto-tecnico
+      pegado: solo la zona cambiada
+      zona:
+      - 310
+      - 480
+      - 390
+      - 315
+  cuarto-tecnico-cuadro:
+    archivo: salas/sala-cuarto-tecnico-cuadro.webp
+    tipo: sala
+    uso: Vista cercana del cuarto técnico. Interior del cuadro eléctrico.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: interruptores
+      etiqueta: Interruptores
+      x: 220
+      y: 76
+      ancho: 770
+      alto: 146
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 158
+      y: 330
+      ancho: 364
+      alto: 310
+    - id: cables
+      etiqueta: Cables
+      x: 526
+      y: 346
+      ancho: 204
+      alto: 294
+    - id: fusible
+      etiqueta: Portafusibles
+      x: 790
+      y: 472
+      ancho: 312
+      alto: 166
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1906430934
+      lote: 4
+      posicion: 4
+      prompt: 'Anime visual novel background illustration. Close-up front view of the inside of an open light grey
+        electrical cabinet, seen straight on and filling the whole image. In the upper half, one row of six identical
+        large plain smooth black switches, evenly spaced, all in the same position. In the lower left, one large
+        blank dark screen with a metal frame. In the lower center, a few thick colored cables. In the lower right,
+        separated from the cables, one wide black fuse holder. Inside it lies one large thick electrical fuse, horizontal:
+        a white ceramic cylinder with one shiny copper colored metal cap on its left end and another on its right
+        end. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: cuarto-tecnico-cuadro-08.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1082050971
+        lote: 2
+        posicion: 1
+        prompt: 'Remove the black holder with the white cylinder and the copper ends at the bottom right, and its
+          shadow, leaving only the clean light grey back panel. Keep everything else exactly the same: same room,
+          same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: cuarto-tecnico-cuadro-13.png
+        pegado: solo la zona cambiada
+        zona:
+        - 800
+        - 550
+        - 540
+        - 260
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 732222084
+        lote: 6
+        posicion: 3
+        prompt: 'Anime cel shaded drawing with clean dark outlines and flat colors. On the empty back panel at the
+          lower right there is now one flat black rectangular plate, and in the center of the plate, smaller than
+          it, one big cartridge fuse seen from the side, perfectly horizontal: a plain white tube with a wide flat
+          orange copper cap at each end, all of the same thickness, every part with a dark outline and only two
+          flat tones of color. Keep everything else exactly the same: same six black switches, same dark screen,
+          same colored cables, same light grey cabinet, same positions, same camera angle, same colors and same
+          flat drawing style with dark outlines.'
+        original: cuarto-tecnico-cuadro-25.png
+        pegado: entera
+  fusible-cuadro:
+    archivo: salas/capa-fusible-cuadro.webp
+    tipo: capa
+    uso: Fusible en su sitio. Pasa al inventario o aparece al colocarlo (objeto «fusible»).
+    tamano:
+    - 276
+    - 108
+    sala: cuarto-tecnico-cuadro
+    posicion:
+      x: 835
+      y: 505
+      ancho: 230
+      alto: 90
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 455007163
+      lote: 4
+      posicion: 1
+      prompt: 'The white fuse with its two copper caps is gone. On the flat black plate, exactly where the two copper
+        caps were, there are now two small empty light grey metal clips with dark outlines, one on the left and
+        one on the right, and between them only the plain black plate. Keep everything else exactly the same: same
+        room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: fusible-cuadro-05.png
+      de: cuarto-tecnico-cuadro
+      pegado: solo la zona cambiada
+      zona:
+      - 1000
+      - 600
+      - 285
+      - 125
+  archivo:
+    archivo: salas/sala-archivo.webp
+    tipo: sala
+    uso: Archivo histórico de la universidad, sin ventanas.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estantes
+      etiqueta: Estantes
+      x: 0
+      y: 70
+      ancho: 254
+      alto: 570
+    - id: lector
+      etiqueta: Lector de microfilm
+      x: 502
+      y: 314
+      ancho: 254
+      alto: 270
+    - id: puerta
+      etiqueta: Puerta
+      x: 778
+      y: 174
+      ancho: 164
+      alto: 378
+    - id: archivadores
+      etiqueta: Archivadores
+      x: 946
+      y: 142
+      ancho: 334
+      alto: 498
+    - id: cajas
+      etiqueta: Cajas apiladas
+      x: 258
+      y: 406
+      ancho: 214
+      alto: 234
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 612008308
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel background illustration. A tidy old archive room in a basement, with plain cream
+        walls and no windows, evenly lit by white ceiling lamps, wide view, seen straight on at eye level, with
+        a flat back wall. In the center left of the empty floor, standing alone with empty floor all around it,
+        one neat stack of three closed plain cardboard archive boxes with plain smooth sides. On the left, against
+        the side wall, one tall wooden shelf with rows of closed plain cardboard archive boxes. In the center of
+        the back wall, one small wooden table with one old microfilm reader, a bulky beige machine with a large
+        blank dark screen and a plain smooth body. To the right of the table, one closed wooden door. On the right,
+        in front, three tall dark green metal filing cabinets side by side, with closed drawers with plain smooth
+        fronts. The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated
+        from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted
+        colors. No text, no letters, no logos.
+      original: archivo-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1597483483
+        lote: 4
+        posicion: 1
+        prompt: 'Remove the small metal plate on the left side of the wooden door, leaving only clean brown wood.
+          The door keeps only the handle on its right side. Keep everything else exactly the same: same room, same
+          objects, same positions, same camera angle, same colors and same drawing style.'
+        original: archivo-05.png
+        pegado: solo la zona cambiada
+        zona:
+        - 935
+        - 410
+        - 65
+        - 90
+  cajas-archivo:
+    archivo: salas/capa-cajas-archivo.webp
+    tipo: capa
+    uso: Pila de tres cajas de archivo. Contiene un objeto o lo esconde.
+    tamano:
+    - 438
+    - 378
+    sala: archivo
+    posicion:
+      x: 160
+      y: 390
+      ancho: 365
+      alto: 315
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 654013597
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the stack of three cardboard boxes standing alone on the floor and its shadow, leaving only
+        the clean floor. Keep everything else exactly the same: same room, same objects, same positions, same camera
+        angle, same colors and same drawing style.'
+      original: cajas-archivo-01.png
+      de: archivo
+      pegado: solo la zona cambiada
+      zona:
+      - 200
+      - 470
+      - 400
+      - 350
+  archivo-cajon:
+    archivo: salas/sala-archivo-cajon.webp
+    tipo: sala
+    uso: Vista cercana del archivo. Cajón del archivador abierto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: carpetas
+      etiqueta: Carpetas
+      x: 212
+      y: 162
+      ancho: 200
+      alto: 248
+    - id: carpeta
+      etiqueta: Carpeta roja
+      x: 414
+      y: 108
+      ancho: 448
+      alto: 270
+    - id: carpetas-derecha
+      etiqueta: Carpetas
+      x: 864
+      y: 162
+      ancho: 190
+      alto: 248
+    - id: tirador
+      etiqueta: Tirador
+      x: 470
+      y: 545
+      ancho: 366
+      alto: 90
+    - id: cerradura
+      etiqueta: Cerradura
+      x: 1018
+      y: 524
+      ancho: 126
+      alto: 116
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1166748125
+      lote: 4
+      posicion: 1
+      prompt: 'Anime visual novel background illustration. Close-up symmetrical front view, slightly from above,
+        of one open dark green metal filing cabinet drawer that fills the whole image. Inside the drawer there is
+        one row of flat cream colored paper folders, one behind another, all facing the viewer, each with a small
+        blank tab on its top edge. In the middle of the row, one single thin flat bright red paper folder, also
+        facing the viewer, stands up much higher than all the others, so that its upper half is clearly visible.
+        On the plain smooth front of the drawer there are two separate things: in the center, one wide horizontal
+        metal handle; on the far right, away from the handle, one large round steel lock with a keyhole. Empty scene,
+        no people. Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines,
+        cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: archivo-cajon-05.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 352410207
+        lote: 4
+        posicion: 1
+        prompt: 'Remove the red folder from the drawer completely, leaving only the row of plain cream colored paper
+          folders, all complete from side to side. Keep everything else exactly the same: same room, same objects,
+          same positions, same camera angle, same colors and same drawing style.'
+        original: archivo-cajon-09.png
+        pegado: entera
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1468260731
+        lote: 6
+        posicion: 6
+        prompt: 'In the middle of the row there is now one bright red paper folder, as wide as the cream colored
+          folders and facing the viewer, standing up clearly higher than all the others, with one small tab on its
+          top edge. Its lower part is hidden behind the cream colored folders in front of it. Keep everything else
+          exactly the same: same cream colored folders, same green metal drawer, same handle, same round lock, same
+          positions, same camera angle, same colors and same drawing style.'
+        original: archivo-cajon-18.png
+        pegado: solo la zona cambiada
+        zona:
+        - 480
+        - 110
+        - 580
+        - 321
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 2102773451
+        lote: 4
+        posicion: 3
+        prompt: 'The red folder has a thin clean dark outline on all its edges, and its bottom edge ends in one
+          sharp straight dark line, exactly where the cream colored folder in front of it begins. Keep everything
+          else exactly the same: same red folder with the same shape, size, tab and position, same cream colored
+          folders, same green metal drawer, same handle, same round lock, same camera angle, same colors and same
+          drawing style.'
+        original: archivo-cajon-21.png
+        pegado: entera
+  carpeta-cajon:
+    archivo: salas/capa-carpeta-cajon.webp
+    tipo: capa
+    uso: Carpeta roja que sobresale. Pasa al inventario (objeto «carpeta»).
+    tamano:
+    - 660
+    - 354
+    sala: archivo-cajon
+    posicion:
+      x: 380
+      y: 95
+      ancho: 550
+      alto: 295
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1678196078
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the bright red folder from the middle of the drawer, leaving only the cream colored folders,
+        all at the same height. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: carpeta-cajon-06.png
+      de: archivo-cajon
+      pegado: solo la zona cambiada
+      zona:
+      - 485
+      - 105
+      - 600
+      - 355

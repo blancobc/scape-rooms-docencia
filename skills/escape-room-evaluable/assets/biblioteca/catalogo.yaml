@@ -3446,3 +3446,1060 @@ assets:
         to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow,
         no gradient, nothing else in the image, no text, no letters.
       original: matraz-08.png
+  oficina:
+    archivo: salas/sala-oficina.webp
+    tipo: sala
+    uso: Oficina de una empresa, sin nadie.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: puestos
+      etiqueta: Puestos de trabajo
+      x: 3
+      y: 275
+      ancho: 351
+      alto: 350
+    - id: planta
+      etiqueta: Planta
+      x: 365
+      y: 104
+      ancho: 193
+      alto: 442
+    - id: ventana
+      etiqueta: Ventana
+      x: 563
+      y: 75
+      ancho: 170
+      alto: 257
+    - id: archivador
+      etiqueta: Armario
+      x: 738
+      y: 160
+      ancho: 119
+      alto: 369
+    - id: fotocopiadora
+      etiqueta: Fotocopiadora
+      x: 860
+      y: 243
+      ancho: 358
+      alto: 399
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 183241563
+      lote: 4
+      posicion: 4
+      prompt: Anime visual novel background illustration. A bright modern company office in the daytime, wide view,
+        seen straight on at eye level, with a flat back wall. In the center left of the empty floor, standing alone
+        with empty floor all around it, one tall leafy green plant in a large plain white pot. On the left, against
+        the side wall, one long light wood desk with two black computer monitors turned off and two office chairs.
+        In the center of the back wall, one wide window with simple city buildings outside. To the right of the
+        window, one tall light grey metal cabinet with two closed doors with plain smooth fronts. On the right,
+        in front, one large white office photocopier with a plain smooth front, one closed front door panel, one
+        paper tray and one small blank dark screen on top. The rest of the floor is clear and empty. Empty scene,
+        no people. Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines,
+        cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: oficina-04.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1475955337
+        lote: 4
+        posicion: 2
+        prompt: 'The white photocopier now has completely plain smooth white panels, with no small icons, no stickers,
+          no green light and no blue buttons. It keeps its black screen, its handles and its paper drawers. Keep
+          everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+          and same drawing style.'
+        original: oficina-06.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1020
+        - 280
+        - 460
+        - 540
+  planta:
+    archivo: salas/capa-planta.webp
+    tipo: capa
+    uso: Planta de la oficina. Al apartarla descubre un objeto.
+    tamano:
+    - 294
+    - 606
+    sala: oficina
+    posicion:
+      x: 350
+      y: 75
+      ancho: 245
+      alto: 505
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 410313249
+      lote: 4
+      posicion: 4
+      prompt: 'Remove the green plant, its white pot and its shadow, leaving only the clean floor, the wall and
+        the complete window behind it. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: planta-04.png
+      de: oficina
+      pegado: solo la zona cambiada
+      zona:
+      - 425
+      - 115
+      - 260
+      - 560
+  oficina-fotocopiadora:
+    archivo: salas/sala-oficina-fotocopiadora.webp
+    tipo: sala
+    uso: Vista cercana de la oficina. Fotocopiadora abierta, con pantalla para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 553
+      y: 65
+      ancho: 318
+      alto: 106
+    - id: toner
+      etiqueta: Tóner
+      x: 450
+      y: 198
+      ancho: 321
+      alto: 79
+    - id: bandeja
+      etiqueta: Bandeja de papel
+      x: 402
+      y: 546
+      ancho: 419
+      alto: 112
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 726077515
+      lote: 4
+      posicion: 2
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. In the front of the photocopier there is now one large open rectangular compartment with
+        a dark empty inside. Inside this compartment, lying horizontally from left to right and seen from the side,
+        there is one long thick light blue plastic tube shaped toner cartridge, with a plain white cap at its right
+        end. Keep everything else exactly the same: same white photocopier, same blank dark screen, same paper tray,
+        same wall, same positions, same framing, same camera angle, same colors and same drawing style.'
+      original: oficina-fotocopiadora-06.png
+      de: oficina-encuadre
+      pegado: entera
+  toner-fotocopiadora:
+    archivo: salas/capa-toner-fotocopiadora.webp
+    tipo: capa
+    uso: Cartucho de tóner. Pasa al inventario o aparece al colocarlo (objeto «toner»).
+    tamano:
+    - 510
+    - 138
+    sala: oficina-fotocopiadora
+    posicion:
+      x: 415
+      y: 180
+      ancho: 425
+      alto: 115
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 668702372
+      lote: 4
+      posicion: 3
+      prompt: 'The light blue tube with the white cap is gone. In its place there is only the dark empty slot of
+        the photocopier. Keep everything else exactly the same: same room, same objects, same positions, same camera
+        angle, same colors and same drawing style.'
+      original: toner-fotocopiadora-03.png
+      de: oficina-fotocopiadora
+      pegado: solo la zona cambiada
+      zona:
+      - 520
+      - 240
+      - 460
+      - 100
+  toner:
+    archivo: objetos/objeto-toner.webp
+    tipo: objeto
+    uso: Inventario. Cartucho de tóner. El mismo que la capa «toner-fotocopiadora». Oficina.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1333801782
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One long thick light blue plastic tube shaped
+        printer toner cartridge, a plain smooth cylinder three times longer than wide, with one plain round white
+        cap at one end. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines,
+        cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: toner-02.png
+  archivador-anillas:
+    archivo: objetos/objeto-archivador-anillas.webp
+    tipo: objeto
+    uso: Inventario. Archivador de anillas. Oficina.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 808671956
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One very thick closed bright yellow ring
+        binder with a wide spine, one round metal finger hole and one large blank white label on the spine, and
+        white sheets inside. It stands upright, seen from the front and slightly from the side, fully visible, and
+        fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size.
+        Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else
+        in the image, no text, no letters.
+      original: archivador-anillas-03.png
+  almacen:
+    archivo: salas/sala-almacen.webp
+    tipo: sala
+    uso: Almacén de mercancías, cerrado.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estanterias
+      etiqueta: Estanterías
+      x: 27
+      y: 169
+      ancho: 186
+      alto: 438
+    - id: transpaleta
+      etiqueta: Transpaleta
+      x: 268
+      y: 315
+      ancho: 179
+      alto: 325
+    - id: porton
+      etiqueta: Portón
+      x: 452
+      y: 167
+      ancho: 323
+      alto: 356
+    - id: mesa
+      etiqueta: Mesa de envíos
+      x: 782
+      y: 333
+      ancho: 103
+      alto: 209
+    - id: embalaje
+      etiqueta: Caja de embalaje
+      x: 888
+      y: 407
+      ancho: 360
+      alto: 247
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1294500036
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. A clean closed warehouse with plain light grey walls
+        and no windows, evenly lit by white ceiling lamps, wide view, seen straight on at eye level, with a flat
+        back wall. In the center left of the empty floor, standing alone with empty floor all around it, one bright
+        yellow hand pallet jack seen from the side: two long flat parallel forks very close to the floor, small
+        wheels and one long upright handle at one end. On the left, against the side wall, one tall blue metal shelf
+        with closed plain cardboard boxes with plain smooth sides. In the center of the back wall, one large closed
+        light grey roller door. To the right of the roller door, one small wooden packing table with one blank dark
+        monitor. On the right, in front, one very large closed wooden shipping crate made of light wooden planks.
+        The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated from
+        the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors.
+        No text, no letters, no logos.'
+      original: almacen-06.png
+  transpaleta:
+    archivo: salas/capa-transpaleta.webp
+    tipo: capa
+    uso: Transpaleta. Al apartarla deja paso.
+    tamano:
+    - 408
+    - 426
+    sala: almacen
+    posicion:
+      x: 245
+      y: 300
+      ancho: 340
+      alto: 355
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1064148566
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the yellow pallet truck, its handle, its wheels and its shadow, leaving only the clean floor
+        and the wall behind it. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: transpaleta-02.png
+      de: almacen
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 365
+      - 400
+      - 420
+  almacen-caja:
+    archivo: salas/sala-almacen-caja.webp
+    tipo: sala
+    uso: Vista cercana del almacén. Caja de embalaje abierta, vista desde arriba.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: paquetes
+      etiqueta: Paquete
+      x: 127
+      y: 125
+      ancho: 296
+      alto: 476
+    - id: lector
+      etiqueta: Lector de códigos
+      x: 475
+      y: 132
+      ancho: 329
+      alto: 480
+    - id: tubo
+      etiqueta: Tubo de cartón
+      x: 893
+      y: 122
+      ancho: 145
+      alto: 482
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1686833186
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. Close-up view from directly above of one open wooden
+        shipping crate that fills the whole image. The crate is made of light wooden planks, with a clean flat wooden
+        bottom. Inside, well separated from each other: on the left, two closed plain cardboard boxes with plain
+        smooth tops; in the center, one large supermarket barcode scanner: a wide flat rounded bright yellow head
+        with one wide dark red glass window at the front, and one simple straight thick light grey handle, like
+        a hair dryer; on the right, one long closed plain cardboard tube with white caps. Empty scene, no people.
+        Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: almacen-caja-06.png
+  lector-caja:
+    archivo: salas/capa-lector-caja.webp
+    tipo: capa
+    uso: Lector de códigos de la caja. Pasa al inventario (objeto «lector-codigos»).
+    tamano:
+    - 462
+    - 648
+    sala: almacen-caja
+    posicion:
+      x: 450
+      y: 110
+      ancho: 385
+      alto: 540
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1662449668
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the yellow barcode scanner, its grey handle and its shadow, leaving only the clean wooden
+        bottom of the crate. Keep everything else exactly the same: same room, same objects, same positions, same
+        camera angle, same colors and same drawing style.'
+      original: lector-caja-01.png
+      de: almacen-caja
+      pegado: solo la zona cambiada
+      zona:
+      - 565
+      - 140
+      - 430
+      - 620
+  lector-codigos:
+    archivo: objetos/objeto-lector-codigos.webp
+    tipo: objeto
+    uso: Inventario. Lector de códigos de barras. El mismo que la capa «lector-caja». Almacén.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 55178803
+      lote: 4
+      posicion: 3
+      prompt: 'Anime style illustration of a single game inventory item. One thick handheld barcode scanner: a wide
+        rounded square bright yellow plastic head with one wide dark red glass window, and one short thick straight
+        light grey handle below it, with one large white button at the top of the handle. It lies diagonally, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.'
+      original: lector-codigos-03.png
+  precinto:
+    archivo: objetos/objeto-precinto.webp
+    tipo: objeto
+    uso: Inventario. Rollo de precinto. Almacén.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 108840761
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One very thick roll of light brown packing
+        tape with a wide white cardboard ring inside and one short loose end of tape. The roll is seen from the
+        front and slightly from the side, fully visible, and fills most of the square frame. Clean dark outlines,
+        cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: precinto-03.png
+  consulta-medica:
+    archivo: salas/sala-consulta-medica.webp
+    tipo: sala
+    uso: Consulta médica, sin nadie.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: camilla
+      etiqueta: Camilla
+      x: 0
+      y: 438
+      ancho: 265
+      alto: 195
+    - id: biombo
+      etiqueta: Biombo
+      x: 300
+      y: 171
+      ancho: 268
+      alto: 419
+    - id: ventana
+      etiqueta: Ventana
+      x: 575
+      y: 71
+      ancho: 148
+      alto: 267
+    - id: botiquin
+      etiqueta: Botiquín
+      x: 788
+      y: 88
+      ancho: 155
+      alto: 160
+    - id: escritorio
+      etiqueta: Escritorio
+      x: 843
+      y: 292
+      ancho: 437
+      alto: 358
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1760062547
+      lote: 4
+      posicion: 1
+      prompt: Anime visual novel background illustration. A bright clean doctor's consulting room in the daytime,
+        wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty floor,
+        standing alone with empty floor all around it, one narrow folding screen with three plain solid opaque light
+        green fabric panels and a white metal frame. On the far left, against the side wall, far from the folding
+        screen, one medical examination couch with a light blue mattress. In the center of the back wall, one window
+        with white blinds. To the right of the window, one square white metal first aid cabinet hangs high on the
+        wall at eye level, with a closed door with a plain smooth front and only empty wall below it. On the right,
+        in front, one large white desk with a plain smooth front. On the desk, only one black computer monitor turned
+        off. The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated
+        from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted
+        colors. No text, no letters, no logos.
+      original: consulta-medica-05.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 60755998
+        lote: 4
+        posicion: 1
+        prompt: 'The three panels of the folding screen are now one plain flat solid light green color, with no
+          reflections. The front of the white desk is plain and smooth. Keep everything else exactly the same: same
+          room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: consulta-medica-09.png
+        pegado: solo la zona cambiada
+        zona:
+        - 355
+        - 200
+        - 330
+        - 510
+  biombo:
+    archivo: salas/capa-biombo.webp
+    tipo: capa
+    uso: Biombo. Al plegarlo descubre un objeto.
+    tamano:
+    - 540
+    - 642
+    sala: consulta-medica
+    posicion:
+      x: 150
+      y: 145
+      ancho: 450
+      alto: 535
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 977792659
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the folding screen with its three green panels and its shadow, leaving only the clean floor,
+        the wall and the complete window with white blinds behind it. Keep everything else exactly the same: same
+        room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: biombo-02.png
+      de: consulta-medica
+      pegado: solo la zona cambiada
+      zona:
+      - 205
+      - 200
+      - 490
+      - 590
+  consulta-medica-botiquin:
+    archivo: salas/sala-consulta-medica-botiquin.webp
+    tipo: sala
+    uso: Vista cercana de la consulta. Botiquín de pared abierto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: vendas
+      etiqueta: Vendas
+      x: 231
+      y: 148
+      ancho: 347
+      alto: 140
+    - id: cajas
+      etiqueta: Cajas de medicamentos
+      x: 648
+      y: 118
+      ancho: 392
+      alto: 169
+    - id: pastillas
+      etiqueta: Bote de pastillas
+      x: 353
+      y: 385
+      ancho: 144
+      alto: 257
+    - id: tensiometro
+      etiqueta: Tensiómetro
+      x: 739
+      y: 404
+      ancho: 223
+      alto: 238
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 512484891
+      lote: 4
+      posicion: 4
+      prompt: 'Anime visual novel background illustration. Close-up front view of the inside of an open white metal
+        medicine cabinet, seen straight on and filling the whole image, with two wide white shelves. On the upper
+        shelf, well separated from each other: on the left, three thick rolls of white bandage; on the right, four
+        closed plain boxes in different sizes and pastel colors, with plain smooth fronts. On the lower shelf, well
+        separated from each other: on the left, one large orange pill bottle with a thick white cap and a blank
+        white label; on the right, one white blood pressure monitor with a large blank dark screen. Empty scene,
+        no people. Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines,
+        cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: consulta-medica-botiquin-04.png
+  pastillas-botiquin:
+    archivo: salas/capa-pastillas-botiquin.webp
+    tipo: capa
+    uso: Bote de pastillas del botiquín. Pasa al inventario (objeto «bote-pastillas»).
+    tamano:
+    - 294
+    - 354
+    sala: consulta-medica-botiquin
+    posicion:
+      x: 315
+      y: 370
+      ancho: 245
+      alto: 295
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1610208961
+      lote: 4
+      posicion: 4
+      prompt: 'Remove the orange pill bottle and its shadow, leaving only the clean white shelf. Keep everything
+        else exactly the same: same room, same objects, same positions, same camera angle, same colors and same
+        drawing style.'
+      original: pastillas-botiquin-04.png
+      de: consulta-medica-botiquin
+      pegado: solo la zona cambiada
+      zona:
+      - 405
+      - 440
+      - 240
+      - 350
+  bote-pastillas:
+    archivo: objetos/objeto-bote-pastillas.webp
+    tipo: objeto
+    uso: Inventario. Bote de pastillas con la etiqueta en blanco. El mismo que la capa «pastillas-botiquin». Consulta
+      médica.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 344694920
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One wide solid opaque bright orange pill
+        bottle with rounded shoulders, a thick ribbed white cap and one large blank white label. It stands upright,
+        seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: bote-pastillas-04.png
+  fonendoscopio:
+    archivo: objetos/objeto-fonendoscopio.webp
+    tipo: objeto
+    uso: Inventario. Fonendoscopio. Consulta médica.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1811169996
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One stethoscope with a very thick bright
+        light blue tube folded into one compact loop, two short steel ear pieces at the top and one large round
+        steel disc at the bottom. It is seen from the front, fully visible, and fills most of the square frame.
+        Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid
+        bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: fonendoscopio-02.png
+  comisaria:
+    archivo: salas/sala-comisaria.webp
+    tipo: sala
+    uso: Despacho de investigación de una comisaría.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: taquillas
+      etiqueta: Taquillas
+      x: 0
+      y: 79
+      ancho: 244
+      alto: 563
+    - id: pizarra
+      etiqueta: Pizarra con ruedas
+      x: 267
+      y: 200
+      ancho: 283
+      alto: 408
+    - id: mapa
+      etiqueta: Tablón
+      x: 554
+      y: 125
+      ancho: 148
+      alto: 215
+    - id: puerta
+      etiqueta: Puerta
+      x: 754
+      y: 115
+      ancho: 217
+      alto: 318
+    - id: escritorio
+      etiqueta: Escritorio
+      x: 977
+      y: 308
+      ancho: 303
+      alto: 342
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1534487116
+      lote: 4
+      posicion: 1
+      prompt: 'Anime visual novel background illustration. A tidy police investigation office in the daytime, with
+        plain light blue grey walls, wide view, seen straight on at eye level, with a flat back wall. In the center
+        left of the empty floor, standing alone with empty floor all around it, one empty whiteboard on a metal
+        stand with four small wheels. On the left, against the side wall, a row of three tall grey metal lockers
+        with closed doors with plain smooth fronts. In the center of the back wall, one large empty cork board with
+        a wooden frame. To the right of the cork board, one closed wooden door with a blank frosted glass window.
+        On the right, in front, one large wooden desk with a plain smooth front. On the desk there are only two
+        things, far from each other: one green desk lamp and one black computer monitor turned off. The rest of
+        the floor is clear and empty. Empty scene, no people. Every object is clearly separated from the furniture
+        and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text,
+        no letters, no logos.'
+      original: comisaria-01.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 187925742
+        lote: 4
+        posicion: 3
+        prompt: 'The grey metal lockers are now one plain even grey color with no brown stains, and the frame of
+          the black monitor is plain black with no logo. Keep everything else exactly the same: same room, same
+          objects, same positions, same camera angle, same colors and same drawing style.'
+        original: comisaria-07.png
+        pegado: solo la zona cambiada
+        zona:
+        - 0
+        - 90
+        - 300
+        - 770
+  pizarra-ruedas:
+    archivo: salas/capa-pizarra-ruedas.webp
+    tipo: capa
+    uso: Pizarra con ruedas. Al moverla descubre lo que hay detrás.
+    tamano:
+    - 426
+    - 546
+    sala: comisaria
+    posicion:
+      x: 225
+      y: 170
+      ancho: 355
+      alto: 455
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1113896613
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the whiteboard, its metal stand, its wheels and its shadow, leaving only the clean floor and
+        the wall behind it. Keep everything else exactly the same: same room, same objects, same positions, same
+        camera angle, same colors and same drawing style.'
+      original: pizarra-ruedas-02.png
+      de: comisaria
+      pegado: solo la zona cambiada
+      zona:
+      - 296
+      - 230
+      - 370
+      - 520
+  comisaria-taquilla:
+    archivo: salas/sala-comisaria-taquilla.webp
+    tipo: sala
+    uso: Vista cercana de la comisaría. Taquilla de pruebas abierta.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: carpetas
+      etiqueta: Carpetas
+      x: 188
+      y: 131
+      ancho: 369
+      alto: 132
+    - id: caja
+      etiqueta: Caja metálica
+      x: 765
+      y: 86
+      ancho: 324
+      alto: 177
+    - id: bolsa
+      etiqueta: Bolsa de pruebas
+      x: 275
+      y: 376
+      ancho: 300
+      alto: 278
+    - id: camara
+      etiqueta: Cámara de fotos
+      x: 745
+      y: 483
+      ancho: 272
+      alto: 171
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1547277205
+      lote: 4
+      posicion: 4
+      prompt: 'Anime visual novel background illustration. Close-up front view of the inside of an open grey metal
+        locker, seen straight on and filling the whole image, with two wide metal shelves, evenly lit. On the upper
+        shelf, well separated from each other: on the left, one stack of closed cream paper folders; on the right,
+        one closed blue metal box with a keyhole. On the lower shelf, well separated from each other: on the left,
+        one large flat rectangular solid opaque pale blue plastic pouch standing upright like a big envelope, with
+        straight edges, one straight red sealing strip along its top edge and one blank white label in the middle;
+        on the right, one thick light grey photo camera with a plain smooth body. Empty scene, no people. Every
+        object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: comisaria-taquilla-08.png
+  bolsa-taquilla:
+    archivo: salas/capa-bolsa-taquilla.webp
+    tipo: capa
+    uso: Bolsa de pruebas de la taquilla. Pasa al inventario (objeto «bolsa-pruebas»).
+    tamano:
+    - 546
+    - 402
+    sala: comisaria-taquilla
+    posicion:
+      x: 230
+      y: 360
+      ancho: 455
+      alto: 335
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 734182320
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the pale blue evidence bag with the red band and its shadow, leaving only the clean metal
+        shelf. Keep everything else exactly the same: same room, same objects, same positions, same camera angle,
+        same colors and same drawing style.'
+      original: bolsa-taquilla-01.png
+      de: comisaria-taquilla
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 400
+      - 500
+      - 410
+  bolsa-pruebas:
+    archivo: objetos/objeto-bolsa-pruebas.webp
+    tipo: objeto
+    uso: Inventario. Bolsa de pruebas cerrada. La misma que la capa «bolsa-taquilla». Comisaría.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 135669919
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One flat square solid opaque pale blue plastic
+        pouch, not transparent, with straight edges, one wide red sealing strip along its top edge and one blank
+        white label in the middle. It stands upright, seen from the front, fully visible, and fills most of the
+        square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat,
+        uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no
+        text, no letters.
+      original: bolsa-pruebas-01.png
+  placa:
+    archivo: objetos/objeto-placa.webp
+    tipo: objeto
+    uso: Inventario. Placa de investigador, inventada y sin escudos reales. Comisaría.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1648046094
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick shiny golden metal shield shaped
+        badge with one large plain five pointed star in the center, on a light brown leather holder. It is seen
+        from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold
+        and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: placa-03.png
+  sala-juicio:
+    archivo: salas/sala-sala-juicio.webp
+    tipo: sala
+    uso: Sala de juicio, vacía.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: banquillo
+      etiqueta: Banco del público
+      x: 15
+      y: 333
+      ancho: 281
+      alto: 257
+    - id: toga
+      etiqueta: Perchero
+      x: 302
+      y: 179
+      ancho: 146
+      alto: 373
+    - id: puerta
+      etiqueta: Puerta
+      x: 521
+      y: 104
+      ancho: 137
+      alto: 394
+    - id: testigo
+      etiqueta: Estrado del testigo
+      x: 663
+      y: 332
+      ancho: 89
+      alto: 178
+    - id: estrado
+      etiqueta: Mesa del juez
+      x: 755
+      y: 265
+      ancho: 497
+      alto: 385
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 602293869
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel background illustration. An empty courtroom in the daytime with light wood wall
+        panels, wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty
+        floor, standing alone with empty floor all around it, one thick light wooden coat stand with one plain dark
+        blue judge robe hanging from it. On the left, against the side wall, one long wooden public bench with a
+        high back. In the center of the back wall, one closed double wooden door. To the right of the door, one
+        small wooden witness stand with a low front panel. On the right, in front, one very large tall wooden judge
+        desk with a plain smooth front, a wide empty top and one tall red leather chair behind it. The rest of the
+        floor is clear and empty. Empty scene, no people. Every object is clearly separated from the furniture and
+        easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters,
+        no logos.
+      original: sala-juicio-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 965761744
+        lote: 4
+        posicion: 4
+        prompt: 'The top of the big judge desk is now one plain smooth clean wooden surface, with no red reflection
+          and no dark lines on it. Keep everything else exactly the same: same room, same objects, same positions,
+          same camera angle, same colors and same drawing style.'
+        original: sala-juicio-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 895
+        - 420
+        - 615
+        - 65
+  perchero-toga:
+    archivo: salas/capa-perchero-toga.webp
+    tipo: capa
+    uso: Perchero con la toga. Al apartarlo descubre un objeto.
+    tamano:
+    - 252
+    - 504
+    sala: sala-juicio
+    posicion:
+      x: 270
+      y: 150
+      ancho: 210
+      alto: 420
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2113443702
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the wooden coat stand, the dark blue robe and their shadow, leaving only the clean floor and
+        the wall behind them. Keep everything else exactly the same: same room, same objects, same positions, same
+        camera angle, same colors and same drawing style.'
+      original: perchero-toga-01.png
+      de: sala-juicio
+      pegado: solo la zona cambiada
+      zona:
+      - 356
+      - 205
+      - 190
+      - 470
+  sala-juicio-estrado:
+    archivo: salas/sala-sala-juicio-estrado.webp
+    tipo: sala
+    uso: Vista cercana de la sala de juicio. Mesa del juez.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: expedientes
+      etiqueta: Expedientes
+      x: 164
+      y: 353
+      ancho: 257
+      alto: 90
+    - id: mazo
+      etiqueta: Mazo
+      x: 475
+      y: 298
+      ancho: 254
+      alto: 145
+    - id: codigo
+      etiqueta: Código de leyes
+      x: 867
+      y: 360
+      ancho: 235
+      alto: 85
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1436662942
+      lote: 4
+      posicion: 4
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. On the top of the judge desk there are now three things, well separated from each other:
+        on the left, one stack of blank white paper sheets; in the center, one light brown wooden judge gavel resting
+        on its round wooden base, with its short handle pointing to the left; on the far right, at the right end
+        of the desk, far from the gavel, one small thick closed dark green book with a plain smooth cover. Keep
+        everything else exactly the same: same wooden judge desk, same red leather chair, same wall, same positions,
+        same framing, same camera angle, same colors and same drawing style.'
+      original: sala-juicio-estrado-08.png
+      de: sala-juicio-encuadre
+      pegado: entera
+  mazo-estrado:
+    archivo: salas/capa-mazo-estrado.webp
+    tipo: capa
+    uso: Mazo sobre la mesa del juez. Pasa al inventario (objeto «mazo»).
+    tamano:
+    - 540
+    - 372
+    sala: sala-juicio-estrado
+    posicion:
+      x: 430
+      y: 160
+      ancho: 450
+      alto: 310
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 485182558
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the wooden gavel, its round wooden base and their shadow, leaving only the clean top of the
+        wooden desk. Keep everything else exactly the same: same room, same objects, same positions, same camera
+        angle, same colors and same drawing style.'
+      original: mazo-estrado-01.png
+      de: sala-juicio-estrado
+      pegado: solo la zona cambiada
+      zona:
+      - 545
+      - 195
+      - 485
+      - 345
+  mazo:
+    archivo: objetos/objeto-mazo.webp
+    tipo: objeto
+    uso: Inventario. Mazo de juez. El mismo que la capa «mazo-estrado». Sala de juicio.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1862139202
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One thick wooden judge gavel, light brown
+        wood, with a very large barrel shaped head with one wide golden band around its middle, and one short thick
+        wooden handle. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines,
+        cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: mazo-02.png
+  balanza-justicia:
+    archivo: objetos/objeto-balanza-justicia.webp
+    tipo: objeto
+    uso: Inventario. Balanza de la justicia. Sala de juicio.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 95630431
+      lote: 4
+      posicion: 3
+      prompt: 'Anime style illustration of a single game inventory item. One thick golden scales of justice: a wide
+        round base, one thick column, one thick horizontal beam and two large deep golden bowls hanging close under
+        it from short thick straps. It stands upright, seen from the front, fully visible, and fills most of the
+        square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat,
+        uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no
+        text, no letters.'
+      original: balanza-justicia-03.png

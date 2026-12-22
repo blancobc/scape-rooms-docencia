@@ -6,11 +6,11 @@ Guía para quien ejecuta la producción en el PC con ComfyUI: Claude Code, otro 
 
 - **El agente:** lanza los scripts, mira las hojas, descarta lo claramente malo, recomienda y propone los retoques.
 - **El usuario:** elige y aprueba. Quiere entender ComfyUI, así que conviene explicarle en una o dos frases qué se cambia y por qué cuando haya algo que aprender.
-- **Repositorio:** se habla antes de cualquier cambio, commit o push. El push lo hace el usuario.
+- **Repositorio:** se habla antes de cualquier cambio. Los commits y el push los hace el usuario; el agente propone el texto.
 
 ## Preparación
 
-1. ComfyUI abierto en otra terminal ([comfyui.md](comfyui.md)).
+1. ComfyUI abierto. El agente puede abrirlo y reiniciarlo sin preguntar, como explica [comfyui.md](comfyui.md), «Abrir y reiniciar».
 2. Usa el Python de ComfyUI, que ya trae Pillow, numpy, scipy y PyYAML:
 
 ```bash
@@ -30,9 +30,10 @@ $PY preparar.py $L --solo llave            # 4. archivo final y registro, en esc
 $PY validar.py                             # 5. sin errores
 ```
 
+- **Usa siempre `--solo`.** Sin él se genera la lista entera, incluidas las imágenes intermedias de los recortes, que no deben generarse: se hacen con `elegir.py --recortar`.
 - **¿Ninguno sirve?** Con el mismo texto y otra semilla: `generar.py $L --solo llave --otra`. Si falla siempre lo mismo, cambia el texto en la lista.
 - **¿Casi sirve?** `generar.py $L --retocar llave "Remove the small mark on the ring"`, y se elige entre los candidatos nuevos. Los retoques se encadenan y quedan registrados.
-- **Lo que depende de otra imagen** (capas, expresiones, vistas) espera a que se elija la de partida. Vuelve a ejecutar `generar.py $L` tras elegirla.
+- **Lo que depende de otra imagen** (capas, expresiones, vistas) espera a que se elija la de partida. Tras elegirla, ejecuta `generar.py $L --solo <ids>` con las que dependen de ella.
 
 ## Orden dentro de una fase
 
@@ -50,25 +51,57 @@ $PY validar.py                             # 5. sin errores
 | `elegir.py` no encuentra ningún cambio | El modelo no ha hecho caso. Otro candidato, o un texto más concreto |
 | Pega de más o de menos | `--zona X Y ANCHO ALTO`, en píxeles de la imagen generada; `--entera` como último recurso |
 | Un retoque pequeño o una capa encuentra cambios en otros sitios | El modelo retoca un poco todo y a veces quita otro objeto (al quitar los vasos se llevó la papelera). Usa siempre `--zona` alrededor del objeto |
-| En un personaje, la zona editada es casi toda la imagen | La edición cambia el tono del fondo y el contorno del cuerpo. Pega solo la cabeza con `--zona` (en la encargada, `230 120 370 330`); así el cuerpo es idéntico en todas las expresiones. El aviso de cambio fuera de la zona sale por el fondo, que luego se recorta |
+| En un personaje, la zona editada es casi toda la imagen | La edición cambia el tono del fondo y el contorno del cuerpo. En las expresiones, pega **solo la cara**, dentro de su contorno: con la cabeza entera quedan halos en el pelo o en el pañuelo. Las zonas están abajo, en «Zonas de cada personaje». El aviso de cambio fuera de la zona sale por el fondo, que luego se recorta |
 | Un objeto oscuro sobre fondo oscuro se quita a medias (un cable sobre el rodapié) | `--entera`, si aún no hay capas ni vistas sacadas de esa imagen y el aviso de cambio fuera es pequeño |
 | Un candidato borra de más, pero deja bien el fondo | Sirve: `--zona` solo sobre lo que querías quitar |
 | Avisa de desplazamiento o cambio excesivo | Otro candidato: ese ha redibujado la escena. Si has usado `--zona`, mira el resultado: el aviso mide toda la imagen |
 | Quedan restos de color al recortar | Si es una sombra, otro candidato. Si es el color, `fondo: verde` o `fondo: blanco` en la lista, y volver a generar |
 | Dos capas se tocan | Júntalas en una |
-| Una vista cercana no se parece a la sala | Parte de un recorte de la sala: `elegir.py L <recorte> --recortar <sala> X Y ANCHO ALTO` (imagen intermedia con `final: false`, en proporción 16:9). La vista va con `de` al recorte y un `cambio` que pide redibujarla nítida; se elige con `--entera`. Así salió `maquina-cerrada` (entonces se recortó a mano y se importó) |
+| Una vista cercana de un mueble no se parece a la sala | Parte de un recorte de la sala: `elegir.py L <recorte> --recortar <sala> X Y ANCHO ALTO` (imagen intermedia con `final: false`, en proporción 16:9). La vista va con `de` al recorte y un `cambio` que pide redibujarla nítida; se elige con `--entera`. Así salió `maquina-cerrada` (entonces se recortó a mano y se importó) |
 | El modelo no añade o no cambia algo pequeño de una sala (tres vasos en una bandeja) | Retoca un recorte ampliado y devuélvelo: `--recortar` la zona, un asset intermedio con `de` y `cambio` que se elige con `--entera`, y `elegir.py L <sala> --pegar <retoque>`, que lo reduce y pega solo lo que ha cambiado. Queda como una edición más de la sala. Después hay que rehacer sus capas. Así salieron los vasos de prueba |
-| ComfyUI se cierra con «Memory access fault» | Fallo esporádico del controlador ([comfyui.md](comfyui.md)). Vuelve a abrirlo y repite la orden: no se pierde nada |
+| Una sala cambia después de sacar un recorte con `--recortar` | **Los scripts no avisan** de que la vista cercana ha quedado antigua (con las capas, sí). Vuelve a recortar, genera otra vez la vista y rehaz su capa |
+| Un objeto de una sala sale enredado o fusionado con otro | Retocarlo conserva el enredo. Quítalo primero («Remove…») y pídelo de nuevo sobre el hueco. Así salieron los libros, el fusible y la carpeta |
+| Un ojo mira hacia otro lado | Retoque con `--zona` solo sobre ese ojo |
+| Tres tandas y sigue sin salir | Para y propón otra solución: otra forma, un retoque o aceptar la diferencia |
+| ComfyUI se cierra con «Memory access fault» | Fallo esporádico del controlador. Vuelve a abrirlo ([comfyui.md](comfyui.md), «Abrir y reiniciar») y repite la orden: no se pierde nada |
 
-## Fase 1: por dónde empezar
+## Zonas de cada personaje
+
+Para `elegir.py --zona X Y ANCHO ALTO`. La ropa usa `0 Y 832 (1216−Y)`, con la Y de la línea de corte.
+
+| Personaje | Cara (expresiones) | Línea de corte (ropa) |
+|---|---|---|
+| `tecnico` | 330 190 210 214 | 404 |
+| `profesora` | 325 185 210 295 | 485 |
+| `conserje` | 335 100 190 308 | 408 |
+| `alumna` | 300 140 240 305 | 655, por debajo del pañuelo |
+| `alumno` | 310 180 235 300 | 484 |
+
+En `conserje` y `alumno`, el cuello de la ropa sube a los lados por encima del corte (desde Y=365 y Y=450): con otra prenda quedarían restos, y hay que resolverlo en la fase 3. Falta medir `encargada`: en la fase 1 se pegó la cabeza entera (`230 120 370 330`).
+
+## Tandas grandes
+
+- Lanza las imágenes en una sola serie, no en paralelo: `generar.py` guarda el registro al terminar cada una. **No uses `elegir.py` mientras genera**, porque se perdería la elección.
+- Si ComfyUI se cierra, ábrelo y repite la orden: continúa por donde iba. Con `--otra` no: repite solo los `id` que falten.
+- Enseña los iconos juntos: a 52 px reales sobre `#103c3b` y al lado de su capa.
+- Cuenta con unos 20 s por cada cuatro objetos nuevos y unos 35 s por cada cuatro retoques.
+
+## Fases hechas
+
+| Fase | Lista | Finales |
+|---|---|---|
+| 1 | `listas/fase-1.yaml` | 16 |
+| 2 | `listas/fase-2.yaml` | 85 |
+
+Las finales están en `skills/escape-room-evaluable/assets/biblioteca/`, con las zonas de todas las salas.
 
 Comprobaciones hechas el 21/12/2026, antes de generar en serie:
 
 1. **Fondo de color plano:** el magenta sirve. Hay que descartar los candidatos con sombra ([assets.md](assets.md), sección 3).
-2. **Vista cercana por referencia:** conserva la máquina, pero se inventa el fondo. Funciona mejor partir de un recorte de la sala (tabla de arriba).
+2. **Vista cercana por referencia:** conserva la máquina, pero se inventa el fondo. Funciona mejor partir de un recorte de la sala (tabla «Si algo sale mal»).
 3. **Primeros planos en blanco:** salen sin letras ni líneas.
 
-La lista está en `listas/fase-1.yaml`: 16 imágenes. Las finales van a `skills/escape-room-evaluable/assets/biblioteca/`. Falta rellenar las zonas de las cuatro salas. **Integrar las imágenes en `operacion-vaso-doble-escape/` es otra tarea** y se habla antes: hay que cambiar los nombres `.png` de `escape_pantallas.rpy` y `script.rpy`, las zonas de `escape_datos.rpy` y la posición de las capas en `escape_flujo.rpy`.
+**Integrar las imágenes en `operacion-vaso-doble-escape/` es otra tarea** y se habla antes: hay que cambiar los nombres `.png` de `escape_pantallas.rpy` y `script.rpy`, las zonas de `escape_datos.rpy` y la posición de las capas en `escape_flujo.rpy`.
 
 ## Formato de la lista
 
@@ -89,7 +122,7 @@ assets:
   - id: encargada-contenta
     tipo: personaje
     de: encargada-neutra   # imagen de partida
-    cambio: "Change only her facial expression: she now smiles warmly and happy"
+    cambio: "Change only her facial expression: she now has a gentle warm happy smile, with eyes open"
 ```
 
 Opcionales:

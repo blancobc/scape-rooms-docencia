@@ -34,6 +34,29 @@ cd ~/IA/ComfyUI && source .venv/bin/activate && python main.py
 - **Tiempos de referencia:** de 24 a 35 s por ejecución de una sala o una edición.
 - **Liberar memoria sin cerrar:** `curl -X POST http://127.0.0.1:8188/free -H "Content-Type: application/json" -d '{"unload_models": true, "free_memory": true}'`
 
+## Abrir y reiniciar
+
+El agente puede hacerlo sin preguntar. Primero mira si ya está abierto, para no arrancar dos:
+
+```bash
+curl -s -m 5 http://127.0.0.1:8188/system_stats | head -c 300    # si responde, está abierto
+ss -ltnp | grep 8188                                            # qué proceso usa el puerto
+```
+
+Para abrirlo en segundo plano, con el registro en la carpeta de trabajo de la fase, fuera del repositorio:
+
+```bash
+T=~/IA/escape-assets/fase-2; mkdir -p $T
+cd ~/IA/ComfyUI && setsid nohup .venv/bin/python main.py >> $T/comfyui.log 2>&1 < /dev/null &
+```
+
+Espera a que responda `system_stats` antes de generar. Si tarda más de dos minutos, lee el final del registro.
+
+- **Si se ha cerrado:** vuelve a abrirlo y repite la orden de `generar.py`.
+- **Si parece colgado:** `generar.py` espera hasta 15 minutos. Comprueba antes que no está trabajando: el registro no avanza y `http://127.0.0.1:8188/queue` no responde o no cambia. Localiza el proceso con `ss`, confirma que es el `main.py` de `~/IA/ComfyUI`, ciérralo con `kill <PID>` (`kill -9` solo si no obedece) y ábrelo otra vez.
+- **Si falla tres veces seguidas** con la misma orden: para y avisa al usuario con las últimas líneas del registro. No cambies versiones de PyTorch, ROCm ni controladores.
+- **Al terminar la sesión**, di si lo dejas abierto.
+
 ## Flujos
 
 Los de `workflows/` se abren en la interfaz (**Abrir un archivo**) y son los mismos que usa `generar.py`, que solo cambia texto, tamaño, lote, semilla, nombre e imagen de referencia.

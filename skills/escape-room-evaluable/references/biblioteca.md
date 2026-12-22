@@ -2,7 +2,7 @@
 
 Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-biblioteca`, que no hace falta para usarlas.
 
-**Estado (21/12/2026):** la biblioteca está vacía y el resto de esta skill, sin escribir. Cuando se diseñe, este documento será su referencia para las imágenes.
+**Estado (22/12/2026):** la biblioteca tiene 101 imágenes de las fases 1 y 2: 20 salas y vistas, 18 capas, 32 objetos, 7 primeros planos y 6 personajes con 4 expresiones cada uno. El resto de esta skill está sin escribir; cuando se diseñe, este documento será su referencia para las imágenes.
 
 ## Archivos
 
@@ -52,6 +52,33 @@ assets:
 | `objeto` | A 52 px en el inventario y a 300 px al examinarlo |
 | `detalle` | Soporte en blanco, hasta 600 px de alto. El texto lo escribe Ren'Py encima |
 | `personaje` | Dentro de una caja de 660 × 610, abajo a la izquierda. Todas las expresiones comparten tamaño y postura |
+
+## Vistas cercanas
+
+Son de tipo `sala`, como la sala a la que pertenecen, y se llaman `<kit>-<vista>`: `despacho-cajon` es una vista de `despacho`. El catálogo no guarda esa relación en ningún campo: se sabe por el nombre.
+
+Excepción de la fase 1: `maquina-cerrada`, `maquina-abierta` y `panel-tecnico` son vistas de `cafeteria`.
+
+## Capas
+
+El archivo de una sala no incluye sus capas: el juego decide cuáles muestra. Hay tres usos:
+
+- **Recoger o apartar:** la capa se ve hasta que el jugador se lleva el objeto o lo mueve.
+- **Descubrir:** una capa puede esconder algo. Al quitar `cuadro`, en `despacho`, aparece una caja fuerte. Es la misma zona, y el juego le cambia la etiqueta.
+- **Colocar:** al revés. `fusible-cuadro` puede empezar oculta y aparecer cuando el jugador coloca el fusible.
+
+Cuando el jugador recoge una de estas capas, recibe este objeto:
+
+| Vista | Capa que desaparece | Objeto del inventario |
+|---|---|---|
+| `laboratorio-informatica-puesto` | `usb-puesto` | `memoria-usb` |
+| `biblioteca-estanteria` | `libro-estanteria` | `libro` |
+| `aula-magistral-mesa` | `mando-mesa` | `mando-proyector` |
+| `despacho-cajon` | `agenda-cajon` | `agenda` |
+| `laboratorio-quimica-mesa` | `matraz-mesa` | `matraz` |
+| `sala-servidores-armario` | `disco-armario` | `disco-duro` |
+| `cuarto-tecnico-cuadro` | `fusible-cuadro` | `fusible` |
+| `archivo-cajon` | `carpeta-cajon` | `carpeta` |
 
 ## Reglas para quien diseña un juego
 

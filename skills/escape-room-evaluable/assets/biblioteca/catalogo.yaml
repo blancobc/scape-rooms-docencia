@@ -5961,3 +5961,465 @@ assets:
         size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
         else in the image, no text, no letters.
       original: gorra-estacion-03.png
+  laboratorio-arqueologia:
+    archivo: salas/sala-laboratorio-arqueologia.webp
+    tipo: sala
+    uso: Laboratorio de arqueología, para lavar, clasificar e inventariar hallazgos.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: estantes
+      etiqueta: Cajas de materiales
+      x: 0
+      y: 67
+      ancho: 171
+      alto: 571
+    - id: criba
+      etiqueta: Criba
+      x: 175
+      y: 362
+      ancho: 371
+      alto: 278
+    - id: fregadero
+      etiqueta: Fregadero
+      x: 554
+      y: 279
+      ancho: 188
+      alto: 142
+    - id: corcho
+      etiqueta: Tablón
+      x: 783
+      y: 67
+      ancho: 225
+      alto: 208
+    - id: mesa
+      etiqueta: Mesa de clasificación
+      x: 796
+      y: 400
+      ancho: 484
+      alto: 238
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 567697760
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. A bright tidy university archaeology laboratory in the
+        daytime, wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty
+        floor, standing alone with empty floor all around it, one archaeology sifting table: one wide shallow square
+        wooden tray lying flat and horizontal at waist height, with a metal mesh as its bottom, on four thick straight
+        wooden legs, with only empty air between the legs. On the left, against the side wall, one tall metal shelf
+        with rows of closed plain grey plastic storage boxes. In the center of the back wall, one large white sink
+        with a metal tap. To the right of the sink, alone on the wall, one empty cork board with a wooden frame.
+        On the right, in front, one large white work table with a long top. On the table there are only two things,
+        far from each other: on the left, one shallow wooden tray with a few plain reddish brown pottery fragments;
+        on the right, one white desk magnifier lamp. The rest of the floor is clear and empty. Empty scene, no people.
+        Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: laboratorio-arqueologia-06.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 656106287
+        lote: 4
+        posicion: 3
+        prompt: 'The window on the right is gone: the right wall is completely plain, smooth and empty. The wooden
+          tray on the table now holds a few thin flat curved broken pieces of a reddish brown clay pot, like shards
+          of a broken bowl. Keep everything else exactly the same: same room, same objects, same positions, same
+          camera angle, same colors and same drawing style.'
+        original: laboratorio-arqueologia-11.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1040
+        - 465
+        - 290
+        - 115
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 551367244
+        lote: 4
+        posicion: 2
+        prompt: 'The window in the upper right corner is gone. In its place the right wall is completely plain,
+          smooth and empty, the same light color as the rest of the wall. Keep everything else exactly the same:
+          same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-arqueologia-14.png
+        pegado: solo la zona cambiada
+        zona:
+        - 1312
+        - 0
+        - 224
+        - 480
+  criba:
+    archivo: salas/capa-criba.webp
+    tipo: capa
+    uso: Criba de madera. Al apartarla deja paso o descubre un objeto.
+    tamano:
+    - 492
+    - 396
+    sala: laboratorio-arqueologia
+    posicion:
+      x: 150
+      y: 350
+      ancho: 410
+      alto: 330
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1583254085
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the brown wooden sifting table with its mesh tray, its four legs and its shadow, leaving only
+        the clean grey floor, the plain wall with its grey baseboard and the complete grey shelf behind it. Keep
+        everything else exactly the same: same room, same objects, same positions, same camera angle, same colors
+        and same drawing style.'
+      original: criba-02.png
+      de: laboratorio-arqueologia
+      pegado: solo la zona cambiada
+      zona:
+      - 205
+      - 430
+      - 455
+      - 375
+  laboratorio-arqueologia-mesa:
+    archivo: salas/sala-laboratorio-arqueologia-mesa.webp
+    tipo: sala
+    uso: Vista cercana del laboratorio de arqueología. Mesa con cerámica y una pieza de piedra.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: bandeja
+      etiqueta: Fragmentos de cerámica
+      x: 204
+      y: 504
+      ancho: 338
+      alto: 136
+    - id: hacha
+      etiqueta: Hacha pulimentada
+      x: 546
+      y: 567
+      ancho: 246
+      alto: 117
+    - id: lampara
+      etiqueta: Lupa con luz
+      x: 558
+      y: 67
+      ancho: 617
+      alto: 429
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 453910657
+      lote: 4
+      posicion: 1
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. One new object is added on the bare white table top, at the bottom center of the image, close
+        to the viewer, directly left of the round lamp base and outside the wooden tray, with bare white table all
+        around it: one flat smooth grey green stone lying flat. The wooden tray still holds only the reddish brown
+        pottery fragments. The stone has the simple outline of a long water drop: a narrow rounded tip on the left,
+        getting wider toward the right, and ending on the right in one wide thin curved edge. Its surface is smooth
+        and polished, with no facets. Keep everything else exactly the same: same white table, same wooden tray
+        with plain reddish brown pottery fragments, same white magnifier lamp, same wall, same positions, same framing,
+        same camera angle, same colors and same drawing style.'
+      original: laboratorio-arqueologia-mesa-09.png
+      de: laboratorio-arqueologia-encuadre
+      pegado: entera
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1288402528
+        lote: 4
+        posicion: 1
+        prompt: 'The broken pottery pieces inside the wooden tray are now all plain reddish brown terracotta clay.
+          The stone on the table stays grey green. Keep everything else exactly the same: same room, same objects,
+          same positions, same camera angle, same colors and same drawing style.'
+        original: laboratorio-arqueologia-mesa-13.png
+        pegado: solo la zona cambiada
+        zona:
+        - 245
+        - 605
+        - 500
+        - 165
+  hacha-mesa:
+    archivo: salas/capa-hacha-mesa.webp
+    tipo: capa
+    uso: Hacha pulimentada sobre la mesa. Pasa al inventario (objeto «hacha-pulimentada»).
+    tamano:
+    - 360
+    - 180
+    sala: laboratorio-arqueologia-mesa
+    posicion:
+      x: 510
+      y: 560
+      ancho: 300
+      alto: 150
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 794942007
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the smooth green stone and its shadow, leaving only the clean white table top and the complete
+        wooden tray next to it. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: hacha-mesa-01.png
+      de: laboratorio-arqueologia-mesa
+      pegado: solo la zona cambiada
+      zona:
+      - 640
+      - 700
+      - 320
+      - 155
+  hacha-pulimentada:
+    archivo: objetos/objeto-hacha-pulimentada.webp
+    tipo: objeto
+    uso: Inventario. Hacha pulimentada, sin mango. La misma que la capa «hacha-mesa». Laboratorio de arqueología.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1939259261
+      lote: 8
+      posicion: 8
+      prompt: 'Anime style illustration of a single game inventory item. One flat smooth polished green stone with
+        the simple outline of a wide water drop: a narrow rounded tip at the top, straight sides that get wider
+        toward the bottom, and one wide gently curved thin edge at the bottom with a narrow lighter polished band
+        along it. Solid muted grey green stone, one simple light highlight, no handle, no holes, no facets. It is
+        seen flat from the front, slightly tilted, fully visible, and fills most of the square frame. Clean dark
+        outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta
+        background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.'
+      original: hacha-pulimentada-12.png
+  paletin:
+    archivo: objetos/objeto-paletin.webp
+    tipo: objeto
+    uso: Inventario. Paletín de excavación. Laboratorio de arqueología.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1167351418
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One archaeologist pointing trowel with a
+        wide flat light steel diamond shaped blade, a short thick steel neck and a short thick light brown wooden
+        handle. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: paletin-01.png
+  museo:
+    archivo: salas/sala-museo.webp
+    tipo: sala
+    uso: Sala de un museo de prehistoria, sin público.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: panel
+      etiqueta: Panel
+      x: 79
+      y: 138
+      ancho: 158
+      alto: 212
+    - id: puerta
+      etiqueta: Puerta
+      x: 450
+      y: 125
+      ancho: 196
+      alto: 271
+    - id: cordon
+      etiqueta: Cordón
+      x: 171
+      y: 400
+      ancho: 404
+      alto: 240
+    - id: pedestal
+      etiqueta: Pedestal
+      x: 712
+      y: 329
+      ancho: 104
+      alto: 188
+    - id: vitrina
+      etiqueta: Vitrina
+      x: 854
+      y: 229
+      ancho: 333
+      alto: 408
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 987678812
+      lote: 4
+      posicion: 4
+      prompt: Anime visual novel background illustration. A quiet modern archaeology museum room with plain cream
+        walls, wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty
+        floor, standing alone with empty floor all around it, one short barrier made of two thick golden metal posts
+        joined by one thick red rope. On the left, on the side wall, one large plain blank light grey information
+        panel. In the center of the back wall, one closed wide double wooden door. To the right of the door, one
+        white pedestal with one large plain grey stone on it. On the right, in front, one large museum display case
+        with a white base with a plain smooth front and a clear glass top. Inside the glass there is only one plain
+        round handmade reddish brown clay pot, on the left side of the case. The rest of the floor is clear and
+        empty. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: museo-04.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1265736618
+        lote: 4
+        posicion: 3
+        prompt: 'Remove the thin black cable lying on the floor along the back wall, leaving a clean plain light
+          baseboard and a clean floor. Keep everything else exactly the same: same room, same objects, same positions,
+          same camera angle, same colors and same drawing style.'
+        original: museo-07.png
+        pegado: solo la zona cambiada
+        zona:
+        - 290
+        - 560
+        - 250
+        - 50
+  cordon:
+    archivo: salas/capa-cordon.webp
+    tipo: capa
+    uso: Postes con cordón. Al retirarlos se puede pasar.
+    tamano:
+    - 534
+    - 372
+    sala: museo
+    posicion:
+      x: 155
+      y: 370
+      ancho: 445
+      alto: 310
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1686309877
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the two golden posts, the red rope and their shadows, leaving only the clean floor, the plain
+        cream wall and the complete brown wooden door behind them. Keep everything else exactly the same: same room,
+        same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: cordon-02.png
+      de: museo
+      pegado: solo la zona cambiada
+      zona:
+      - 195
+      - 470
+      - 500
+      - 335
+  museo-vitrina:
+    archivo: salas/sala-museo-vitrina.webp
+    tipo: sala
+    uso: Vista cercana del museo. Vitrina con piezas y una cartela en blanco para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: vasija
+      etiqueta: Vasija
+      x: 275
+      y: 412
+      ancho: 221
+      alto: 217
+    - id: cartela
+      etiqueta: Cartela en blanco
+      x: 521
+      y: 312
+      ancho: 233
+      alto: 267
+    - id: puntas
+      etiqueta: Piezas de sílex
+      x: 779
+      y: 521
+      ancho: 188
+      alto: 117
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 476162843
+      lote: 4
+      posicion: 3
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. Inside the glass display case there are now three things, well separated from each other:
+        on the left, near the left glass wall, the same plain round handmade reddish brown clay pot, a little smaller;
+        in the center, one plain blank white card standing upright; on the right, three small flat smooth grey stone
+        arrowheads with a simple pointed leaf shape, lying flat side by side in a row. Keep everything else exactly
+        the same: same display case, same white base, same clear glass, same wall, same framing, same camera angle,
+        same colors and same drawing style.'
+      original: museo-vitrina-07.png
+      de: museo-encuadre
+      pegado: entera
+  vasija-vitrina:
+    archivo: salas/capa-vasija-vitrina.webp
+    tipo: capa
+    uso: Vasija de la vitrina. Pasa al inventario (objeto «vasija») o desaparece en la historia.
+    tamano:
+    - 348
+    - 312
+    sala: museo-vitrina
+    posicion:
+      x: 250
+      y: 385
+      ancho: 290
+      alto: 260
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2140593158
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the reddish brown clay pot and its shadow, leaving only the empty clean white floor of the
+        display case and the complete glass and blue frame behind it. Keep everything else exactly the same: same
+        room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: vasija-vitrina-01.png
+      de: museo-vitrina
+      pegado: solo la zona cambiada
+      zona:
+      - 315
+      - 490
+      - 305
+      - 275
+  vasija:
+    archivo: objetos/objeto-vasija.webp
+    tipo: objeto
+    uso: Inventario. Vasija de cerámica a mano. La misma que la capa «vasija-vitrina». Museo.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 575229191
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One plain round handmade reddish brown clay
+        pot with a wide body, a short neck, a wide open mouth with a thick rim and a plain smooth surface. It stands
+        upright, seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: vasija-04.png
+  audioguia:
+    archivo: objetos/objeto-audioguia.webp
+    tipo: objeto
+    uso: Inventario. Audioguía. Museo.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 82513799
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One thick museum audio guide handset, light
+        turquoise plastic with rounded corners, with one blank pale grey screen, nine plain round white buttons
+        below it and one short thick white wrist strap. It lies diagonally, fully visible, and fills most of the
+        square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat,
+        uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no
+        text, no letters.
+      original: audioguia-01.png

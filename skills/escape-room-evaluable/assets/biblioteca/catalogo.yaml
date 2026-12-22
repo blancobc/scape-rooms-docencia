@@ -2784,14 +2784,15 @@ assets:
     procedencia:
       modelo: flux-2-klein-4b-fp8
       flujo: editar-flux.json
-      semilla: 165946518
+      semilla: 231838897
       lote: 4
-      posicion: 4
-      prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing
-        up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same person, same
-        age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing, same drawing
-        style and same flat background color.'
-      original: alumno-pensativo-04.png
+      posicion: 3
+      prompt: 'Change only his facial expression: he is now thinking about a problem. Both of his eyes look clearly
+        up and to the right side of the image, with both green irises in the upper right corner of the eyes. One
+        eyebrow is slightly raised. His mouth is closed, small and straight, without a smile. Keep everything else
+        exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same clothes,
+        same pose, same framing, same drawing style and same flat background color.'
+      original: alumno-pensativo-07.png
       de: alumno-neutro
       pegado: solo la zona cambiada
       zona:
@@ -2799,3 +2800,649 @@ assets:
       - 180
       - 235
       - 300
+  carta:
+    archivo: objetos/objeto-carta.webp
+    tipo: objeto
+    uso: Inventario. Carta cerrada.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1893185084
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One thick closed cream colored envelope,
+        seen from the back, with a triangular flap and one large round red wax seal in the middle. It lies diagonally,
+        fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: carta-04.png
+  tarjeta-acceso:
+    archivo: objetos/objeto-tarjeta-acceso.webp
+    tipo: objeto
+    uso: Inventario. Tarjeta para abrir una puerta.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 169109762
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick flat white plastic access card
+        with rounded corners, with one wide straight blue stripe along the top edge, one flat square golden smart
+        card chip on the left and one flat grey rectangle on the right. It lies diagonally, fully visible, and fills
+        most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: tarjeta-acceso-07.png
+  candado:
+    archivo: objetos/objeto-candado.webp
+    tipo: objeto
+    uso: Inventario. Candado cerrado, de llave.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 347098003
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick closed padlock with a large golden
+        brass body, one big black keyhole in the center and a thick steel shackle. It stands upright, seen from
+        the front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and
+        easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no
+        shadow, no gradient, nothing else in the image, no text, no letters.
+      original: candado-03.png
+  linterna:
+    archivo: objetos/objeto-linterna.webp
+    tipo: objeto
+    uso: Inventario. Linterna.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1467261058
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One short thick bright yellow flashlight
+        with a wide head and one large button, turned off. It lies diagonally, fully visible, and fills most of
+        the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: linterna-03.png
+  lupa:
+    archivo: objetos/objeto-lupa.webp
+    tipo: objeto
+    uso: Inventario. Lupa.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1260420068
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One large magnifying glass with a very thick
+        golden ring and a short thick brown wooden handle. The lens is a solid opaque pale blue disc with one white
+        shine, not transparent. It lies diagonally, fully visible, and fills most of the square frame. Clean dark
+        outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta
+        background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: lupa-04.png
+  telefono:
+    archivo: objetos/objeto-telefono.webp
+    tipo: objeto
+    uso: Inventario. Teléfono móvil apagado.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1963191890
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One thick modern smartphone with a wide
+        white frame and a plain dark grey screen, turned off, seen from the front. It lies diagonally, fully visible,
+        and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small
+        size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
+        else in the image, no text, no letters.
+      original: telefono-01.png
+  libro:
+    archivo: objetos/objeto-libro.webp
+    tipo: objeto
+    uso: Inventario. Libro. El mismo que la capa «libro-estanteria».
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1243515926
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One very thick closed red hardcover book
+        with one wide gold band on its spine and cream pages. It lies diagonally, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: libro-03.png
+  plano:
+    archivo: objetos/objeto-plano.webp
+    tipo: objeto
+    uso: Inventario. Plano de un edificio.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2114709962
+      lote: 4
+      posicion: 4
+      prompt: 'Anime style illustration of a single game inventory item. One large bright blue paper sheet, thick,
+        rolled at the left and right ends, with an architect floor plan drawn on it in very thick white lines: an
+        L-shaped building with three rooms of different sizes and gaps in the walls for the doors. It lies diagonally,
+        fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.'
+      original: plano-12.png
+  caja:
+    archivo: objetos/objeto-caja.webp
+    tipo: objeto
+    uso: Inventario. Caja de madera cerrada.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1854508916
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One closed wide low wooden chest made of
+        smooth plain warm light brown wood, with a flat wooden lid and one large golden lock plate with a black
+        keyhole in the middle of the front. It stands upright, seen from the front and slightly from above, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: caja-05.png
+  reloj:
+    archivo: objetos/objeto-reloj.webp
+    tipo: objeto
+    uso: Inventario. Reloj de bolsillo, sin cifras.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1264386738
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One large round golden pocket watch with
+        a very short thick chain. Its white face has twelve simple short black marks without any numerals, and two
+        thick black hands. It is seen from the front, fully visible, and fills most of the square frame. Clean dark
+        outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta
+        background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: reloj-01.png
+  destornillador:
+    archivo: objetos/objeto-destornillador.webp
+    tipo: objeto
+    uso: Inventario. Destornillador.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 98561892
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One short thick screwdriver with a wide
+        bright orange handle and a thick light steel flat tip. It lies diagonally, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: destornillador-02.png
+  cable-red:
+    archivo: objetos/objeto-cable-red.webp
+    tipo: objeto
+    uso: Inventario. Cable de red. Laboratorio de informática y sala de servidores.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1847561458
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration of a single game inventory item. One very thick yellow network cable coiled
+        into one compact ring, with its two ends coming out at the bottom, each one with a large light grey rectangular
+        network plug with a row of thin golden contacts. The coil is seen from the front, fully visible, and fills
+        most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: cable-red-06.png
+  ficha-prestamo:
+    archivo: objetos/objeto-ficha-prestamo.webp
+    tipo: objeto
+    uso: Inventario. Ficha de préstamo. Biblioteca.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1176755670
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One thick cream colored index card with
+        one round hole at the bottom, one wide red band across the top and a few wide plain grey printed stripes
+        below it. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: ficha-prestamo-04.png
+  mando-proyector:
+    archivo: objetos/objeto-mando-proyector.webp
+    tipo: objeto
+    uso: Inventario. Mando del proyector. El mismo que la capa «mando-mesa». Aula magistral.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1510292032
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One long narrow light grey remote control
+        with rounded corners, with two rows of plain dark grey round buttons and one red round button at the top
+        end. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: mando-proyector-03.png
+  tizas:
+    archivo: objetos/objeto-tizas.webp
+    tipo: objeto
+    uso: Inventario. Caja de tizas. Aula magistral.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1472864289
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One small open light brown cardboard box
+        full of very thick white chalk sticks sticking out of it. It stands upright, seen from the front, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: tizas-04.png
+  examen:
+    archivo: objetos/objeto-examen.webp
+    tipo: objeto
+    uso: Inventario. Examen doblado. Aula magistral.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 756206016
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One thick white paper sheet with crisp straight
+        edges, with five wide plain grey printed stripes and one large red check mark drawn in the upper right corner.
+        It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: examen-05.png
+  agenda:
+    archivo: objetos/objeto-agenda.webp
+    tipo: objeto
+    uso: Inventario. Agenda. La misma que la capa «agenda-cajon». Despacho.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1242608671
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One thick closed chestnut brown leather
+        diary, warm brown with a slight reddish tone, with rounded corners, a thin stitched border, cream pages
+        and one short wide brown leather closing strap on its right edge. It lies diagonally, fully visible, and
+        fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size.
+        Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else
+        in the image, no text, no letters.
+      original: agenda-08.png
+  sello:
+    archivo: objetos/objeto-sello.webp
+    tipo: objeto
+    uso: Inventario. Sello de caucho. Despacho.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1428054
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One large rubber stamp with a thick round
+        brown wooden handle, a wide rectangular brown wooden base and a dark grey rubber sole under it. It stands
+        upright, seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: sello-04.png
+  guantes:
+    archivo: objetos/objeto-guantes.webp
+    tipo: objeto
+    uso: Inventario. Guantes de laboratorio. Laboratorio de química.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 528608772
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One pair of thick light blue rubber gloves,
+        lying flat side by side with a small gap between them. Each glove has four separate thick fingers and one
+        thumb, and a wide rolled cuff. The pair stands upright, seen from the front, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: guantes-07.png
+  frasco:
+    archivo: objetos/objeto-frasco.webp
+    tipo: objeto
+    uso: Inventario. Frasco de reactivo con la etiqueta en blanco. Laboratorio de química.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1375157184
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One wide opaque brown bottle with a thick
+        white cap and one large blank white label. It stands upright, seen from the front, fully visible, and fills
+        most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: frasco-01.png
+  disco-duro:
+    archivo: objetos/objeto-disco-duro.webp
+    tipo: objeto
+    uso: Inventario. Disco duro en su bandeja. El mismo que la capa «disco-armario». Sala de servidores.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 667981142
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One thick closed light grey metal box, almost
+        square, with a smooth plain front panel, one small screw in each corner, one thick metal handle on its left
+        side and one round bright green light near the bottom. It lies diagonally, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: disco-duro-04.png
+  fusible:
+    archivo: objetos/objeto-fusible.webp
+    tipo: objeto
+    uso: Inventario. Fusible. El mismo que la capa «fusible-cuadro». Cuarto técnico.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 179010564
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick short white ceramic cylinder fuse
+        with two wide copper orange metal end caps. It lies diagonally, fully visible, and fills most of the square
+        frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform
+        solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no
+        letters.
+      original: fusible-03.png
+  llave-inglesa:
+    archivo: objetos/objeto-llave-inglesa.webp
+    tipo: objeto
+    uso: Inventario. Llave inglesa. Cuarto técnico.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 816111204
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One short thick adjustable wrench made of
+        light steel, with a wide open jaw and a thick red rubber grip. It lies diagonally, fully visible, and fills
+        most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: llave-inglesa-01.png
+  carpeta:
+    archivo: objetos/objeto-carpeta.webp
+    tipo: objeto
+    uso: Inventario. Carpeta. La misma que la capa «carpeta-cajon». Archivo.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1607528737
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick closed bright red paper folder
+        with one darker red blank tab at the upper left corner and several white sheets sticking out of it. It lies
+        diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and
+        easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no
+        shadow, no gradient, nothing else in the image, no text, no letters.
+      original: carpeta-03.png
+  microfilm:
+    archivo: objetos/objeto-microfilm.webp
+    tipo: objeto
+    uso: Inventario. Bobina de microfilm. Archivo.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1615818629
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One round light grey film reel with five
+        large round holes and a short wide strip of brown film with square perforations coming out of it. The reel
+        is seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: microfilm-01.png
+  llave-pequena:
+    archivo: objetos/objeto-llave-pequena.webp
+    tipo: objeto
+    uso: Inventario. Llave plana moderna, distinta de «llave». Archivo.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 702474666
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One short thick modern flat silver steel
+        key, with a wide square head with one round hole and a zigzag edge on one side. It lies diagonally, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: llave-pequena-04.png
+  carta-blanca:
+    archivo: objetos/detalle-carta-blanca.webp
+    tipo: detalle
+    uso: Carta para leer.
+    tamano:
+    - 599
+    - 835
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 162048871
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration, close-up view from directly above. One blank cream colored letter sheet,
+        flat, tall, with two soft horizontal fold creases. Fully visible, upright, and fills most of the square
+        frame. The surface is completely blank, with no text, no letters and no lines. Clean dark outlines, cel
+        shading. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
+        else in the image.
+      original: carta-blanca-01.png
+  plano-blanco:
+    archivo: objetos/detalle-plano-blanco.webp
+    tipo: detalle
+    uso: Plano para leer. El dibujo lo hace Ren'Py.
+    tamano:
+    - 956
+    - 705
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 832564182
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration, close-up view from directly above. One blank bright blue paper sheet, completely
+        flat, a long horizontal rectangle twice as wide as it is tall, with straight crisp edges and wide empty
+        background above and below it. Fully visible, upright, and fills most of the square frame. The surface is
+        completely blank, with no text, no letters and no lines. Clean dark outlines, cel shading. Completely flat,
+        uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image.
+      original: plano-blanco-09.png
+  folio-blanco:
+    archivo: objetos/detalle-folio-blanco.webp
+    tipo: detalle
+    uso: Folio para leer. Vale para el examen, los documentos de la carpeta y cualquier informe.
+    tamano:
+    - 659
+    - 813
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1839884222
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration, close-up view from directly above. One blank white paper sheet, completely
+        flat, tall, with four straight corners and crisp thin dark edges. Fully visible, upright, and fills most
+        of the square frame. The surface is completely blank, with no text, no letters and no lines. Clean dark
+        outlines, cel shading. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no
+        gradient, nothing else in the image.
+      original: folio-blanco-07.png
+  ficha-blanca:
+    archivo: objetos/detalle-ficha-blanca.webp
+    tipo: detalle
+    uso: Ficha para leer. Vale para la ficha de préstamo y para etiquetas.
+    tamano:
+    - 650
+    - 807
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1766832733
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration, close-up view from directly above. One blank cream colored index card, flat,
+        in landscape format, with one round hole at the bottom. Fully visible, upright, and fills most of the square
+        frame. The surface is completely blank, with no text, no letters and no lines. Clean dark outlines, cel
+        shading. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
+        else in the image.
+      original: ficha-blanca-04.png
+  libro-abierto:
+    archivo: objetos/detalle-libro-abierto.webp
+    tipo: detalle
+    uso: Libro abierto para leer, con dos páginas. Vale para el libro y la agenda.
+    tamano:
+    - 725
+    - 565
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2056149280
+      lote: 4
+      posicion: 2
+      prompt: Anime style illustration, close-up view from directly above. One open book seen from above, with two
+        blank cream colored pages and the edge of a red cover around them. Fully visible, upright, and fills most
+        of the square frame. The surface is completely blank, with no text, no letters and no lines. Clean dark
+        outlines, cel shading. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no
+        gradient, nothing else in the image.
+      original: libro-abierto-02.png
+  memoria-usb:
+    archivo: objetos/objeto-memoria-usb.webp
+    tipo: objeto
+    uso: Inventario. Memoria USB. La misma que la capa «usb-puesto».
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 60535054
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One large thick bright blue USB stick with
+        a plain straight rectangular plastic body and a light grey metal connector at one end, without cap. It lies
+        diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and
+        easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no
+        shadow, no gradient, nothing else in the image, no text, no letters.
+      original: memoria-usb-01.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1648349528
+        lote: 4
+        posicion: 1
+        prompt: 'Change the light blue plastic body to a bright pure saturated blue, a little less cyan. Keep everything
+          else exactly the same: same USB stick, same shape, same bright flat lighting, same light grey metal connector
+          with two square holes, same position, same outlines and same flat magenta background.'
+        original: memoria-usb-17.png
+        pegado: solo la zona cambiada
+  matraz:
+    archivo: objetos/objeto-matraz.webp
+    tipo: objeto
+    uso: Inventario. Matraz. El mismo que la capa «matraz-mesa». Laboratorio de química.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1259818443
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One large conical laboratory flask with
+        thick dark outlines, filled two thirds with thick opaque bright emerald teal liquid. The glass above the
+        liquid is solid opaque pale aqua, not transparent, with one white shine. It stands upright, seen from the
+        front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy
+        to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow,
+        no gradient, nothing else in the image, no text, no letters.
+      original: matraz-08.png

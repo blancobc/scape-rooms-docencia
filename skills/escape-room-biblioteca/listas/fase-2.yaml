@@ -752,7 +752,7 @@ assets:
     tipo: personaje
     de: alumno-neutro
     uso: Alumno pensativo.
-    cambio: "Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    cambio: "Change only his facial expression: he is now thinking about a problem. Both of his eyes look clearly up and to the right side of the image, with both green irises in the upper right corner of the eyes. One eyebrow is slightly raised. His mouth is closed, small and straight, without a smile"
 
   # ============================================================================
   # BLOQUE 4 · Objetos de inventario y primeros planos
@@ -770,8 +770,8 @@ assets:
     tipo: objeto
     uso: Inventario. Tarjeta para abrir una puerta.
     contenido: >-
-      One thick white plastic access card with rounded corners, with one wide blue stripe across the top,
-      one large gold chip and one plain grey square.
+      One thick flat white plastic access card with rounded corners, with one wide straight blue stripe along the top edge,
+      one flat square golden smart card chip on the left and one flat grey rectangle on the right.
 
   - id: candado
     tipo: objeto
@@ -794,7 +794,8 @@ assets:
   - id: memoria-usb
     tipo: objeto
     uso: Inventario. Memoria USB. La misma que la capa «usb-puesto».
-    contenido: One large thick blue USB stick with a rounded plastic body and a light grey metal connector at one end, without cap.
+    contenido: >-
+      One large thick bright blue USB stick with a plain straight rectangular plastic body and a light grey metal connector at one end, without cap.
 
   - id: telefono
     tipo: objeto
@@ -804,19 +805,22 @@ assets:
   - id: libro
     tipo: objeto
     uso: Inventario. Libro. El mismo que la capa «libro-estanteria».
-    contenido: One very thick closed red hardcover book with one gold band on its spine, cream pages and one wide yellow ribbon bookmark sticking out.
+    contenido: >-
+      One very thick closed red hardcover book with one wide gold band on its spine and cream pages.
 
   - id: plano
     tipo: objeto
     uso: Inventario. Plano de un edificio.
     contenido: >-
-      One large blue paper sheet, thick and partly rolled at both ends, with a few simple thick white rectangles
-      drawn on it like the rooms of a floor plan.
+      One large bright blue paper sheet, thick, rolled at the left and right ends, with an architect floor plan drawn on it
+      in very thick white lines: an L-shaped building with three rooms of different sizes and gaps in the walls for the doors.
 
   - id: caja
     tipo: objeto
     uso: Inventario. Caja de madera cerrada.
-    contenido: One small closed wooden box with golden metal corners and one large golden clasp on the front.
+    contenido: >-
+      One closed wide low wooden chest made of smooth plain warm light brown wood, with a flat wooden lid and one large golden
+      lock plate with a black keyhole in the middle of the front.
     colocacion: It stands upright, seen from the front and slightly from above
 
   - id: reloj
@@ -836,7 +840,9 @@ assets:
   - id: cable-red
     tipo: objeto
     uso: Inventario. Cable de red. Laboratorio de informática y sala de servidores.
-    contenido: One very thick yellow network cable coiled into one compact ring, with two large light grey square plugs at the ends.
+    contenido: >-
+      One very thick yellow network cable coiled into one compact ring, with its two ends coming out at the bottom, each one with
+      a large light grey rectangular network plug with a row of thin golden contacts.
     colocacion: The coil is seen from the front
 
   - id: ficha-prestamo
@@ -849,44 +855,53 @@ assets:
   - id: mando-proyector
     tipo: objeto
     uso: Inventario. Mando del proyector. El mismo que la capa «mando-mesa». Aula magistral.
-    contenido: One wide thick light grey remote control with rounded corners, one large red round button at the top and six plain dark round buttons below.
+    contenido: >-
+      One long narrow light grey remote control with rounded corners, with two rows of plain dark grey round buttons
+      and one red round button at the top end.
 
   - id: tizas
     tipo: objeto
     uso: Inventario. Caja de tizas. Aula magistral.
-    contenido: One small open yellow cardboard box with six very thick white, blue and orange chalk sticks sticking out of it.
+    contenido: >-
+      One small open light brown cardboard box full of very thick white chalk sticks sticking out of it.
     colocacion: It stands upright, seen from the front
 
   - id: examen
     tipo: objeto
     uso: Inventario. Examen doblado. Aula magistral.
     contenido: >-
-      One thick white paper sheet folded in half, with a few wide plain grey printed stripes and one large plain red circle
-      drawn in the upper corner.
+      One thick white paper sheet with crisp straight edges, with five wide plain grey printed stripes and one large red check mark
+      drawn in the upper right corner.
 
   - id: agenda
     tipo: objeto
     uso: Inventario. Agenda. La misma que la capa «agenda-cajon». Despacho.
-    contenido: One thick closed brown leather diary with one wide strap with a golden button and cream pages.
+    contenido: >-
+      One thick closed chestnut brown leather diary, warm brown with a slight reddish tone, with rounded corners, a thin stitched
+      border, cream pages and one short wide brown leather closing strap on its right edge.
 
   - id: sello
     tipo: objeto
     uso: Inventario. Sello de caucho. Despacho.
-    contenido: One large rubber stamp with a thick round light wooden handle and a wide rectangular red base.
+    contenido: >-
+      One large rubber stamp with a thick round brown wooden handle, a wide rectangular brown wooden base
+      and a dark grey rubber sole under it.
     colocacion: It stands upright, seen from the front
 
   - id: matraz
     tipo: objeto
     uso: Inventario. Matraz. El mismo que la capa «matraz-mesa». Laboratorio de química.
     contenido: >-
-      One large conical laboratory flask filled almost to the neck with thick opaque teal liquid.
-      The glass is solid opaque pale grey blue, not transparent, with one white shine.
+      One large conical laboratory flask with thick dark outlines, filled two thirds with thick opaque bright emerald teal liquid.
+      The glass above the liquid is solid opaque pale aqua, not transparent, with one white shine.
     colocacion: It stands upright, seen from the front
 
   - id: guantes
     tipo: objeto
     uso: Inventario. Guantes de laboratorio. Laboratorio de química.
-    contenido: One pair of thick light blue rubber gloves, lying flat one next to the other and touching, with wide cuffs.
+    contenido: >-
+      One pair of thick light blue rubber gloves, lying flat side by side with a small gap between them. Each glove has four separate
+      thick fingers and one thumb, and a wide rolled cuff.
     colocacion: The pair stands upright, seen from the front
 
   - id: frasco
@@ -898,12 +913,15 @@ assets:
   - id: disco-duro
     tipo: objeto
     uso: Inventario. Disco duro en su bandeja. El mismo que la capa «disco-armario». Sala de servidores.
-    contenido: One thick light grey metal hard disk tray, rectangular, with one large handle at the front and one round green light.
+    contenido: >-
+      One thick closed light grey metal box, almost square, with a smooth plain front panel, one small screw in each
+      corner, one thick metal handle on its left side and one round bright green light near the bottom.
 
   - id: fusible
     tipo: objeto
     uso: Inventario. Fusible. El mismo que la capa «fusible-cuadro». Cuarto técnico.
-    contenido: One very thick short white ceramic cylinder fuse with two wide golden metal ends.
+    contenido: >-
+      One thick short white ceramic cylinder fuse with two wide copper orange metal end caps.
 
   - id: llave-inglesa
     tipo: objeto
@@ -913,7 +931,9 @@ assets:
   - id: carpeta
     tipo: objeto
     uso: Inventario. Carpeta. La misma que la capa «carpeta-cajon». Archivo.
-    contenido: One thick closed bright red paper folder with one blank tab and several white sheets sticking out of it.
+    contenido: >-
+      One thick closed bright red paper folder with one darker red blank tab at the upper left corner and several white sheets
+      sticking out of it.
 
   - id: microfilm
     tipo: objeto
@@ -936,17 +956,21 @@ assets:
   - id: plano-blanco
     tipo: detalle
     uso: Plano para leer. El dibujo lo hace Ren'Py.
-    contenido: One wide blank blue paper sheet, flat, in landscape format, with slightly curled corners.
+    contenido: >-
+      One blank bright blue paper sheet, completely flat, a long horizontal rectangle twice as wide as it is tall, with straight
+      crisp edges and wide empty background above and below it.
 
   - id: folio-blanco
     tipo: detalle
     uso: Folio para leer. Vale para el examen, los documentos de la carpeta y cualquier informe.
-    contenido: One blank white paper sheet, flat, tall, with one small folded corner.
+    contenido: >-
+      One blank white paper sheet, completely flat, tall, with four straight corners and crisp thin dark edges.
 
   - id: ficha-blanca
     tipo: detalle
     uso: Ficha para leer. Vale para la ficha de préstamo y para etiquetas.
-    contenido: One blank cream colored index card, flat, in landscape format, with one round hole at the bottom.
+    contenido: >-
+      One blank cream colored index card, flat, in landscape format, with one round hole at the bottom.
 
   - id: libro-abierto
     tipo: detalle

@@ -7,6 +7,10 @@
     python elegir.py lista.yaml bandeja-encuadre --recortar cafeteria 1152 390 384 216
                                                     recorta y amplía otra imagen ya elegida
     python elegir.py lista.yaml cafeteria --pegar bandeja-vasos   devuelve a la sala un recorte retocado
+    python elegir.py lista.yaml tecnico-neutro --traer ~/IA/escape-assets/fase-2
+                                                    copia una imagen elegida en otra fase, con su registro
+    python elegir.py lista.yaml tecnico-mono-contento --combinar tecnico-contento
+                                                    pone una cara ya hecha sobre la ropa de «de»
 
 En las ediciones pega solo la zona cambiada sobre la imagen de partida, para que el
 resto quede idéntico. Las coordenadas de --zona son píxeles de la imagen generada.
@@ -16,11 +20,13 @@ con --recortar (imagen intermedia, «final: false»), se retoca con un asset que
 y «cambio», y --pegar lo reduce y pega en la sala solo lo que ha cambiado.
 """
 import argparse
+import json
 import os
 import shutil
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 from comun import Lista, salir
 from generar import huella
@@ -40,6 +46,8 @@ def main():
     p.add_argument("--recortar", nargs=5, metavar=("DE", "X", "Y", "ANCHO", "ALTO"),
                    help="crea esta imagen recortando y ampliando DE, ya elegida")
     p.add_argument("--pegar", metavar="ID", help="pega en esta imagen el recorte retocado ID")
+    p.add_argument("--traer", metavar="CARPETA", help="copia esta imagen de la carpeta de trabajo de otra fase")
+    p.add_argument("--combinar", metavar="CARA", help="ropa de «de» con la expresión CARA, sin generar nada")
     a = p.parse_args()
     lista = Lista(a.lista)
     lista.elegir_ids([a.id])
@@ -58,6 +66,23 @@ def main():
                                      huella=huella(destino))
         lista.guardar_registro(reg)
         print(f"{a.id}: importada. Completa a mano su registro (modelo, semilla y texto) en {lista.registro_ruta}")
+        return
+
+    if a.traer:
+        if asset.get("final") is not False:
+            salir("una imagen de otra fase ya está en la biblioteca: ponle «final: false» en la lista")
+        carpeta = os.path.abspath(os.path.expanduser(a.traer))
+        origen = os.path.join(carpeta, "elegidas", a.id + ".png")
+        with open(os.path.join(carpeta, "registro.json"), encoding="utf-8") as f:
+            ficha = json.load(f)["elegidas"].get(a.id)
+        if not ficha or not os.path.exists(origen):
+            salir(f"«{a.id}» no está elegida en {carpeta}")
+        if huella(origen) != ficha["huella"]:
+            salir(f"{origen} no coincide con su registro")
+        shutil.copyfile(origen, destino)
+        reg["elegidas"][a.id] = dict(ficha, traida=os.path.basename(carpeta))
+        lista.guardar_registro(reg)
+        print(f"{a.id}: traída de {carpeta}\n  {destino}")
         return
 
     if a.recortar:
@@ -106,6 +131,33 @@ def main():
         nueva = reg["elegidas"][a.id]
         nueva["ediciones"].append(edicion)
         print(f"{a.id}: pegado el recorte {a.pegar}. Zona editada: {m['zona_editada_pct']} % de la imagen.")
+    elif a.combinar:
+        ropa, cara = asset.get("de"), a.combinar
+        for i in (ropa, cara):
+            if i not in reg["elegidas"]:
+                salir(f"«{i}» todavía no tiene una imagen elegida")
+        f_ropa, f_cara = reg["elegidas"][ropa], reg["elegidas"][cara]
+        neutra = f_ropa.get("de")
+        if not neutra or f_cara.get("de") != neutra:
+            salir(f"«{ropa}» y «{cara}» deben salir de la misma cara neutra")
+        if not f_ropa["base"] == f_cara["base"] == huella(lista.ruta_elegida(neutra)):
+            salir(f"«{neutra}» ha cambiado desde que se hicieron «{ropa}» y «{cara}»")
+        n, r, c = (abrir(lista.ruta_elegida(i)) for i in (neutra, ropa, cara))
+        # La cara solo se pone donde cambia respecto a la neutra; donde también cambia la ropa, manda la ropa.
+        de_cara, de_ropa = (c != n).any(-1), (r != n).any(-1)
+        mascara = gaussian_filter((de_cara & ~de_ropa).astype(float), 2)
+        mascara[~de_cara & ~de_ropa] = 0
+        Image.fromarray(mezclar(r, c, mascara).astype("uint8")).save(destino)
+        def pasos(f, pegado):
+            return [dict({k: f[k] for k in DATOS if k in f}, original=f.get("original"), pegado=pegado,
+                         **({"zona": f["zona"]} if f.get("zona") else {}))] + f.get("ediciones", [])
+        primero, *resto = pasos(f_ropa, f_ropa.get("pegado"))
+        nueva = dict(primero, de=ropa, base=f_ropa["huella"], combinada=cara,
+                     ediciones=resto + pasos(f_cara, f"solo la cara, de {cara}"))
+        comun = 100 * (de_cara & de_ropa).sum() / max(1, de_cara.sum())
+        print(f"{a.id}: ropa de {ropa} con la cara de {cara}. Coinciden en el {comun:.1f} % de la cara.")
+        if comun > 10:
+            print("  AVISO: la ropa cambia parte de la cara. Mira el resultado; quizá haya que bajar la línea de corte.")
     elif a.numero is None:
         salir("indica el número del candidato")
     else:

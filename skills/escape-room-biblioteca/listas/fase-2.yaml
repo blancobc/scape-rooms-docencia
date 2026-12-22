@@ -599,8 +599,11 @@ assets:
     contenido: >-
       A man about 60 years old, the caretaker of a university building.
       Short white hair, thick white mustache, blue eyes, a few fine smile lines at the corners of the eyes,
-      smooth matte skin.
-      Plain navy blue work coverall with long sleeves, a simple collar and one front zipper. No glasses, no hat, no badge.
+      smooth matte skin, smooth forehead.
+      Kind and friendly grandfatherly face, softly curved relaxed eyebrows, open eyes and a very faint gentle smile
+      under the mustache.
+      Plain navy blue work coverall with long sleeves, a simple collar and one front zipper, with a plain smooth chest.
+      No glasses, no hat, no badge.
 
   # El pañuelo va recogido dentro de la rebeca para que no cruce la línea entre cabeza y ropa.
   - id: alumna-neutra
@@ -617,20 +620,25 @@ assets:
     uso: Alumno, compañero del jugador. Cara de referencia para las demás expresiones.
     contenido: >-
       A young adult man, 21 years old, a university student.
-      Short messy blond hair, green eyes, clean-shaven, smooth matte skin.
+      Short messy blond hair swept up off the forehead, green eyes, clean-shaven, smooth matte skin.
+      Kind and friendly face, softly curved relaxed eyebrows, open eyes and a very faint gentle smile.
       Plain orange hoodie with long sleeves and no drawstrings. No glasses, no earrings, no backpack.
+
+  # Todas parten de la cara neutra y se elige pegando solo la cara, dentro del contorno (--zona): así no salen halos. Conserje, profesora y alumna llevan
+  # «conservar» propio: el texto de serie pide «same smooth clean skin, same facial hair, same hair», que al
+  # conserje le quita las arrugas, a la profesora no le corresponde y en la alumna no nombra el pañuelo.
 
   - id: tecnico-contento
     tipo: personaje
     de: tecnico-neutro
     uso: Técnico contento.
-    cambio: "Change only his facial expression: he now smiles warmly and happy"
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
 
   - id: tecnico-preocupado
     tipo: personaje
     de: tecnico-neutro
     uso: Técnico preocupado.
-    cambio: "Change only his facial expression: he now looks a little worried and concerned, with a gentle frown, mouth closed"
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
 
   - id: tecnico-pensativo
     tipo: personaje
@@ -642,67 +650,103 @@ assets:
     tipo: personaje
     de: profesora-neutra
     uso: Profesora contenta.
-    cambio: "Change only her facial expression: she now smiles warmly and happy"
+    cambio: "Change only her facial expression: she now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: profesora-preocupada
     tipo: personaje
     de: profesora-neutra
     uso: Profesora preocupada.
-    cambio: "Change only her facial expression: she now looks a little worried and concerned, with a gentle frown, mouth closed"
+    cambio: "Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: profesora-pensativa
     tipo: personaje
     de: profesora-neutra
     uso: Profesora pensativa.
     cambio: "Change only her facial expression: she now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: conserje-contento
     tipo: personaje
     de: conserje-neutro
     uso: Conserje contento.
-    cambio: "Change only his facial expression: he now smiles warmly and happy"
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: conserje-preocupado
     tipo: personaje
     de: conserje-neutro
     uso: Conserje preocupado.
-    cambio: "Change only his facial expression: he now looks a little worried and concerned, with a gentle frown, mouth closed"
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: conserje-pensativo
     tipo: personaje
     de: conserje-neutro
     uso: Conserje pensativo.
     cambio: "Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: alumna-contenta
     tipo: personaje
     de: alumna-neutra
     uso: Alumna contenta.
-    cambio: "Change only her facial expression: she now smiles warmly and happy"
+    cambio: "Change only her facial expression: she now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: alumna-preocupada
     tipo: personaje
     de: alumna-neutra
     uso: Alumna preocupada.
-    cambio: "Change only her facial expression: she now looks a little worried and concerned, with a gentle frown, mouth closed"
+    cambio: "Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: alumna-pensativa
     tipo: personaje
     de: alumna-neutra
     uso: Alumna pensativa.
     cambio: "Change only her facial expression: she now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
 
   - id: alumno-contento
     tipo: personaje
     de: alumno-neutro
     uso: Alumno contento.
-    cambio: "Change only his facial expression: he now smiles warmly and happy"
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
 
   - id: alumno-preocupado
     tipo: personaje
     de: alumno-neutro
     uso: Alumno preocupado.
-    cambio: "Change only his facial expression: he now looks a little worried and concerned, with a gentle frown, mouth closed"
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
 
   - id: alumno-pensativo
     tipo: personaje

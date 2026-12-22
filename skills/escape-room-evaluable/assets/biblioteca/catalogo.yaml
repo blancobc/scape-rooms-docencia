@@ -2325,3 +2325,477 @@ assets:
       - 105
       - 600
       - 355
+  conserje-neutro:
+    archivo: personajes/conserje-neutro.webp
+    tipo: personaje
+    uso: Conserje del edificio. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 145380854
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel character illustration of one adult. A man about 60 years old, the caretaker of
+        a university building. Short white hair, thick white mustache, blue eyes, a few fine smile lines at the
+        corners of the eyes, smooth matte skin, smooth forehead. Kind and friendly grandfatherly face, softly curved
+        relaxed eyebrows, open eyes and a very faint gentle smile under the mustache. Plain navy blue work coverall
+        with long sleeves, a simple collar and one front zipper, with a plain smooth chest. No glasses, no hat,
+        no badge. Waist-up portrait, facing the viewer, arms relaxed at the sides, calm relaxed face, eyebrows level,
+        mouth closed. Head, hair and both arms fully inside the frame. Clean dark outlines, cel shading, slightly
+        muted colors. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        no text, no logos.
+      original: conserje-neutro-06.png
+  alumna-neutra:
+    archivo: personajes/alumna-neutra.webp
+    tipo: personaje
+    uso: Alumna, compañera del jugador. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 699813394
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel character illustration of one adult. A young adult woman, 21 years old, a university
+        student. She wears a plain light blue headscarf that covers her hair and her neck, neatly tucked into her
+        cardigan. Brown eyes, smooth matte skin. Plain cream knitted cardigan with long sleeves, buttoned up. No
+        glasses, no jewelry, no bag. Waist-up portrait, facing the viewer, arms relaxed at the sides, calm relaxed
+        face, eyebrows level, mouth closed. Head, hair and both arms fully inside the frame. Clean dark outlines,
+        cel shading, slightly muted colors. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, no text, no logos.
+      original: alumna-neutra-02.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1486150654
+        lote: 4
+        posicion: 2
+        prompt: 'She wears the light blue headscarf as a tight hijab with her ears completely hidden underneath:
+          light blue cloth touches her cheeks directly on both sides, from her temples to her jaw. Smooth plain
+          cheeks. Keep everything else exactly the same: same young woman, same calm face, same eyes, same eyebrows,
+          same mouth, same skin tone, same light blue color of the headscarf, same clothes, same pose, same framing,
+          same drawing style and same flat solid bright magenta background (#ff00ff).'
+        original: alumna-neutra-14.png
+        pegado: entera
+  alumno-neutro:
+    archivo: personajes/alumno-neutro.webp
+    tipo: personaje
+    uso: Alumno, compañero del jugador. Cara de referencia para las demás expresiones.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 174252150
+      lote: 4
+      posicion: 2
+      prompt: Anime visual novel character illustration of one adult. A young adult man, 21 years old, a university
+        student. Short messy blond hair swept up off the forehead, green eyes, clean-shaven, smooth matte skin.
+        Kind and friendly face, softly curved relaxed eyebrows, open eyes and a very faint gentle smile. Plain orange
+        hoodie with long sleeves and no drawstrings. No glasses, no earrings, no backpack. Waist-up portrait, facing
+        the viewer, arms relaxed at the sides, calm relaxed face, eyebrows level, mouth closed. Head, hair and both
+        arms fully inside the frame. Clean dark outlines, cel shading, slightly muted colors. Completely flat, uniform
+        solid bright magenta background (#ff00ff), no shadow, no gradient, no text, no logos.
+      original: alumno-neutro-06.png
+  tecnico-contento:
+    archivo: personajes/tecnico-contento.webp
+    tipo: personaje
+    uso: Técnico contento.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2037804936
+      lote: 4
+      posicion: 3
+      prompt: 'Change only his facial expression: he now has a gentle warm happy smile, with eyes open. Keep everything
+        else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+        clothes, same pose, same framing, same drawing style and same flat background color.'
+      original: tecnico-contento-03.png
+      de: tecnico-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 330
+      - 190
+      - 210
+      - 214
+  tecnico-preocupado:
+    archivo: personajes/tecnico-preocupado.webp
+    tipo: personaje
+    uso: Técnico preocupado.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 2069263721
+      lote: 4
+      posicion: 3
+      prompt: 'Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows
+        just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything else
+        exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same clothes,
+        same pose, same framing, same drawing style and same flat background color.'
+      original: tecnico-preocupado-07.png
+      de: tecnico-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 330
+      - 190
+      - 210
+      - 214
+  tecnico-pensativo:
+    archivo: personajes/tecnico-pensativo.webp
+    tipo: personaje
+    uso: Técnico pensativo.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1214105831
+      lote: 4
+      posicion: 4
+      prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing
+        up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same person, same
+        age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing, same drawing
+        style and same flat background color.'
+      original: tecnico-pensativo-04.png
+      de: tecnico-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 330
+      - 190
+      - 210
+      - 214
+  profesora-contenta:
+    archivo: personajes/profesora-contenta.webp
+    tipo: personaje
+    uso: Profesora contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1209823230
+      lote: 4
+      posicion: 4
+      prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep everything
+        else exactly the same: same woman about 40 years old, same person and same age, same smooth clean brown
+        skin, same curly black hair in a high bun, same clothes, same pose, same framing, same drawing style and
+        same flat background color.'
+      original: profesora-contenta-04.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 325
+      - 185
+      - 210
+      - 295
+  profesora-preocupada:
+    archivo: personajes/profesora-preocupada.webp
+    tipo: personaje
+    uso: Profesora preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 354005982
+      lote: 4
+      posicion: 4
+      prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+        just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything else
+        exactly the same: same woman about 40 years old, same person and same age, same smooth clean brown skin,
+        same curly black hair in a high bun, same clothes, same pose, same framing, same drawing style and same
+        flat background color.'
+      original: profesora-preocupada-08.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 325
+      - 185
+      - 210
+      - 295
+  profesora-pensativa:
+    archivo: personajes/profesora-pensativa.webp
+    tipo: personaje
+    uso: Profesora pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1886623052
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+        glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same woman
+        about 40 years old, same person and same age, same smooth clean brown skin, same curly black hair in a high
+        bun, same clothes, same pose, same framing, same drawing style and same flat background color.'
+      original: profesora-pensativa-02.png
+      de: profesora-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 325
+      - 185
+      - 210
+      - 295
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1986166255
+        lote: 4
+        posicion: 4
+        prompt: 'Both of her eyes look in the same direction, up and to the left side of the image: in each eye
+          the brown iris touches the left corner of the eye, with white visible only on the right side of the iris.
+          Keep everything else exactly the same: same woman, same eyebrows, same eyelashes, same closed-mouth faint
+          smile, same skin tone, same hair, same clothes, same pose, same framing, same drawing style and same flat
+          solid bright magenta background (#ff00ff).'
+        original: profesora-pensativa-08.png
+        pegado: solo la zona cambiada
+        zona:
+        - 452
+        - 303
+        - 40
+        - 16
+  conserje-contento:
+    archivo: personajes/conserje-contento.webp
+    tipo: personaje
+    uso: Conserje contento.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 713100227
+      lote: 4
+      posicion: 3
+      prompt: 'Change only his facial expression: he now has a gentle warm happy smile, with eyes open. Keep everything
+        else exactly the same: same man about 60 years old, same person and same age, same few fine smile lines
+        at the corners of the eyes, same smooth matte skin, same thick white mustache, same short white hair, same
+        clothes, same pose, same framing, same drawing style and same flat background color.'
+      original: conserje-contento-03.png
+      de: conserje-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 335
+      - 100
+      - 190
+      - 308
+  conserje-preocupado:
+    archivo: personajes/conserje-preocupado.webp
+    tipo: personaje
+    uso: Conserje preocupado.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 191926842
+      lote: 4
+      posicion: 4
+      prompt: 'Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows
+        just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything else
+        exactly the same: same man about 60 years old, same person and same age, same few fine smile lines at the
+        corners of the eyes, same smooth matte skin, same thick white mustache, same short white hair, same clothes,
+        same pose, same framing, same drawing style and same flat background color.'
+      original: conserje-preocupado-08.png
+      de: conserje-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 335
+      - 100
+      - 190
+      - 308
+  conserje-pensativo:
+    archivo: personajes/conserje-pensativo.webp
+    tipo: personaje
+    uso: Conserje pensativo.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 222737648
+      lote: 4
+      posicion: 4
+      prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing
+        up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same man about 60
+        years old, same person and same age, same few fine smile lines at the corners of the eyes, same smooth matte
+        skin, same thick white mustache, same short white hair, same clothes, same pose, same framing, same drawing
+        style and same flat background color.'
+      original: conserje-pensativo-04.png
+      de: conserje-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 335
+      - 100
+      - 190
+      - 308
+  alumna-contenta:
+    archivo: personajes/alumna-contenta.webp
+    tipo: personaje
+    uso: Alumna contenta.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 714733818
+      lote: 4
+      posicion: 3
+      prompt: 'Change only her facial expression: she now has a gentle warm happy smile, with eyes open. Keep everything
+        else exactly the same: same young woman, 21 years old, same person and same age, same smooth clean skin,
+        same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing, same
+        drawing style and same flat background color.'
+      original: alumna-contenta-03.png
+      de: alumna-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 140
+      - 240
+      - 305
+  alumna-preocupada:
+    archivo: personajes/alumna-preocupada.webp
+    tipo: personaje
+    uso: Alumna preocupada.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1260581189
+      lote: 4
+      posicion: 1
+      prompt: 'Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows
+        just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything else
+        exactly the same: same young woman, 21 years old, same person and same age, same smooth clean skin, same
+        plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing, same drawing
+        style and same flat background color.'
+      original: alumna-preocupada-05.png
+      de: alumna-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 140
+      - 240
+      - 305
+  alumna-pensativa:
+    archivo: personajes/alumna-pensativa.webp
+    tipo: personaje
+    uso: Alumna pensativa.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 29913055
+      lote: 4
+      posicion: 2
+      prompt: 'Change only her facial expression: she now looks calm and thoughtful, as if considering an idea,
+        glancing up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same young
+        woman, 21 years old, same person and same age, same smooth clean skin, same plain light blue headscarf covering
+        her hair and her neck, same clothes, same pose, same framing, same drawing style and same flat background
+        color.'
+      original: alumna-pensativa-02.png
+      de: alumna-neutra
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 140
+      - 240
+      - 305
+  alumno-contento:
+    archivo: personajes/alumno-contento.webp
+    tipo: personaje
+    uso: Alumno contento.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 994619408
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his facial expression: he now has a gentle warm happy smile, with eyes open. Keep everything
+        else exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same
+        clothes, same pose, same framing, same drawing style and same flat background color.'
+      original: alumno-contento-01.png
+      de: alumno-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 310
+      - 180
+      - 235
+      - 300
+  alumno-preocupado:
+    archivo: personajes/alumno-preocupado.webp
+    tipo: personaje
+    uso: Alumno preocupado.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1036562750
+      lote: 4
+      posicion: 1
+      prompt: 'Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows
+        just a little raised in the middle, a smooth plain forehead and a small closed mouth. Keep everything else
+        exactly the same: same person, same age, same smooth clean skin, same facial hair, same hair, same clothes,
+        same pose, same framing, same drawing style and same flat background color.'
+      original: alumno-preocupado-05.png
+      de: alumno-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 310
+      - 180
+      - 235
+      - 300
+  alumno-pensativo:
+    archivo: personajes/alumno-pensativo.webp
+    tipo: personaje
+    uso: Alumno pensativo.
+    tamano:
+    - 832
+    - 1216
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 165946518
+      lote: 4
+      posicion: 4
+      prompt: 'Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing
+        up to one side, with a faint closed-mouth smile. Keep everything else exactly the same: same person, same
+        age, same smooth clean skin, same facial hair, same hair, same clothes, same pose, same framing, same drawing
+        style and same flat background color.'
+      original: alumno-pensativo-04.png
+      de: alumno-neutro
+      pegado: solo la zona cambiada
+      zona:
+      - 310
+      - 180
+      - 235
+      - 300

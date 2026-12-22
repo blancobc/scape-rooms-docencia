@@ -4503,3 +4503,1461 @@ assets:
         uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no
         text, no letters.'
       original: balanza-justicia-03.png
+  salon-actos:
+    archivo: salas/sala-salon-actos.webp
+    tipo: sala
+    uso: Salón de actos de la universidad, visto desde el escenario.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: telon
+      etiqueta: Telón
+      x: 0
+      y: 67
+      ancho: 288
+      alto: 500
+    - id: altavoz
+      etiqueta: Altavoz
+      x: 333
+      y: 238
+      ancho: 188
+      alto: 383
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 529
+      y: 67
+      ancho: 367
+      alto: 285
+    - id: puerta
+      etiqueta: Puerta
+      x: 971
+      y: 188
+      ancho: 154
+      alto: 165
+    - id: atril
+      etiqueta: Atril
+      x: 879
+      y: 358
+      ancho: 262
+      alto: 282
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1717678232
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel background illustration. The empty stage of a university assembly hall with a light
+        wooden floor, evenly lit, wide view, seen straight on at eye level, with a flat back wall. In the center
+        left of the empty stage floor, standing alone with empty floor all around it, one large grey loudspeaker
+        on a thick metal tripod stand. On the left, one long closed dark red stage curtain with simple vertical
+        folds. In the center of the back wall, one very large blank white projection screen. To the right of the
+        screen, one closed wooden door. On the right, in front, one large light wooden lectern with a plain smooth
+        front and an empty sloped top. The rest of the stage floor is clear and empty. Empty scene, no people. Every
+        object is clearly separated from the furniture and easy to recognize. Clean dark outlines, cel shading,
+        soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: salon-actos-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1708724376
+        lote: 4
+        posicion: 1
+        prompt: 'Remove the vertical grey strip at the left edge of the projection screen, so the whole screen is
+          one plain uniform white surface up to its black frame, and remove the small round metal knob that sticks
+          out above the top of the wooden lectern. Keep everything else exactly the same: same room, same objects,
+          same positions, same camera angle, same colors and same drawing style.'
+        original: salon-actos-05.png
+        pegado: solo la zona cambiada
+        zona:
+        - 478
+        - 74
+        - 60
+        - 216
+  altavoz:
+    archivo: salas/capa-altavoz.webp
+    tipo: capa
+    uso: Altavoz con pie. Al apartarlo deja paso o descubre un objeto.
+    tamano:
+    - 360
+    - 516
+    sala: salon-actos
+    posicion:
+      x: 245
+      y: 210
+      ancho: 300
+      alto: 430
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 974239982
+      lote: 4
+      posicion: 3
+      prompt: 'Remove the grey loudspeaker, its tripod stand, its cable and its shadow, leaving only the clean wooden
+        floor, the plain wall and the complete white projection screen with its black frame behind it. Keep everything
+        else exactly the same: same room, same objects, same positions, same camera angle, same colors and same
+        drawing style.'
+      original: altavoz-03.png
+      de: salon-actos
+      pegado: solo la zona cambiada
+      zona:
+      - 305
+      - 280
+      - 325
+      - 480
+  salon-actos-atril:
+    archivo: salas/sala-salon-actos-atril.webp
+    tipo: sala
+    uso: Vista cercana del salón de actos. Interior del atril, visto por detrás.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: panel
+      etiqueta: Panel de control
+      x: 142
+      y: 67
+      ancho: 1000
+      alto: 171
+    - id: papeles
+      etiqueta: Papeles
+      x: 167
+      y: 462
+      ancho: 279
+      alto: 133
+    - id: microfono
+      etiqueta: Micrófono
+      x: 479
+      y: 467
+      ancho: 333
+      alto: 121
+    - id: botella
+      etiqueta: Botella de agua
+      x: 875
+      y: 354
+      ancho: 125
+      alto: 242
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1666048798
+      lote: 4
+      posicion: 3
+      prompt: 'Anime visual novel background illustration. Close-up view of the open back of a light wooden lectern,
+        seen straight on and filling the whole image, with one control panel at the top and one wide wooden shelf
+        below it. The control panel is a light grey metal plate with one blank dark screen in the center and three
+        large plain round knobs on each side. On the shelf, well separated from each other: on the left, one stack
+        of blank white paper sheets; in the center, one large thick wireless microphone lying down, with a silver
+        round mesh head and a light blue body; on the right, one small blue metal water bottle with a plain smooth
+        surface. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: salon-actos-atril-03.png
+  microfono-atril:
+    archivo: salas/capa-microfono-atril.webp
+    tipo: capa
+    uso: Micrófono del atril. Pasa al inventario (objeto «microfono»).
+    tamano:
+    - 474
+    - 180
+    sala: salon-actos-atril
+    posicion:
+      x: 450
+      y: 455
+      ancho: 395
+      alto: 150
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1857073925
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the microphone with the light blue body and its shadow, leaving only the clean wooden shelf.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: microfono-atril-02.png
+      de: salon-actos-atril
+      pegado: solo la zona cambiada
+      zona:
+      - 565
+      - 555
+      - 420
+      - 160
+  microfono:
+    archivo: objetos/objeto-microfono.webp
+    tipo: objeto
+    uso: Inventario. Micrófono inalámbrico. El mismo que la capa «microfono-atril». Salón de actos y plató.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 630778151
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick wireless microphone with a large
+        round light silver mesh head, a thick light blue body and a short black end cap. It lies diagonally, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: microfono-07.png
+  invitacion:
+    archivo: objetos/objeto-invitacion.webp
+    tipo: objeto
+    uso: Inventario. Invitación a un acto. Salón de actos.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 173097363
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One thick cream colored card with a wide
+        golden border, one large plain golden star at the top and three wide plain grey printed stripes below it.
+        It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: invitacion-04.png
+  residencia:
+    archivo: salas/sala-residencia.webp
+    tipo: sala
+    uso: Habitación de una residencia de estudiantes, de día.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: cama
+      etiqueta: Cama
+      x: 0
+      y: 350
+      ancho: 354
+      alto: 290
+    - id: ventana
+      etiqueta: Ventana
+      x: 279
+      y: 67
+      ancho: 325
+      alto: 246
+    - id: guitarra
+      etiqueta: Guitarra
+      x: 371
+      y: 321
+      ancho: 150
+      alto: 283
+    - id: armario
+      etiqueta: Armario
+      x: 650
+      y: 96
+      ancho: 288
+      alto: 308
+    - id: mesa
+      etiqueta: Mesa de estudio
+      x: 692
+      y: 412
+      ancho: 588
+      alto: 228
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1688920486
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. A tidy bright student dormitory room in the daytime,
+        wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty floor,
+        standing alone and upright on a small stand with empty floor all around it, one light orange wooden acoustic
+        guitar. On the left, against the side wall, one single bed with a plain blue blanket and one white pillow.
+        In the center of the back wall, one window with green trees outside. To the right of the window, one tall
+        light wooden wardrobe with two closed doors with plain smooth fronts. On the right, in front, one large
+        light wooden study desk with a very wide long top. On the desk there are only two things, one at each end,
+        with a wide empty stretch of desk between them: at the left end, one yellow desk lamp; at the right end,
+        one flat thin light grey rectangular laptop, shut and lying flat like a closed book, with no visible screen.
+        The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated from
+        the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors.
+        No text, no letters, no logos.'
+      original: residencia-06.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 988702469
+        lote: 4
+        posicion: 3
+        prompt: 'The lid of the closed grey laptop is completely plain and smooth with no mark, the small blue object
+          at the right edge of the desk is removed, and the top of the wooden desk is one plain continuous surface
+          without the diagonal line on its left side. Keep everything else exactly the same: same room, same objects,
+          same positions, same camera angle, same colors and same drawing style.'
+        original: residencia-11.png
+        pegado: entera
+  guitarra:
+    archivo: salas/capa-guitarra.webp
+    tipo: capa
+    uso: Guitarra. Al apartarla descubre un objeto.
+    tamano:
+    - 252
+    - 594
+    sala: residencia
+    posicion:
+      x: 335
+      y: 225
+      ancho: 210
+      alto: 495
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 551369045
+      lote: 4
+      posicion: 3
+      prompt: 'Remove the guitar, its black stand and its shadow, leaving only the clean floor, the plain wall with
+        its brown baseboard and the complete window behind it. Keep everything else exactly the same: same room,
+        same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: guitarra-03.png
+      de: residencia
+      pegado: solo la zona cambiada
+      zona:
+      - 430
+      - 295
+      - 195
+      - 545
+  residencia-mesa:
+    archivo: salas/sala-residencia-mesa.webp
+    tipo: sala
+    uso: Vista cercana de la residencia. Mesa de estudio con el portátil abierto para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: auriculares
+      etiqueta: Auriculares
+      x: 150
+      y: 321
+      ancho: 275
+      alto: 150
+    - id: portatil
+      etiqueta: Portátil
+      x: 750
+      y: 125
+      ancho: 304
+      alto: 342
+    - id: lampara
+      etiqueta: Lámpara
+      x: 1058
+      y: 67
+      ancho: 167
+      alto: 317
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1260513274
+      lote: 4
+      posicion: 2
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. The light grey laptop is now open toward the viewer, in front of the yellow lamp, with its
+        keyboard toward the viewer and a large smooth plain black screen, turned off. On the wide empty left half
+        of the desk, far from the laptop, lies one pair of large thick turquoise headphones with white ear pads.
+        Keep everything else exactly the same: same wooden desk, same yellow desk lamp, same wall, same positions,
+        same framing, same camera angle, same colors and same drawing style.'
+      original: residencia-mesa-02.png
+      de: residencia-encuadre
+      pegado: entera
+  auriculares-mesa:
+    archivo: salas/capa-auriculares-mesa.webp
+    tipo: capa
+    uso: Auriculares sobre la mesa. Pasan al inventario (objeto «auriculares»).
+    tamano:
+    - 366
+    - 228
+    sala: residencia-mesa
+    posicion:
+      x: 135
+      y: 310
+      ancho: 305
+      alto: 190
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1784679384
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the turquoise headphones and their shadow, leaving only the clean top of the wooden desk.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: auriculares-mesa-02.png
+      de: residencia-mesa
+      pegado: solo la zona cambiada
+      zona:
+      - 165
+      - 375
+      - 350
+      - 200
+  auriculares:
+    archivo: objetos/objeto-auriculares.webp
+    tipo: objeto
+    uso: Inventario. Auriculares. Los mismos que la capa «auriculares-mesa». Residencia.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 566470814
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One pair of large thick turquoise headphones
+        with a wide turquoise headband and big round turquoise ear cups with one thick white ring each. They stand
+        upright, seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: auriculares-08.png
+  hucha:
+    archivo: objetos/objeto-hucha.webp
+    tipo: objeto
+    uso: Inventario. Hucha de cerdito. Residencia.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 810307518
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One big round light blue ceramic piggy bank
+        with short thick legs, a round snout, two small ears and one short black slot on its back. It stands upright,
+        seen from the side, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: hucha-04.png
+  taller-mecanico:
+    archivo: salas/sala-taller-mecanico.webp
+    tipo: sala
+    uso: Taller mecánico, cerrado.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: coche
+      etiqueta: Coche
+      x: 42
+      y: 304
+      ancho: 338
+      alto: 275
+    - id: neumaticos
+      etiqueta: Neumáticos
+      x: 400
+      y: 371
+      ancho: 146
+      alto: 204
+    - id: porton
+      etiqueta: Portón
+      x: 550
+      y: 108
+      ancho: 246
+      alto: 408
+    - id: panel
+      etiqueta: Panel de herramientas
+      x: 850
+      y: 179
+      ancho: 221
+      alto: 108
+    - id: carro
+      etiqueta: Carro de herramientas
+      x: 912
+      y: 358
+      ancho: 321
+      alto: 267
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 341580042
+      lote: 4
+      posicion: 1
+      prompt: Anime visual novel background illustration. A clean closed car repair workshop with plain light grey
+        walls, evenly lit, wide view, seen straight on at eye level, with a flat back wall. In the center left of
+        the empty floor, standing alone with empty floor all around it, one neat stack of three car tires. On the
+        left, one simple light blue car with a plain smooth body and no license plate, seen from the front, with
+        its hood closed. In the center of the back wall, one large closed light grey roller door. To the right of
+        the roller door, on the wall, one wooden tool board with four large wrenches hanging well separated. On
+        the right, in front, one large red metal tool cabinet on wheels, with four closed drawers with plain smooth
+        fronts. The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated
+        from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted
+        colors. No text, no letters, no logos.
+      original: taller-mecanico-01.png
+  neumaticos:
+    archivo: salas/capa-neumaticos.webp
+    tipo: capa
+    uso: Pila de neumáticos. Al apartarla descubre un objeto.
+    tamano:
+    - 270
+    - 294
+    sala: taller-mecanico
+    posicion:
+      x: 375
+      y: 345
+      ancho: 225
+      alto: 245
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 301482379
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the stack of four black tires and its shadow, leaving only the clean floor, the plain wall
+        and the complete grey roller door behind it. Keep everything else exactly the same: same room, same objects,
+        same positions, same camera angle, same colors and same drawing style.'
+      original: neumaticos-01.png
+      de: taller-mecanico
+      pegado: solo la zona cambiada
+      zona:
+      - 478
+      - 435
+      - 215
+      - 265
+  taller-mecanico-carro:
+    archivo: salas/sala-taller-mecanico-carro.webp
+    tipo: sala
+    uso: Vista cercana del taller. Cajón del carro de herramientas abierto, visto desde arriba.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: llaves
+      etiqueta: Llaves fijas
+      x: 192
+      y: 142
+      ancho: 292
+      alto: 450
+    - id: bujia
+      etiqueta: Bujía
+      x: 554
+      y: 117
+      ancho: 146
+      alto: 475
+    - id: medidor
+      etiqueta: Medidor
+      x: 796
+      y: 125
+      ancho: 217
+      alto: 196
+    - id: aceite
+      etiqueta: Lata de aceite
+      x: 783
+      y: 358
+      ancho: 254
+      alto: 258
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1230214766
+      lote: 4
+      posicion: 2
+      prompt: 'Anime visual novel background illustration. Close-up view from directly above of one open red metal
+        tool drawer that fills the whole image, with a clean flat light grey bottom. Inside, well separated from
+        each other: on the left, three steel wrenches of clearly different sizes in a row; in the center, one very
+        large automotive spark plug lying vertically: its upper half is one long smooth white porcelain cylinder
+        with a small steel tip on top, in its middle there is one wide steel hexagonal nut, and its lower part is
+        one short steel threaded section that ends in one tiny bent hook; on the upper right, one yellow electronic
+        tester with a blank dark screen and one plain round knob; on the lower right, one round closed blue oil
+        can with a plain smooth lid. Empty scene, no people. Every object is clearly separated from the furniture
+        and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text,
+        no letters, no logos.'
+      original: taller-mecanico-carro-06.png
+  bujia-carro:
+    archivo: salas/capa-bujia-carro.webp
+    tipo: capa
+    uso: Bujía del cajón. Pasa al inventario (objeto «bujia»).
+    tamano:
+    - 204
+    - 606
+    sala: taller-mecanico-carro
+    posicion:
+      x: 545
+      y: 105
+      ancho: 170
+      alto: 505
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1588701445
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the white and steel spark plug and its shadow, leaving only the clean red bottom of the drawer.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: bujia-carro-01.png
+      de: taller-mecanico-carro
+      pegado: solo la zona cambiada
+      zona:
+      - 655
+      - 135
+      - 190
+      - 590
+  bujia:
+    archivo: objetos/objeto-bujia.webp
+    tipo: objeto
+    uso: Inventario. Bujía. La misma que la capa «bujia-carro». Taller.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 948947397
+      lote: 4
+      posicion: 2
+      prompt: 'Anime style illustration of a single game inventory item. One very short and very thick chunky car
+        spark plug, only three times longer than it is wide: a fat smooth white ceramic top with a small steel tip,
+        one very wide light steel hexagonal nut in the middle and one short fat threaded steel end. It lies diagonally,
+        fully visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.'
+      original: bujia-10.png
+  bateria-coche:
+    archivo: objetos/objeto-bateria-coche.webp
+    tipo: objeto
+    uso: Inventario. Batería de coche. Taller.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1573273936
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One wide low rectangular car battery, clearly
+        wider than it is tall, with a plain smooth light grey front, a light blue lid, one short round red knob
+        on the left side of the lid, one short round white knob on the right side and one light blue carrying handle
+        folded flat. It stands upright, seen from the front and slightly from above, fully visible, and fills most
+        of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely
+        flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image,
+        no text, no letters.
+      original: bateria-coche-05.png
+  cocina-restaurante:
+    archivo: salas/sala-cocina-restaurante.webp
+    tipo: sala
+    uso: Cocina de un restaurante, sin nadie.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: fogones
+      etiqueta: Fogones
+      x: 0
+      y: 312
+      ancho: 275
+      alto: 321
+    - id: estante
+      etiqueta: Ollas
+      x: 350
+      y: 158
+      ancho: 358
+      alto: 112
+    - id: saco
+      etiqueta: Saco de harina
+      x: 304
+      y: 350
+      ancho: 212
+      alto: 290
+    - id: puerta
+      etiqueta: Puerta
+      x: 754
+      y: 150
+      ancho: 183
+      alto: 388
+    - id: frigorifico
+      etiqueta: Frigorífico
+      x: 946
+      y: 100
+      ancho: 304
+      alto: 517
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 287214962
+      lote: 4
+      posicion: 3
+      prompt: Anime visual novel background illustration. A clean professional restaurant kitchen with white tiled
+        walls, evenly lit, wide view, seen straight on at eye level, with a flat back wall. In the center left of
+        the empty floor, standing alone and upright with empty floor all around it, one big full cream colored flour
+        sack with a plain smooth front, tied at the top. On the left, against the side wall, one large stainless
+        steel stove with an oven and one big closed pot on it. In the center of the back wall, one long steel shelf
+        with four large steel pots, well separated, and below it one empty steel counter. To the right of the shelf,
+        one closed white door with a round window. On the right, in front, one very large stainless steel refrigerator
+        with two closed doors with plain smooth fronts. The rest of the floor is clear and empty. Empty scene, no
+        people. Every object is clearly separated from the furniture and easy to recognize. Clean dark outlines,
+        cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.
+      original: cocina-restaurante-03.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 1752472007
+        lote: 4
+        posicion: 4
+        prompt: 'Redraw the white tiles on the left side wall as one clean regular grid of thin grey lines in correct
+          perspective, with complete straight vertical and horizontal lines. Keep everything else exactly the same:
+          same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: cocina-restaurante-08.png
+        pegado: entera
+  saco-harina:
+    archivo: salas/capa-saco-harina.webp
+    tipo: capa
+    uso: Saco de harina. Al apartarlo descubre un objeto.
+    tamano:
+    - 324
+    - 420
+    sala: cocina-restaurante
+    posicion:
+      x: 275
+      y: 325
+      ancho: 270
+      alto: 350
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 172863234
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the cream colored flour sack and its shadow, leaving only the clean floor, the white tiled
+        wall and the complete steel counter with its lower shelf behind it. Keep everything else exactly the same:
+        same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: saco-harina-02.png
+      de: cocina-restaurante
+      pegado: solo la zona cambiada
+      zona:
+      - 355
+      - 415
+      - 275
+      - 449
+  cocina-restaurante-frigorifico:
+    archivo: salas/sala-cocina-restaurante-frigorifico.webp
+    tipo: sala
+    uso: Vista cercana de la cocina. Interior del frigorífico, con recipientes para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: verduras
+      etiqueta: Verduras
+      x: 200
+      y: 104
+      ancho: 392
+      alto: 221
+    - id: leche
+      etiqueta: Botellas
+      x: 717
+      y: 67
+      ancho: 258
+      alto: 256
+    - id: tarro
+      etiqueta: Tarro de especias
+      x: 333
+      y: 408
+      ancho: 208
+      alto: 232
+    - id: recipientes
+      etiqueta: Recipientes
+      x: 688
+      y: 471
+      ancho: 367
+      alto: 169
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1617534224
+      lote: 4
+      posicion: 4
+      prompt: 'Anime visual novel background illustration. Close-up front view of the inside of an open stainless
+        steel refrigerator, seen straight on and filling the whole image, with two wide metal shelves, evenly lit.
+        On the upper shelf, well separated from each other: on the left, one white crate with tomatoes, carrots
+        and lettuce; on the right, three white bottles of clearly different heights with plain smooth fronts. On
+        the lower shelf, well separated from each other: on the left, one large round jar full of bright orange
+        spice, with a thick white lid and one blank white label; on the right, three closed square light blue food
+        containers in a row. Empty scene, no people. Every object is clearly separated from the furniture and easy
+        to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters,
+        no logos.'
+      original: cocina-restaurante-frigorifico-04.png
+  tarro-frigorifico:
+    archivo: salas/capa-tarro-frigorifico.webp
+    tipo: capa
+    uso: Tarro de especias. Pasa al inventario (objeto «tarro-especias»).
+    tamano:
+    - 378
+    - 348
+    sala: cocina-restaurante-frigorifico
+    posicion:
+      x: 255
+      y: 400
+      ancho: 315
+      alto: 290
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 228921506
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the round jar of orange spice with the white lid, its shadow and its reflection, leaving only
+        the clean metal shelf. Keep everything else exactly the same: same room, same objects, same positions, same
+        camera angle, same colors and same drawing style.'
+      original: tarro-frigorifico-01.png
+      de: cocina-restaurante-frigorifico
+      pegado: solo la zona cambiada
+      zona:
+      - 290
+      - 490
+      - 370
+      - 310
+  tarro-especias:
+    archivo: objetos/objeto-tarro-especias.webp
+    tipo: objeto
+    uso: Inventario. Tarro de especias con la etiqueta en blanco. El mismo que la capa «tarro-frigorifico». Cocina.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1560095241
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One wide round jar full of solid opaque
+        bright orange spice, not transparent, with a wide white lid and one large blank white label. It stands upright,
+        seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel shading,
+        bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background (#ff00ff),
+        no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: tarro-especias-08.png
+  termometro-cocina:
+    archivo: objetos/objeto-termometro-cocina.webp
+    tipo: objeto
+    uso: Inventario. Termómetro de cocina, sin cifras. Cocina.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1201057987
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One kitchen food thermometer with a very
+        large round white dial with a thick red rim, one thick red needle and a few short black marks without any
+        numerals, and one short thick steel probe. It lies diagonally, fully visible, and fills most of the square
+        frame. Clean dark outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform
+        solid bright magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no
+        letters.
+      original: termometro-cocina-03.png
+  invernadero:
+    archivo: salas/sala-invernadero.webp
+    tipo: sala
+    uso: Invernadero, para botánica, agricultura y sostenibilidad.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: plantas
+      etiqueta: Plantas
+      x: 0
+      y: 312
+      ancho: 267
+      alto: 275
+    - id: carretilla
+      etiqueta: Carretilla
+      x: 271
+      y: 425
+      ancho: 271
+      alto: 215
+    - id: puerta
+      etiqueta: Puerta
+      x: 546
+      y: 179
+      ancho: 183
+      alto: 325
+    - id: riego
+      etiqueta: Panel de riego
+      x: 742
+      y: 250
+      ancho: 108
+      alto: 138
+    - id: mesa
+      etiqueta: Mesa de semilleros
+      x: 733
+      y: 392
+      ancho: 517
+      alto: 248
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1640012970
+      lote: 4
+      posicion: 3
+      prompt: 'Anime visual novel background illustration. A bright tidy greenhouse with a glass roof and glass
+        walls with white metal frames in the daytime, wide view, seen straight on at eye level, with a flat back
+        wall. In the center left of the empty light grey floor, standing alone with empty floor all around it, one
+        green metal wheelbarrow full of dark soil. On the left, one long low planter with large leafy green plants.
+        In the center of the back wall, one closed white metal and glass door. To the right of the door, one light
+        grey irrigation control box on a white post, with one blank dark screen. On the right, in front, one large
+        light wooden potting table with a very wide long top. On the table there are only two things, one at each
+        end, with a wide empty stretch of table between them: at the left end, one small white tray with six small
+        green seedlings in two rows; at the right end, one single stack of three plain orange clay pots, one inside
+        the other. The rest of the floor is clear and empty. Empty scene, no people. Every object is clearly separated
+        from the furniture and easy to recognize. Clean dark outlines, cel shading, soft daylight, slightly muted
+        colors. No text, no letters, no logos.'
+      original: invernadero-07.png
+  carretilla:
+    archivo: salas/capa-carretilla.webp
+    tipo: capa
+    uso: Carretilla con tierra. Al apartarla deja paso o descubre un objeto.
+    tamano:
+    - 402
+    - 324
+    sala: invernadero
+    posicion:
+      x: 225
+      y: 395
+      ancho: 335
+      alto: 270
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 790490483
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the green wheelbarrow with its soil and its shadow, leaving only the clean floor, the complete
+        planter and the complete white wall and door behind it. Keep everything else exactly the same: same room,
+        same objects, same positions, same camera angle, same colors and same drawing style.'
+      original: carretilla-02.png
+      de: invernadero
+      pegado: solo la zona cambiada
+      zona:
+      - 300
+      - 500
+      - 365
+      - 285
+  invernadero-mesa:
+    archivo: salas/sala-invernadero-mesa.webp
+    tipo: sala
+    uso: Vista cercana del invernadero. Mesa de semilleros.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: semillero
+      etiqueta: Semillero
+      x: 121
+      y: 204
+      ancho: 392
+      alto: 125
+    - id: tijeras
+      etiqueta: Tijeras de podar
+      x: 525
+      y: 288
+      ancho: 229
+      alto: 100
+    - id: macetas
+      etiqueta: Macetas
+      x: 796
+      y: 100
+      ancho: 362
+      alto: 229
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1824874807
+      lote: 8
+      posicion: 6
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. In the empty gap between the tray of seedlings and the clay pots, touching neither of them,
+        lies one simple pair of pruning shears, slightly open like a letter X, with two thick bright red handles
+        on the left and two short light steel blades on the right. Keep everything else exactly the same: same wooden
+        table, same white tray with small green seedlings, same four orange clay pots in two groups, same background,
+        same positions, same framing, same camera angle, same colors and same drawing style.'
+      original: invernadero-mesa-14.png
+      de: invernadero-encuadre
+      pegado: entera
+  tijeras-mesa:
+    archivo: salas/capa-tijeras-mesa.webp
+    tipo: capa
+    uso: Tijeras de podar sobre la mesa. Pasan al inventario (objeto «tijeras-podar»).
+    tamano:
+    - 330
+    - 120
+    sala: invernadero-mesa
+    posicion:
+      x: 505
+      y: 290
+      ancho: 275
+      alto: 100
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 492745745
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the shears with red handles and their shadow, leaving only the clean top of the wooden table.
+        Keep everything else exactly the same: same room, same objects, same positions, same camera angle, same
+        colors and same drawing style.'
+      original: tijeras-mesa-01.png
+      de: invernadero-mesa
+      pegado: solo la zona cambiada
+      zona:
+      - 630
+      - 355
+      - 280
+      - 95
+  tijeras-podar:
+    archivo: objetos/objeto-tijeras-podar.webp
+    tipo: objeto
+    uso: Inventario. Tijeras de podar. Las mismas que la capa «tijeras-mesa». Invernadero.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2138620713
+      lote: 4
+      posicion: 4
+      prompt: Anime style illustration of a single game inventory item. One pair of short thick pruning shears,
+        slightly open, with thick bright red handles and short wide light steel blades. It lies diagonally, fully
+        visible, and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize
+        at small size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient,
+        nothing else in the image, no text, no letters.
+      original: tijeras-podar-04.png
+  sobre-semillas:
+    archivo: objetos/objeto-sobre-semillas.webp
+    tipo: objeto
+    uso: Inventario. Sobre de semillas, sin texto. Invernadero.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2032775828
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick closed light green paper seed
+        packet with one large simple yellow sunflower drawn in the middle and one wide plain white band at the bottom.
+        It stands upright, seen from the front, fully visible, and fills most of the square frame. Clean dark outlines,
+        cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: sobre-semillas-03.png
+  plato-television:
+    archivo: salas/sala-plato-television.webp
+    tipo: sala
+    uso: Plató de televisión, sin nadie.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: mesa-presentador
+      etiqueta: Mesa del presentador
+      x: 50
+      y: 388
+      ancho: 288
+      alto: 175
+    - id: foco
+      etiqueta: Foco
+      x: 346
+      y: 171
+      ancho: 204
+      alto: 404
+    - id: pantallas
+      etiqueta: Pantalla
+      x: 554
+      y: 108
+      ancho: 300
+      alto: 200
+    - id: camara
+      etiqueta: Cámara
+      x: 862
+      y: 221
+      ancho: 142
+      alto: 196
+    - id: control
+      etiqueta: Mesa de control
+      x: 696
+      y: 421
+      ancho: 554
+      alto: 219
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 392355027
+      lote: 4
+      posicion: 1
+      prompt: 'Anime visual novel background illustration. An empty television news studio with plain blue walls,
+        evenly lit, wide view, seen straight on at eye level, with a flat back wall. In the center left of the empty
+        floor, standing alone with empty floor all around it, one big yellow studio spotlight on a thick metal tripod
+        stand. The spotlight is turned off, with a plain dark grey glass and no glow around it. On the left, far
+        from the spotlight, one curved white news presenter desk with a plain smooth front. In the center of the
+        back wall, one large blank dark screen. To the right of the screen, in front of the plain blue wall, one
+        large grey television camera on a thick stand. On the right, in front, one large light grey control desk
+        with a very wide long flat smooth top, like a plain table. On the desk there are only two things, one at
+        each end, with a wide empty stretch of smooth desk between them: at the left end, one black monitor turned
+        off; at the right end, one small panel with four large plain sliders. The rest of the floor is clear and
+        empty. Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize.
+        Clean dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: plato-television-05.png
+  foco:
+    archivo: salas/capa-foco.webp
+    tipo: capa
+    uso: Foco con trípode. Al apartarlo deja paso o descubre un objeto.
+    tamano:
+    - 330
+    - 558
+    sala: plato-television
+    posicion:
+      x: 315
+      y: 145
+      ancho: 275
+      alto: 465
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 349663243
+      lote: 8
+      posicion: 5
+      prompt: 'Remove the yellow spotlight, its tripod stand and its shadow, leaving only the clean blue floor,
+        the plain blue wall and the complete black screen behind it. Keep everything else exactly the same: exactly
+        the same blue tones and the same soft light on the wall and on the floor, same dark charcoal screen, same
+        white desk, same camera, same grey desk, same framing and same drawing style.'
+      original: foco-09.png
+      de: plato-television
+      pegado: solo la zona cambiada
+      zona:
+      - 405
+      - 200
+      - 275
+      - 505
+  plato-television-control:
+    archivo: salas/sala-plato-television-control.webp
+    tipo: sala
+    uso: Vista cercana del plató. Mesa de control con monitor para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: monitor
+      etiqueta: Monitor
+      x: 29
+      y: 67
+      ancho: 275
+      alto: 172
+    - id: claqueta
+      etiqueta: Claqueta
+      x: 562
+      y: 67
+      ancho: 225
+      alto: 218
+    - id: mezclador
+      etiqueta: Mezclador
+      x: 967
+      y: 188
+      ancho: 288
+      alto: 100
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1685550631
+      lote: 4
+      posicion: 3
+      prompt: 'Redraw this image with thin clean dark outlines, same line thickness as in the original image, and
+        sharp details. The monitor is a smooth plain black glass, turned off. On top of the desk, in the empty gap
+        between the monitor and the panel with white buttons, touching neither of them, stands one closed film clapperboard,
+        as tall as the monitor and right next to it in depth. Its bottom edge rests on the flat desk top, behind
+        the front edge of the desk, and its upper part is seen against the blue wall. The front of the desk stays
+        completely empty. The clapperboard has a plain blank white board without lines and one thick top bar with
+        wide diagonal black and white stripes. Keep everything else exactly the same: same light grey desk, same
+        black monitor on the left, same panel with eight white buttons on the right, same wall, same positions,
+        same framing, same camera angle, same colors and same drawing style.'
+      original: plato-television-control-07.png
+      de: plato-television-encuadre
+      pegado: entera
+  claqueta-control:
+    archivo: salas/capa-claqueta-control.webp
+    tipo: capa
+    uso: Claqueta sobre la mesa de control. Pasa al inventario (objeto «claqueta»).
+    tamano:
+    - 372
+    - 342
+    sala: plato-television-control
+    posicion:
+      x: 530
+      y: 20
+      ancho: 310
+      alto: 285
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 1081769013
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the white clapperboard with the striped bar and its shadow, leaving only the clean top of
+        the light grey desk, the plain blue wall and the complete grey tripod legs behind it. Keep everything else
+        exactly the same: same room, same objects, same positions, same camera angle, same colors and same drawing
+        style.'
+      original: claqueta-control-01.png
+      de: plato-television-control
+      pegado: solo la zona cambiada
+      zona:
+      - 660
+      - 50
+      - 320
+      - 295
+  claqueta:
+    archivo: objetos/objeto-claqueta.webp
+    tipo: objeto
+    uso: Inventario. Claqueta en blanco. La misma que la capa «claqueta-control». Plató.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 547217579
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One thick film clapperboard with a plain
+        blank white board without lines and one thick top bar, slightly open, with wide diagonal black and white
+        stripes. It stands upright, seen from the front, fully visible, and fills most of the square frame. Clean
+        dark outlines, cel shading, bold and easy to recognize at small size. Completely flat, uniform solid bright
+        magenta background (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: claqueta-07.png
+  tarjeta-memoria:
+    archivo: objetos/objeto-tarjeta-memoria.webp
+    tipo: objeto
+    uso: Inventario. Tarjeta de memoria de una cámara. Plató.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 881449876
+      lote: 4
+      posicion: 1
+      prompt: Anime style illustration of a single game inventory item. One thick bright blue camera memory card,
+        a rectangle with one cut corner, one large blank white label and a row of wide golden contacts along the
+        top edge. It lies diagonally, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: tarjeta-memoria-01.png
+  anden-estacion:
+    archivo: salas/sala-anden-estacion.webp
+    tipo: sala
+    uso: Andén cubierto de una estación de tren, cerrada al público.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: tren
+      etiqueta: Tren
+      x: 0
+      y: 154
+      ancho: 396
+      alto: 350
+    - id: equipajes
+      etiqueta: Carro de equipajes
+      x: 400
+      y: 358
+      ancho: 204
+      alto: 282
+    - id: panel
+      etiqueta: Panel de salidas
+      x: 600
+      y: 67
+      ancho: 296
+      alto: 183
+    - id: banco
+      etiqueta: Banco
+      x: 612
+      y: 429
+      ancho: 271
+      alto: 96
+    - id: consigna
+      etiqueta: Consigna
+      x: 912
+      y: 200
+      ancho: 321
+      alto: 325
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 457630760
+      lote: 4
+      posicion: 3
+      prompt: 'Anime visual novel background illustration. An empty covered train station platform with a clean
+        light grey floor, evenly lit, wide view, seen straight on at eye level, with a flat cream back wall. In
+        the center left of the empty platform floor, standing alone with empty floor all around it, one empty low
+        luggage trolley: one thick flat solid red platform close to the floor, on four small wheels, with one single
+        thick red push handle at its left end and nothing else on it. On the left, one long white and blue train
+        stopped on a railway track sunk below the edge of the platform. The track runs straight from the foreground
+        into one large dark arched tunnel opening in the back wall, and the far end of the train is already inside
+        the dark tunnel. The side of the train has a plain smooth body and one closed door. A wide yellow safety
+        line runs along the edge of the platform beside the train. In the center of the back wall, to the right
+        of the tunnel, high up, one large wide blank dark departures screen mounted flat directly on the wall, and
+        below it one long wooden bench. On the right, against the back wall, one large light grey luggage locker
+        cabinet seen exactly from the front, as one single flat rectangle, with six big identical square closed
+        doors in two columns and three rows, with plain smooth fronts. The rest of the floor is clear and empty.
+        Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize. Clean
+        dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: anden-estacion-11.png
+      ediciones:
+      - modelo: flux-2-klein-4b-fp8
+        flujo: editar-flux.json
+        semilla: 297097703
+        lote: 4
+        posicion: 4
+        prompt: 'The safety line painted along the edge of the platform is one continuous solid bright yellow stripe
+          with the same color all the way from the bottom left corner to the tunnel. Keep everything else exactly
+          the same: same room, same objects, same positions, same camera angle, same colors and same drawing style.'
+        original: anden-estacion-20.png
+        pegado: entera
+  carro-equipajes:
+    archivo: salas/capa-carro-equipajes.webp
+    tipo: capa
+    uso: Carro de equipajes. Al apartarlo deja paso o descubre un objeto.
+    tamano:
+    - 288
+    - 390
+    sala: anden-estacion
+    posicion:
+      x: 385
+      y: 345
+      ancho: 240
+      alto: 325
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 127129055
+      lote: 4
+      posicion: 2
+      prompt: 'Remove the red luggage trolley, its push handle, its wheels and its shadow, leaving only the clean
+        grey floor and the plain cream wall behind it. Keep everything else exactly the same: same room, same objects,
+        same positions, same camera angle, same colors and same drawing style.'
+      original: carro-equipajes-02.png
+      de: anden-estacion
+      pegado: solo la zona cambiada
+      zona:
+      - 475
+      - 425
+      - 270
+      - 360
+  anden-estacion-consigna:
+    archivo: salas/sala-anden-estacion-consigna.webp
+    tipo: sala
+    uso: Vista cercana del andén. Taquilla de consigna abierta, con su teclado para el reto.
+    tamano:
+    - 1536
+    - 864
+    zonas:
+    - id: maleta
+      etiqueta: Maleta
+      x: 175
+      y: 362
+      ancho: 196
+      alto: 267
+    - id: paraguas
+      etiqueta: Paraguas
+      x: 475
+      y: 183
+      ancho: 83
+      alto: 433
+    - id: pantalla
+      etiqueta: Pantalla
+      x: 854
+      y: 67
+      ancho: 308
+      alto: 246
+    - id: teclado
+      etiqueta: Teclado de la consigna
+      x: 875
+      y: 375
+      ancho: 292
+      alto: 265
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 2128331799
+      lote: 4
+      posicion: 4
+      prompt: 'Anime visual novel background illustration. Close-up front view of one large open light grey metal
+        luggage locker, seen straight on and filling the whole image. On the left two thirds of the image, the inside
+        of the locker, deep and evenly lit. Inside it, well separated from each other: on the left, one small closed
+        mustard yellow suitcase standing upright, with a thick handle and two brown straps; on the right, one closed
+        blue umbrella leaning against the side. On the right third of the image, one plain smooth light grey metal
+        panel with one blank dark screen and, below it, nine large plain blank white square buttons in three rows.
+        Empty scene, no people. Every object is clearly separated from the furniture and easy to recognize. Clean
+        dark outlines, cel shading, soft daylight, slightly muted colors. No text, no letters, no logos.'
+      original: anden-estacion-consigna-04.png
+  maleta-consigna:
+    archivo: salas/capa-maleta-consigna.webp
+    tipo: capa
+    uso: Maleta de la consigna. Pasa al inventario (objeto «maleta»).
+    tamano:
+    - 348
+    - 366
+    sala: anden-estacion-consigna
+    posicion:
+      x: 105
+      y: 340
+      ancho: 290
+      alto: 305
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: editar-flux.json
+      semilla: 830433361
+      lote: 4
+      posicion: 1
+      prompt: 'Remove the yellow suitcase with the brown strap, its wheels and its shadow, leaving only the empty
+        clean inside of the locker. Keep everything else exactly the same: same room, same objects, same positions,
+        same camera angle, same colors and same drawing style.'
+      original: maleta-consigna-01.png
+      de: anden-estacion-consigna
+      pegado: solo la zona cambiada
+      zona:
+      - 140
+      - 435
+      - 310
+      - 345
+  maleta:
+    archivo: objetos/objeto-maleta.webp
+    tipo: objeto
+    uso: Inventario. Maleta pequeña. La misma que la capa «maleta-consigna». Estación.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1980161967
+      lote: 4
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One small thick closed mustard yellow suitcase,
+        taller than it is wide, with dark brown rounded corners, one single wide brown leather strap running vertically
+        from top to bottom in the middle, one thick brown handle on top and two small wheels at the bottom. It stands
+        upright, seen from the front, fully visible, and fills most of the square frame. Clean dark outlines, cel
+        shading, bold and easy to recognize at small size. Completely flat, uniform solid bright magenta background
+        (#ff00ff), no shadow, no gradient, nothing else in the image, no text, no letters.
+      original: maleta-11.png
+  gorra-estacion:
+    archivo: objetos/objeto-gorra-estacion.webp
+    tipo: objeto
+    uso: Inventario. Gorra de jefe de estación, sin insignia. Estación.
+    tamano:
+    - 512
+    - 512
+    procedencia:
+      modelo: flux-2-klein-4b-fp8
+      flujo: crear-flux.json
+      semilla: 1266008211
+      lote: 8
+      posicion: 3
+      prompt: Anime style illustration of a single game inventory item. One big thick bright red station master
+        cap with a wide flat round top, one wide golden band around it and one short shiny black visor at the front.
+        The front of the band is plain and smooth. It is seen from the front and slightly from above, fully visible,
+        and fills most of the square frame. Clean dark outlines, cel shading, bold and easy to recognize at small
+        size. Completely flat, uniform solid bright magenta background (#ff00ff), no shadow, no gradient, nothing
+        else in the image, no text, no letters.
+      original: gorra-estacion-03.png

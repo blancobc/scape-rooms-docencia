@@ -1,0 +1,431 @@
+# Juego de muestra: dos salas, cinco retos y los cinco tipos comunes.
+# Las fuentes, las autoras y los datos del borrador son inventados.
+
+juego:
+  id: muestra-citar-fuentes
+  titulo: La última cita
+  subtitulo: Escape room sobre citar fuentes
+  tema: la citación de fuentes en un trabajo universitario
+  uso: adquisicion
+  creditos:
+    - Las obras y las personas citadas son inventadas.
+
+ajustes:
+  reloj:
+    limite_min: 15
+    rotulo: CIERRE EN
+    aviso_agotado: 14:00 · El edificio ha cerrado. Termina el trabajo en la prórroga.
+  coste_pista_s: [30, 60, 90]
+  penalizacion_codigo_s: 30
+  texto_pistas: Preguntar al conserje
+
+conceptos:
+  c01:
+    nombre: Qué hay que citar
+    tarea: Decidir qué frases de un trabajo necesitan citar una fuente.
+  c02:
+    nombre: Datos de la cita
+    tarea: Encontrar en un libro los datos que hacen falta para citarlo.
+  c03:
+    nombre: Copiar y contar con otras palabras
+    tarea: Citar una frase copiada y una idea contada con otras palabras.
+  c04:
+    nombre: Orden de la lista de referencias
+    tarea: Ordenar la lista de referencias de un trabajo.
+  c05:
+    nombre: Citas y lista de referencias
+    tarea: Comprobar que las citas del texto y la lista de referencias coinciden.
+
+personajes:
+  alumna: {nombre: Alumna, color: "#ffcd9a", expresiones: [neutra, contenta, preocupada]}
+  conserje: {nombre: Conserje, expresiones: [neutro, contento]}
+
+inicio: biblioteca
+
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas:
+      carrito-libros: {hasta: {objetos: [carpeta]}}
+    zonas:
+      carrito:
+        texto: Apartas el carrito de las devoluciones. Detrás, en el suelo, está la carpeta con el borrador.
+        da: carpeta
+        despues: Aquí estaba la carpeta. No queda nada más.
+      estanteria:
+        va_a: estanteria
+      mesa:
+        texto: La mesa de lectura está recogida. Alguien ha dejado la lámpara encendida.
+      corcho:
+        texto: En el tablón no queda ningún aviso. Solo las marcas de las chinchetas.
+      fichero:
+        cerradura: cajon
+  estanteria:
+    nombre: Estantería
+    imagen: biblioteca-estanteria
+    vista_de: biblioteca
+    salida: {a: biblioteca, etiqueta: Volver a la biblioteca}
+    capas:
+      libro-estanteria: {hasta: {objetos: [libro]}}
+    zonas:
+      libros:
+        texto: Enciclopedias. Nadie las ha movido en años.
+      libros-balda:
+        texto: Dos libros sobre otro tema. Ninguno tiene marcador.
+      libro-rojo:
+        texto: "Un libro rojo con un marcador: «Dormir para aprender». Es el que usó el grupo para el trabajo."
+        da: libro
+        despues: En el hueco del libro rojo solo queda polvo.
+  ordenadores:
+    nombre: Sala de ordenadores
+    imagen: laboratorio-informatica
+    salida: {a: biblioteca, etiqueta: Volver a la biblioteca}
+    capas:
+      mochila:
+    zonas:
+      ordenadores:
+        texto: En uno de los ordenadores está abierto el trabajo, con las dos frases a medias.
+        reto: frases-con-cita
+        variantes:
+          - si: {retos: [frases-con-cita]}
+            texto: Las dos frases ya tienen su cita y el trabajo está guardado.
+            reto: null
+      pizarra:
+        texto: Alguien ha pegado en la pizarra las fichas de las referencias, en cualquier orden.
+        reto: lista-ordenada
+        variantes:
+          - si: {retos: [lista-ordenada]}
+            texto: Las fichas ya están en orden.
+            reto: null
+      taquilla:
+        cerradura: taquilla
+      mochila:
+        texto: La mochila de tu compañera. Asoman cuatro bolígrafos y ningún cuaderno.
+      puesto:
+        va_a: puesto
+  puesto:
+    nombre: Ordenador de entregas
+    imagen: laboratorio-informatica-puesto
+    vista_de: ordenadores
+    salida: {a: ordenadores, etiqueta: Volver a la sala}
+    capas:
+      usb-puesto: {desde: {cerraduras: [memoria]}}
+    zonas:
+      teclado:
+        texto: El teclado funciona. A la tecla de las comillas se le ha borrado el dibujo.
+      usb:
+        etiqueta: Sitio para la memoria USB
+        cerradura: memoria
+      pantalla:
+        etiqueta: Pantalla
+        texto: "En la pantalla pone: «Conecta la memoria con la versión final»."
+        variantes:
+          - si: {cerraduras: [memoria]}
+            texto: La versión final está abierta. Solo queda revisarla.
+            reto: revision-final
+
+objetos:
+  carpeta:
+    nombre: Borrador del trabajo
+    descripcion: El borrador, con las frases numeradas. En la portada pone «Faltan citas».
+    reto: frases-sin-cita
+  libro:
+    nombre: Dormir para aprender
+    descripcion: El libro que usó el grupo. La página de créditos está marcada.
+    reto: datos-del-libro
+  llave-pequena:
+    nombre: Llave pequeña
+    descripcion: Estaba detrás de una ficha, pegada con un imán. Es demasiado pequeña para una puerta.
+  memoria-usb:
+    nombre: Memoria USB
+    descripcion: "Lleva una etiqueta: «Versión final. Esta sí»."
+
+cerraduras:
+  cajon:
+    tipo: codigo
+    nombre: ¿Qué cajón abres?
+    texto: "El fichero tiene cientos de cajones numerados. En la carpeta hay una nota: «Cajón: citas que faltan y las dos últimas cifras del año»."
+    codigo_de: [frases-sin-cita, datos-del-libro]
+    lleva_a: ordenadores
+    texto_abre: El cajón 221 se abre. Dentro está la tarjeta de la sala de ordenadores. Sales al pasillo, la pasas por el lector y entras.
+  taquilla:
+    tipo: llave
+    nombre: Taquilla
+    objeto: llave-pequena
+    da: [memoria-usb]
+    texto_cerrada: La taquilla del grupo está cerrada. Hace falta una llave pequeña.
+    texto_abre: La llave gira. Dentro hay una memoria USB.
+    texto_abierta: La taquilla está abierta y vacía.
+  memoria:
+    tipo: colocar
+    nombre: Ordenador de entregas
+    objeto: memoria-usb
+    exige: [frases-con-cita]
+    texto_cerrada: Aquí se conecta la memoria con la versión final. Todavía no la tienes.
+    texto_pendiente: Antes de abrir la versión final hay que terminar las dos frases que están a medias en el otro ordenador.
+    texto_abre: Copias los archivos y dejas la memoria junto al teclado. En la pantalla aparece la versión final.
+    texto_abierta: Los archivos ya están copiados.
+
+retos:
+  frases-sin-cita:
+    concepto: c01
+    titulo: Frases sin dueño
+    sala: biblioteca
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: "Borrador · Dormir y estudiar"
+      texto: |
+        1. Dormir poco empeora la memoria (Mora, 2019).
+
+        2. «El sueño no es una pausa del estudio: es parte de él».
+
+        3. Un trabajo reciente concluye que una siesta corta mejora la atención.
+
+        4. En nuestra encuesta, 12 de 30 estudiantes duermen menos de seis horas.
+
+        5. El día tiene 24 horas.
+
+        6. Este trabajo explica cómo influye el sueño en el estudio.
+    pasos:
+      - tipo: tabla
+        pregunta: La frase 1 ya tiene su cita. ¿Necesitan citar una fuente las demás?
+        filas:
+          - 2. «El sueño no es una pausa…»
+          - 3. Un trabajo reciente concluye…
+          - 4. En nuestra encuesta…
+          - 5. El día tiene 24 horas.
+          - 6. Este trabajo explica…
+        opciones: [Sí, No]
+        correctas:
+          - {f1: Sí, f2: Sí, f3: No, f4: No, f5: No}
+        errores:
+          f1=No: literal_sin_cita
+          f2=No: parafrasis_sin_cita
+          f3=Sí: dato_propio
+          f4=Sí: conocimiento_general
+        explicaciones:
+          literal_sin_cita: "La frase 2 va entre comillas: son palabras de otra persona. Las comillas indican que se copia, pero no de quién."
+          parafrasis_sin_cita: La frase 3 cuenta con otras palabras la conclusión de otro trabajo. La idea sigue siendo ajena.
+          dato_propio: La encuesta de la frase 4 la hizo el propio grupo. Hay que explicar cómo se hizo, pero no citar a nadie.
+          conocimiento_general: La frase 5 es algo que cualquiera sabe y nadie discute. No hace falta una fuente.
+          otro: Pregúntate de quién es lo que dice cada frase. Si es del propio grupo, no hay nadie a quien citar.
+        conclusion: Se cita lo que viene de otras personas, tanto si se copia como si se cuenta con otras palabras.
+      - tipo: escribir
+        pregunta: ¿A cuántas frases del borrador les falta la cita?
+        campos:
+          - {etiqueta: Frases, formato: numero, longitud: 3}
+        correctas: [2]
+        errores:
+          1: solo_literal
+          3: cuenta_la_citada
+        explicaciones:
+          solo_literal: Además de la frase copiada, hay otra que cuenta una idea ajena.
+          cuenta_la_citada: "Tres frases necesitan fuente, pero una ya la tiene: mira el final de la frase 1."
+        conclusion: Faltan dos citas, las de las frases 2 y 3.
+    pistas:
+      - El borrador está en una carpeta, detrás del carrito de libros.
+      - Se cita lo que viene de otras personas, aunque se cuente con otras palabras. Lo propio y lo que todo el mundo sabe no se cita.
+      - Las frases 2 y 3 son ideas ajenas y no dicen de quién. La 4 y la 6 son del grupo y la 5 la sabe cualquiera.
+    solucion: La frase 2 es una copia literal y la 3 resume la conclusión de otro trabajo. Las dos necesitan fuente y no la tienen. La 1 ya la tiene, la 4 es un dato propio, la 5 es conocimiento general y la 6 presenta el propio trabajo.
+    recompensa: {digito: 2, descripcion: citas que faltan}
+
+  datos-del-libro:
+    concepto: c02
+    titulo: La página de créditos
+    sala: estanteria
+    material:
+      tipo: tabla
+      soporte: ficha-blanca
+      titulo: Página de créditos
+      filas:
+        - [Dato, Valor]
+        - [Título, Dormir para aprender]
+        - [Autora, Nuria Vega Salas]
+        - [Traducción, Pablo Ortiz Lara]
+        - [Primera edición, "2018"]
+        - ["Segunda edición, revisada (esta)", "2021"]
+      texto: "En el marcador: «Consultado en 2026»."
+    pasos:
+      - tipo: escribir
+        pregunta: El grupo ha usado este ejemplar. ¿Qué apellido y qué año van en la cita?
+        campos:
+          - {id: apellido, etiqueta: Apellido}
+          - {id: anio, etiqueta: Año, formato: numero, longitud: 4}
+        correctas:
+          - {apellido: Vega, anio: 2021}
+          - {apellido: Vega Salas, anio: 2021}
+        errores:
+          apellido=Ortiz: cita_al_traductor
+          apellido=Ortiz Lara: cita_al_traductor
+          apellido=Nuria: nombre_por_apellido
+          anio=2018: primera_edicion
+          anio=2026: anio_de_consulta
+        explicaciones:
+          cita_al_traductor: Pablo Ortiz tradujo el libro. La cita lleva a quien lo escribió.
+          nombre_por_apellido: Nuria es el nombre. En la cita va el apellido.
+          primera_edicion: En 2018 salió la primera edición, pero el grupo ha usado la segunda, que está revisada.
+          anio_de_consulta: 2026 es cuando se consultó el libro, no cuando se publicó.
+        conclusion: La cita lleva a la autora, Vega, y el año de la edición consultada, 2021.
+    pistas:
+      - Busca en la estantería el libro con marcador.
+      - La cita identifica a quien escribió la obra y el año de la edición que has usado.
+      - La autora es Nuria Vega Salas y este ejemplar es de la segunda edición.
+    solucion: Se cita a la autora por su apellido, no a quien tradujo. El año es el de la edición consultada, porque una edición revisada puede decir cosas distintas.
+    recompensa: {digitos: [2, 1], descripcion: últimas cifras del año}
+
+  frases-con-cita:
+    concepto: c03
+    titulo: Con sus palabras o con las tuyas
+    sala: ordenadores
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: Notas para citar
+      tamano_texto: 18
+      texto: |
+        LIBRO
+        Dormir para aprender (Vega, 2021), página 47: «El sueño no es una pausa del estudio: es parte de él».
+
+        ARTÍCULO
+        Ríos (2020) hizo un experimento. Quienes durmieron una siesta de veinte minutos cometieron menos errores de atención.
+
+        NORMAS DE LA PROFESORA
+        Frase copiada: palabras exactas entre comillas, con apellido, año y página.
+
+        Idea contada con otras palabras: sin comillas, con apellido y año.
+    pasos:
+      - tipo: completar
+        pregunta: Completa las dos frases según las normas.
+        plantilla: |
+          Vega {datos} lo resume así: {frase}.
+
+          Una siesta corta mejora la atención {fuente}.
+        piezas:
+          datos: ["(2021)", "(2021, p. 47)", "(p. 47)"]
+          frase:
+            - "El sueño no es una pausa del estudio: es parte de él"
+            - «El sueño es una parte del estudio»
+            - "«El sueño no es una pausa del estudio: es parte de él»"
+          fuente: ["", "(2020)", "(Ríos, 2020)"]
+        correctas:
+          - datos: (2021, p. 47)
+            frase: "«El sueño no es una pausa del estudio: es parte de él»"
+            fuente: (Ríos, 2020)
+        errores:
+          "frase=El sueño no es una pausa del estudio: es parte de él": copia_sin_comillas
+          frase=«El sueño es una parte del estudio»: comillas_sin_copia
+          datos=(2021): falta_la_pagina
+          datos=(p. 47): falta_el_anio
+          fuente=: idea_sin_cita
+        explicaciones:
+          copia_sin_comillas: Son las palabras exactas de Vega. Sin comillas, parece que la frase la ha escrito el grupo.
+          comillas_sin_copia: Las comillas prometen las palabras exactas, y Vega no escribió eso.
+          falta_la_pagina: En una frase copiada, la página permite encontrarla en el libro. Mira las normas.
+          falta_el_anio: La página no basta. Sin el año no se sabe de qué obra es.
+          idea_sin_cita: Está contada con otras palabras, pero la conclusión es del experimento de otra persona. También se cita.
+          otro: Compara cada hueco con las normas y comprueba que no falta ningún dato.
+        conclusion: Lo copiado va entre comillas y con la página. Lo contado con otras palabras no lleva comillas, pero sí la cita.
+    pistas:
+      - El trabajo está abierto en uno de los ordenadores de la izquierda.
+      - Las comillas indican que las palabras son exactas. La cita dice de quién es la idea, aunque se cuente de otra forma.
+      - En la primera van el año con la página y la frase exacta entre comillas. En la segunda, el apellido y el año.
+    solucion: La primera frase copia las palabras de Vega, así que lleva comillas, año y página. La segunda cuenta con otras palabras el resultado de Ríos y solo necesita apellido y año.
+    recompensa: {informacion: "Las dos frases del borrador ya tienen su cita: Vega (2021, p. 47) y Ríos (2020)."}
+
+  lista-ordenada:
+    concepto: c04
+    titulo: Cada ficha en su sitio
+    sala: ordenadores
+    material:
+      tipo: texto
+      titulo: En la pizarra
+      texto: |
+        LISTA DE REFERENCIAS
+
+        Orden alfabético por apellido.
+
+        Si hay varias obras de la misma persona, primero la más antigua.
+    pasos:
+      - tipo: ordenar
+        pregunta: Ordena las referencias según las normas de la pizarra.
+        elementos:
+          mora-2021: Mora, L. (2021). Estudiar de noche.
+          vega: Vega, N. (2021). Dormir para aprender.
+          mora-2019: Mora, L. (2019). Memoria y descanso.
+          ibanez: Ibáñez, C. (2022). El reloj del cuerpo.
+        correctas:
+          - [ibanez, mora-2019, mora-2021, vega]
+        errores:
+          mora-2021=2, mora-2019=3: anios_al_reves
+          vega=1, ibanez=2, mora-2021=3: por_titulo
+          mora-2019=1, ibanez=4: por_anio
+        explicaciones:
+          anios_al_reves: Los apellidos están bien. Fíjate en las dos obras de Mora y en lo que dice la pizarra sobre el año.
+          por_titulo: Has seguido el orden alfabético de los títulos. En esta lista manda el apellido.
+          por_anio: Has empezado por la obra más antigua. El año solo se mira cuando se repite el apellido.
+          otro: Ordena primero los apellidos. Mira el año solo si el apellido se repite.
+        conclusion: Primero el apellido y, si se repite, el año. Otras normas ordenan de otra manera, así que consulta siempre la que te pidan.
+    pistas:
+      - Las referencias están en unas fichas pegadas en la pizarra.
+      - El año solo sirve para desempatar entre obras de la misma persona.
+      - "Los apellidos, en orden: Ibáñez, Mora, Mora y Vega. De las dos de Mora, primero la de 2019."
+    solucion: Por apellido, Ibáñez va antes que Mora y Mora antes que Vega. Las dos obras de Mora se ordenan por año, primero la de 2019.
+    recompensa:
+      objeto: llave-pequena
+      texto: Al mover la última ficha aparece una llave, pegada con un imán.
+
+  revision-final:
+    concepto: c05
+    titulo: Ni una más ni una menos
+    sala: puesto
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: Versión final
+      tamano_texto: 17
+      texto: |
+        Dormir poco empeora la memoria (Mora, 2019).
+        Vega (2021, p. 47) lo resume así: «El sueño no es una pausa del estudio: es parte de él».
+        Una siesta corta mejora la atención (Ríos, 2020).
+        Estudiar de noche cansa más (Mora, 2021).
+        En nuestra encuesta, 12 de 30 estudiantes duermen menos de seis horas.
+        REFERENCIAS
+        Ibáñez, C. (2022). El reloj del cuerpo.
+        Mora, L. (2019). Memoria y descanso.
+        Mora, L. (2021). Estudiar de noche.
+        Vega, N. (2021). Dormir para aprender.
+    pasos:
+      - tipo: senalar
+        pregunta: Una frase cita una obra que no está en la lista de referencias. ¿Cuál es?
+        pulsables: [1, 2, 3, 4, 5, 7, 8, 9, 10]
+        correctas: [3]
+        errores:
+          1: obra_en_la_lista
+          4: obra_en_la_lista
+          2: cita_con_pagina
+          5: dato_propio
+        explicaciones:
+          obra_en_la_lista: En la lista hay dos obras de Mora, una de 2019 y otra de 2021. Las dos citas tienen su referencia.
+          cita_con_pagina: La obra de Vega está en la lista. La página se pone en la cita, no en la referencia.
+          dato_propio: Esa frase no cita ninguna obra. El dato es de la encuesta del grupo.
+          otro: Esa línea es de la lista. Busca entre las frases del texto la cita que no tiene pareja.
+        conclusion: La frase de la siesta cita a Ríos (2020), y esa obra no está en la lista. Hay que añadirla.
+      - tipo: escribir
+        pregunta: En la lista también sobra una obra, porque nadie la cita. ¿De quién es? Escribe el apellido.
+        campos:
+          - {etiqueta: Apellido}
+        correctas: [Ibáñez]
+        errores:
+          Mora: obra_citada
+          Vega: obra_citada
+          Ríos: falta_en_la_lista
+        explicaciones:
+          obra_citada: Esa persona sí está citada en el texto. Comprueba las referencias una a una.
+          falta_en_la_lista: La obra de Ríos es la que falta. Ahora busca la que está en la lista y no se cita.
+        conclusion: "Sobra la obra de Ibáñez: está en la lista y no se cita en el texto."
+    pistas:
+      - La versión final se abre en el ordenador de entregas. Hacen falta la memoria USB y haber terminado las dos frases.
+      - Cada obra citada en el texto tiene que estar en la lista, y cada obra de la lista tiene que estar citada en el texto.
+      - En el texto se cita a Mora dos veces, a Vega y a Ríos. En la lista están Ibáñez, Mora dos veces y Vega.
+    solucion: Ríos se cita en el texto y no aparece en la lista, así que falta. Ibáñez aparece en la lista y no se cita, así que sobra.

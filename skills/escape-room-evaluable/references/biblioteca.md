@@ -2,7 +2,7 @@
 
 Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-biblioteca`, que no hace falta para usarlas.
 
-**Estado (22/12/2026):** la biblioteca tiene 101 imágenes de las fases 1 y 2: 20 salas y vistas, 18 capas, 32 objetos, 7 primeros planos y 6 personajes con 4 expresiones cada uno. El resto de esta skill está sin escribir; cuando se diseñe, este documento será su referencia para las imágenes.
+**Estado (22/12/2026):** la biblioteca tiene 101 imágenes de las fases 1 y 2: 20 salas y vistas, 18 capas, 32 objetos, 7 primeros planos y 6 personajes con 4 expresiones cada uno. Qué salas hay y para qué sirven, en [diseño](diseno.md) §4; cómo se ponen en un juego, en [Ren'Py](renpy.md) §1.
 
 ## Archivos
 
@@ -26,15 +26,15 @@ assets:
     uso: Cafetería de la facultad.
     tamano: [1536, 864]
     zonas:
-      - {id: maquina, etiqueta: Máquina de devolución, x: 905, y: 145, ancho: 205, alto: 495}
+      - {id: maquina, etiqueta: Máquina de devolución, x: 785, y: 160, ancho: 222, alto: 470}
     procedencia: {modelo: …, semilla: …, lote: …, posicion: …, prompt: …}
   papelera:
     archivo: salas/capa-papelera.webp
     tipo: capa
     uso: Papelera del centro.
-    tamano: [114, 162]
+    tamano: [258, 354]
     sala: cafeteria
-    posicion: {x: 790, y: 555, ancho: 95, alto: 135}
+    posicion: {x: 520, y: 425, ancho: 215, alto: 295}
     procedencia: {…}
 ```
 

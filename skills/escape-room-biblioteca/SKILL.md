@@ -8,7 +8,7 @@ description: Producir y ampliar la biblioteca de imágenes de los escape rooms d
 Produce las imágenes que usan los juegos docentes de tipo escape room. Se reparte el trabajo con otra skill:
 
 - **`escape-room-biblioteca` (esta):** estilo, peticiones, ComfyUI y scripts. Solo la necesita quien amplía la biblioteca.
-- **`escape-room-evaluable`:** **contiene las imágenes finales**, en `assets/biblioteca/`, y será la que cree los juegos (pendiente de diseñar). No depende de esta.
+- **`escape-room-evaluable`:** **contiene las imágenes finales**, en `assets/biblioteca/`, y crea los juegos. No depende de esta.
 
 Las dos carpetas deben estar juntas en `skills/`, porque los scripts escriben en la otra. Si la biblioteca está en otro sitio, indícalo con la variable `BIBLIOTECA_ESCAPE`.
 

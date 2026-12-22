@@ -61,13 +61,13 @@ assets:
     uso: Recorte ampliado de la mesa de clasificación. Se hace con elegir.py --recortar.
     contenido: Crop of the archaeology laboratory.   # no se genera
 
-  # Zonas previstas: bandeja (Fragmentos de cerámica), hacha (Hacha pulimentada), lampara (Lupa con luz).
+  # Zonas previstas: bandeja (Fragmentos de cerámica), hacha (Hacha pulimentada), lampara (Lámpara).
   - id: laboratorio-arqueologia-mesa
     tipo: sala
     zonas:
       - {id: bandeja, etiqueta: Fragmentos de cerámica, x: 204, y: 504, ancho: 338, alto: 136}
       - {id: hacha, etiqueta: Hacha pulimentada, x: 546, y: 567, ancho: 246, alto: 117}
-      - {id: lampara, etiqueta: Lupa con luz, x: 558, y: 67, ancho: 617, alto: 429}
+      - {id: lampara, etiqueta: Lámpara, x: 558, y: 67, ancho: 617, alto: 429}
     de: laboratorio-arqueologia-encuadre
     lote: 4
     uso: Vista cercana del laboratorio de arqueología. Mesa con cerámica y una pieza de piedra.

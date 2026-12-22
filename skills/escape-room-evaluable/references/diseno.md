@@ -72,6 +72,7 @@ Elige las salas al proponer la historia, porque limitan lo que se puede contar. 
 - **No inventes objetos que no están en la imagen.** Un detalle pequeño de algo que sí está, como un puerto USB en el atril, se puede contar en el texto.
 - **`cafeteria` solo sirve para historias sobre su máquina de devolución de vasos:** sus tres vistas cercanas son de ella.
 - **`laboratorio-arqueologia` y `museo` están pendientes de que los revise un docente de Prehistoria.** Si el juego es de esa materia, avisa al docente y que mire las piezas antes de usarlas.
+- **El mazo de `sala-juicio` es propio de los tribunales anglosajones.** Si el juego es de Derecho, avisa al docente antes de usarlo.
 - **Una zona de una capa quitada se queda vacía:** adapta su texto con `despues` o con una variante.
 - **Personajes** ([lámina](laminas/personajes.jpg)), cada uno con cara neutra, contenta, preocupada y pensativa. El nombre y el carácter son libres, pero tienen que cuadrar con el aspecto:
   - `encargada`: mujer de mediana edad, con gafas y delantal verde;

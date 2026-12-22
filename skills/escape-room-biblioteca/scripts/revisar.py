@@ -1,11 +1,13 @@
 """Hojas para revisar de un vistazo. Se guardan en la carpeta de trabajo, fuera del repositorio.
+Las láminas, en cambio, son para quien diseña un juego y se guardan en escape-room-evaluable.
 
     python revisar.py candidatos lista.yaml [--solo ID ...]     candidatos numerados
     python revisar.py zonas lista.yaml cafeteria                zonas sobre la sala
     python revisar.py montaje lista.yaml cafeteria [--personaje encargada-neutra] [--objetos llave nota]
     python revisar.py biblioteca lista.yaml                     todo lo terminado
+    python revisar.py laminas [--destino carpeta]               láminas de salas, personajes y ropa
 
-«zonas», «montaje» y «biblioteca» usan los archivos finales: antes hay que ejecutar preparar.py.
+«zonas», «montaje», «biblioteca» y «laminas» usan los archivos finales: antes hay que ejecutar preparar.py.
 """
 import argparse
 import os
@@ -16,6 +18,10 @@ from comun import BIBLIOTECA, Lista, cargar_catalogo, salir
 from imagen import abrir, encuadrar, recortar_fondo
 
 FONDO, TARJETA, CLARO, CREMA, RESALTE = "#071e22", "#103c3b", "#a6ead5", "#fff6e5", "#ffcd9a"
+ROJO, PAPEL = "#e00000", "#e7edef"
+
+# Vistas de la fase 1 que no llevan delante el nombre de su sala.
+VISTAS_SUELTAS = {"maquina-cerrada": "cafeteria", "maquina-abierta": "cafeteria", "panel-tecnico": "cafeteria"}
 
 
 def letra(n):
@@ -145,16 +151,88 @@ def montaje(lista, biblioteca, cat, ident, personaje, objetos):
     guardar(lista, img.convert("RGB"), f"montaje-{ident}.png")
 
 
+def etiqueta(d, x, y, texto, tam, fondo):
+    caja = d.textbbox((x, y), texto, font=letra(tam))
+    d.rectangle((caja[0] - 4, caja[1] - 3, caja[2] + 4, caja[3] + 3), fill=fondo)
+    d.text((x, y), texto, fill="white", font=letra(tam))
+
+
+def lamina_salas(biblioteca, cat, idents):
+    """Dos columnas: la sala y su vista cercana, con las capas puestas y el nombre de cada zona."""
+    an, al = 800, 450
+    hoja = Image.new("RGB", (2 * an, -(-len(idents) // 2) * al), PAPEL)
+    for i, ident in enumerate(idents):
+        img = sala_montada(biblioteca, cat, ident).convert("RGB").resize((an, al), Image.LANCZOS)
+        d = ImageDraw.Draw(img)
+        zonas_sala = [([round(v * an / 1280) for v in (z["x"], z["y"], z["x"] + z["ancho"], z["y"] + z["alto"])], z["id"])
+                      for z in cat[ident].get("zonas") or []]
+        for c, _ in zonas_sala:
+            d.rectangle(c, outline=ROJO, width=2)
+        for c, nombre in zonas_sala:  # después de los marcos, para que ninguno cruce un nombre
+            etiqueta(d, c[0] + 6, c[1] + 5, nombre, 15, ROJO)
+        etiqueta(d, 8, al - 24, ident, 16, TARJETA)
+        hoja.paste(img, (i % 2 * an, i // 2 * al))
+    return hoja
+
+
+def lamina_personajes(biblioteca, cat, idents, columnas):
+    an, al, pie = 400, 450, 44
+    hoja = Image.new("RGB", (columnas * an, -(-len(idents) // columnas) * (al + pie)), PAPEL)
+    d = ImageDraw.Draw(hoja)
+    for i, ident in enumerate(idents):
+        img = ajustar(abrir_final(biblioteca, cat[ident]), an, al - 14)
+        x, y = i % columnas * an, i // columnas * (al + pie)
+        hoja.paste(img, (x + (an - img.width) // 2, y + al - img.height), img)
+        d.text((x + 16, y + al + 8), ident.rsplit("-", 1)[0], fill=TARJETA, font=letra(24))
+    return hoja
+
+
+def laminas(biblioteca, cat, destino):
+    salas = [i for i, f in cat.items() if f["tipo"] == "sala"]
+    kits = {}
+    for i in salas:
+        de = VISTAS_SUELTAS.get(i) or max((s for s in salas if i.startswith(s + "-")), key=len, default=i)
+        kits.setdefault(de, []).append(i)
+    paginas = [[]]
+    for vistas in kits.values():  # un kit no se parte entre dos láminas
+        if len(paginas[-1]) + len(vistas) > 6 and paginas[-1]:
+            paginas.append([])
+        paginas[-1] += vistas
+    neutras = [i for i, f in cat.items() if f["tipo"] == "personaje" and i.rsplit("-", 1)[1] in ("neutra", "neutro")]
+    hojas = {f"salas-{n}": lamina_salas(biblioteca, cat, p) for n, p in enumerate(paginas, 1)}
+    hojas["personajes"] = lamina_personajes(biblioteca, cat, [i for i in neutras if i.count("-") == 1], 3)
+    con_ropa = [i for i in neutras if i.count("-") > 1]
+    if con_ropa:
+        hojas["ropa"] = lamina_personajes(biblioteca, cat, con_ropa, 4)
+    os.makedirs(destino, exist_ok=True)
+    for nombre, hoja in hojas.items():
+        ruta = os.path.join(destino, nombre + ".jpg")
+        hoja.save(ruta, quality=85, optimize=True)
+        print(ruta)
+    for n, p in enumerate(paginas, 1):
+        print(f"salas-{n}: " + ", ".join(i for i in p if i in kits))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("modo", choices=["candidatos", "zonas", "montaje", "biblioteca"])
-    p.add_argument("lista")
+    p.add_argument("modo", choices=["candidatos", "zonas", "montaje", "biblioteca", "laminas"])
+    p.add_argument("lista", nargs="?")
     p.add_argument("sala", nargs="?")
     p.add_argument("--solo", nargs="+", metavar="ID")
     p.add_argument("--personaje")
     p.add_argument("--objetos", nargs="+")
     p.add_argument("--biblioteca", default=BIBLIOTECA)
+    p.add_argument("--destino", help="con laminas: otra carpeta, para probar")
     a = p.parse_args()
+    if a.modo == "laminas":
+        cat = cargar_catalogo(a.biblioteca)["assets"]
+        if not cat:
+            salir("la biblioteca está vacía")
+        # La biblioteca está en <skill>/assets/biblioteca y las láminas, en <skill>/references/laminas.
+        skill = os.path.dirname(os.path.dirname(os.path.abspath(a.biblioteca)))
+        return laminas(a.biblioteca, cat, os.path.expanduser(a.destino) if a.destino else os.path.join(skill, "references", "laminas"))
+    if not a.lista:
+        salir("indica la lista de producción")
     lista = Lista(a.lista)
     if a.modo == "candidatos":
         return candidatos(lista, a.solo)

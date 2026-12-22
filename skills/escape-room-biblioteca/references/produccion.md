@@ -43,6 +43,7 @@ $PY validar.py                             # 5. sin errores
 4. **Personaje.** Valida primero la cara neutra: relajada, sin sudor ni manchas. Después, las expresiones, siempre a partir de ella.
 5. **Objetos y primeros planos.**
 6. **Montaje.** `revisar.py montaje $L cafeteria --personaje encargada-neutra --objetos llave ticket vasos nota`.
+7. **Láminas.** `revisar.py laminas` las vuelve a crear desde la biblioteca. Hazlo al cerrar la fase o si cambia una sala, sus zonas o un personaje. Después, actualiza en `diseno.md` §4 qué salas hay en cada una: la orden las escribe al terminar.
 
 ## Si algo sale mal
 

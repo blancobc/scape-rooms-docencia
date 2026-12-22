@@ -127,7 +127,7 @@ Explica al docente los avisos que decidas dejar. Pasa el lint y las partidas aut
 | [references/evaluacion.md](references/evaluacion.md) | Encuestas, CSV y lectura de resultados |
 | [references/renpy.md](references/renpy.md) | `juego.yaml`, `guion.rpy`, comprobación, pruebas y publicación |
 | [references/biblioteca.md](references/biblioteca.md) | Cómo está organizada la biblioteca de imágenes |
-| `references/laminas/` | Nueve salas con sus zonas, y los seis personajes. Faltan las 14 salas y las ropas de la fase 3 |
+| `references/laminas/` | Las 23 salas con sus zonas, los seis personajes y las siete ropas |
 | `assets/biblioteca/` | 213 imágenes: 23 salas con sus zonas pulsables, objetos y personajes |
 | `assets/ejemplo/` | *La última cita*, juego completo sobre citar fuentes: 5 conceptos, los cinco tipos y las tres cerraduras |
 | `assets/extensiones/` | Tipos de reto de una sola disciplina: `diagrama-estados` (UML) |

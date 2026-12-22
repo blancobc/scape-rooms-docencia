@@ -40,7 +40,7 @@ Va después del último reto. No se corrige: queda registrada.
 
 ## 4. Salas disponibles
 
-Elige las salas al proponer la historia, porque limitan lo que se puede contar. **Mira antes las láminas:** [1](laminas/salas-1.jpg) (cafetería y despacho), [2](laminas/salas-2.jpg) (informática, servidores y biblioteca), [3](laminas/salas-3.jpg) (aula, química y cuarto técnico) y [4](laminas/salas-4.jpg) (archivo). Las otras 14 salas de la tabla, desde `oficina`, aún no tienen lámina: abre sus archivos, `assets/biblioteca/salas/sala-<id>.webp`. En las láminas, las salas se ven con sus capas puestas y el nombre de cada zona. Cada una tiene una vista cercana. Entre paréntesis, los identificadores de las zonas; la **capa** es lo que se puede quitar o hacer aparecer.
+Elige las salas al proponer la historia, porque limitan lo que se puede contar. **Mira antes las láminas:** [1](laminas/salas-1.jpg) (cafetería y despacho), [2](laminas/salas-2.jpg) (informática, servidores y biblioteca), [3](laminas/salas-3.jpg) (aula, química y cuarto técnico), [4](laminas/salas-4.jpg) (archivo, oficina y almacén), [5](laminas/salas-5.jpg) (consulta, comisaría y sala de juicio), [6](laminas/salas-6.jpg) (salón de actos, residencia y taller), [7](laminas/salas-7.jpg) (cocina, invernadero y plató) y [8](laminas/salas-8.jpg) (andén, arqueología y museo). Se ven con sus capas puestas y el nombre de cada zona. Cada una tiene una vista cercana. Entre paréntesis, los identificadores de las zonas; la **capa** es lo que se puede quitar o hacer aparecer.
 
 | Sala | Zonas | Capa | Vista cercana, zonas y capa | Cerraduras que encajan |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ Elige las salas al proponer la historia, porque limitan lo que se puede contar. 
   - `conserje`: hombre mayor, con bigote blanco y mono azul;
   - `alumna`: chica con hiyab azul y rebeca clara;
   - `alumno`: chico rubio con sudadera naranja.
-- **Ropa de oficios,** con las mismas cuatro caras. En `juego.yaml` se pide con `imagen`, como `imagen: tecnico-mono`:
+- **Ropa de oficios** ([lámina](laminas/ropa.jpg)), con las mismas cuatro caras. En `juego.yaml` se pide con `imagen`, como `imagen: tecnico-mono`:
   - `tecnico-mono`: mono azul, para taller o almacén;
   - `tecnico-vigilante`: camisa celeste, corbata y hombreras, para museo, comisaría o estación;
   - `profesora-sanitaria`: uniforme sanitario verde azulado;

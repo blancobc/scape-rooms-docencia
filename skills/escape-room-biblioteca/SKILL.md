@@ -37,7 +37,7 @@ listas/<fase>.yaml → generar.py → revisar.py candidatos → elegir.py → pr
 ```
 
 - `generar.py`: lanza los flujos de `workflows/` por la API de ComfyUI. Con `--retocar`, edita una imagen ya elegida.
-- `revisar.py`: hojas de candidatos, zonas, montaje y biblioteca.
+- `revisar.py`: hojas de candidatos, zonas, montaje y biblioteca. Con `laminas`, crea las que usa la otra skill para elegir salas y personajes.
 - `elegir.py`: marca el candidato bueno. En las ediciones, pega solo la zona que ha cambiado. También trae imágenes de otra fase (`--traer`) y une ropa y expresión (`--combinar`).
 - `preparar.py`: recorta, separa capas, ajusta tamaños, exporta a WebP y registra.
 - `validar.py`: comprueba la biblioteca. Debe terminar sin errores antes de proponer un commit.

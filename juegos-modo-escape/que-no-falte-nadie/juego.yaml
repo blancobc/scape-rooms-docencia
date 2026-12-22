@@ -1,0 +1,539 @@
+# «Que no falte nadie»: listas en Java.
+
+juego:
+  id: que-no-falte-nadie
+  titulo: Que no falte nadie
+  subtitulo: Escape room sobre listas en Java
+  tema: las listas en Java
+  uso: adquisicion
+  creditos:
+    - Los nombres, los turnos y los datos de la decisión final son inventados.
+
+ajustes:
+  reloj:
+    limite_min: 30
+    rotulo: EMPIEZA EN
+    aviso_agotado: 18:00 · La ceremonia empieza con retraso. Termina el programa en la prórroga.
+  coste_pista_s: [60, 120, 180]
+  penalizacion_codigo_s: 30
+  texto_pistas: Preguntar a Ramón
+
+conceptos:
+  c01:
+    nombre: Operaciones de una lista
+    tarea: Predecir cómo queda una lista de Java después de añadir, cambiar y borrar elementos.
+  c02:
+    nombre: Cómo guarda los datos cada lista
+    tarea: Calcular cuántos elementos hay que mover o recorrer en un ArrayList y en una LinkedList.
+  c03:
+    nombre: Borrar mientras se recorre
+    tarea: Corregir un bucle que borra elementos de una lista mientras la recorre.
+  c04:
+    nombre: Enlazar nodos
+    tarea: Completar el código que inserta o quita un nodo de una lista enlazada.
+  c05:
+    nombre: Coste y elección de la lista
+    tarea: Elegir entre ArrayList y LinkedList según lo que cuestan las operaciones de un programa.
+
+personajes:
+  ramon: {nombre: Ramón, imagen: conserje, expresiones: [neutro, contento]}
+  salma: {nombre: Salma, imagen: alumna, color: "#ffcd9a", expresiones: [neutra, contenta, preocupada]}
+  bruno: {nombre: Bruno, imagen: tecnico, color: "#a9e0b0", expresiones: [preocupado, pensativo, contento]}
+
+inicio: aula-magistral
+
+salas:
+  aula-magistral:
+    nombre: Aula magistral
+    capas:
+      maletin:
+    zonas:
+      mesa:
+        va_a: mesa
+      pizarra:
+        texto: "Bruno ha dibujado una fila de asientos y una cadena. Debajo pone: «Es la misma gente»."
+        reto: fila-y-cadena
+        variantes:
+          - si: {retos: [fila-y-cadena]}
+            texto: La fila y la cadena de Bruno. Ya sabes cuánto trabajo da cada una.
+            reto: null
+      maletin:
+        cerradura: maletin
+      puerta:
+        cerradura: puerta
+      atril:
+        cerradura: atril
+        variantes:
+          - si: {cerraduras: [atril]}
+            texto: "En la pantalla del atril: «Elige una lista para cada parte del acto»."
+            cerradura: null
+            reto: programa-definitivo
+  mesa:
+    nombre: Mesa
+    imagen: aula-magistral-mesa
+    vista_de: aula-magistral
+    salida: {a: aula-magistral, etiqueta: Volver al aula}
+    capas:
+      mando-mesa:
+    zonas:
+      papeles:
+        texto: Son los cambios de Bruno. La letra del final ya es de las cuatro de la mañana.
+        reto: cambios
+        variantes:
+          - si: {retos: [cambios]}
+            texto: Los cambios de Bruno, ya aplicados.
+            reto: null
+      tizas:
+        texto: "Tizas nuevas. Alguien ha escrito en la caja: «No tocar. Ramón»."
+      mando:
+        texto: El mando del proyector. Funciona, y en una universidad eso ya es noticia.
+      pizarra:
+        area: [0, 66, 370, 312]
+        texto: Desde aquí solo se ve una esquina. Mejor mirarla de frente.
+  sala-servidores:
+    nombre: Servidores
+    capas:
+      caja-herramientas:
+    recompensa:
+      objeto: memoria-usb
+      guion: entrega_memoria
+    zonas:
+      consola:
+        texto: En la pantalla está el bucle que llama a la gente.
+        reto: el-que-se-salta
+        variantes:
+          - si: {retos: [el-que-se-salta]}
+            texto: El bucle nuevo ya no se salta a nadie.
+            reto: null
+      armario:
+        va_a: armario
+      armarios:
+        texto: Ventiladores y lucecitas verdes. Que sean verdes tranquiliza bastante.
+      herramientas:
+        texto: Destornilladores, bridas y una galleta. Bruno dice que es de repuesto.
+      puerta:
+        va_a: aula-magistral
+  armario:
+    nombre: Armario
+    imagen: sala-servidores-armario
+    vista_de: sala-servidores
+    salida: {a: sala-servidores, etiqueta: Volver a la sala}
+    capas:
+      disco-armario:
+    zonas:
+      pantalla:
+        texto: "«Cadena de avisos: quién avisa a quién entre bastidores»."
+        reto: aviso-en-medio
+        variantes:
+          - si: {retos: [aviso-en-medio]}
+            texto: La cadena de avisos vuelve a estar entera.
+            reto: null
+      conexiones:
+        texto: Cuatro tomas de red. Ninguna lleva etiqueta, como manda la tradición.
+      bandejas:
+        texto: Discos de repuesto. Hoy no hacen falta.
+      disco:
+        texto: La copia de seguridad de anoche. Está bien donde está.
+
+objetos:
+  llave:
+    nombre: Llave del aula
+    descripcion: "Lleva una etiqueta de Ramón: «Devolver»."
+  memoria-usb:
+    nombre: Memoria USB
+    descripcion: Dentro está el programa corregido. Solo falta elegir las listas.
+
+cerraduras:
+  maletin:
+    tipo: codigo
+    nombre: Maletín de Bruno
+    texto: "En la etiqueta: «Código: personas que quedan en la lista, personas que se mueven y saltos»."
+    codigo_de: [cambios, fila-y-cadena]
+    da: [llave]
+    texto_abre: El maletín se abre. Dentro hay un bocadillo a medias y la llave de la puerta.
+    texto_abierta: Solo queda el bocadillo. Mejor dejarlo donde está.
+  puerta:
+    tipo: llave
+    nombre: Puerta del aula
+    objeto: llave
+    lleva_a: sala-servidores
+    texto_cerrada: Está cerrada con llave. Al otro lado se oye a la gente llegar.
+    texto_abre: La llave gira. Sales al pasillo, saludas a tres abuelas y entras en la sala de servidores.
+    guion: llegada_servidores
+  atril:
+    tipo: colocar
+    nombre: Atril
+    objeto: memoria-usb
+    texto_cerrada: "Por dentro hay una pantalla: «Programa definitivo: no encontrado». A un lado, un puerto USB."
+    texto_abre: "La pantalla parpadea: «Programa encontrado. Falta elegir las listas»."
+
+retos:
+  cambios:
+    concepto: c01
+    titulo: Los cambios de madrugada
+    sala: mesa
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      titulo: Cambios de Bruno, 3:40
+      texto: |
+        // Al estrado, por orden
+        List<String> lista = new ArrayList<>(
+            List.of("Ana", "Luis", "Marta", "Hugo"));
+
+        lista.add("Noa");
+        lista.add(1, "Iker");
+        lista.set(3, "Vera");
+        lista.remove(0);
+    pasos:
+      - tipo: completar
+        pregunta: Aplica los cambios en orden. ¿Quién queda en cada posición? Puede que sobre alguna.
+        plantilla: |
+          0: {p0}  1: {p1}  2: {p2}
+          3: {p3}  4: {p4}  5: {p5}
+        piezas: [Hugo, Ana, Vera, Noa, Iker, Marta, Luis, (nadie)]
+        correctas:
+          - {p0: Iker, p1: Luis, p2: Vera, p3: Hugo, p4: Noa, p5: (nadie)}
+        errores:
+          - {cuando: {p3: Marta}, error: set_inserta}
+          - {cuando: {p1: Marta}, error: add_sustituye}
+          - {cuando: {p0: Ana, p1: Iker}, error: olvida_borrar}
+          - {cuando: {p0: Ana}, error: cuenta_desde_uno}
+        explicaciones:
+          set_inserta: "Marta sigue en la lista. Revisa qué hace `set`: ¿añade a alguien o cambia a quien ya estaba?"
+          add_sustituye: Al entrar Iker, nadie se marcha. Quien estaba en esa posición pasa a la siguiente.
+          olvida_borrar: Falta aplicar la última línea. Fíjate en qué posición borra.
+          cuenta_desde_uno: ¿Qué número tiene la primera posición? Con esa idea, repite los cambios desde el principio.
+          otro: Escribe la lista después de cada línea, con el número de cada posición. No hagas dos cambios a la vez.
+        conclusion: "`add` con posición inserta y `set` sustituye. Quedan cinco personas."
+      - tipo: escribir
+        pregunta: ¿Qué turnos quedan? Escríbelos en orden y seguidos. Por ejemplo, 15342.
+        material:
+          tipo: codigo
+          soporte: folio-blanco
+          titulo: Turnos de ensayo
+          texto: |
+            List<Integer> turnos = new ArrayList<>(
+                List.of(1, 5, 3, 4, 2));
+
+            turnos.remove(1);
+            turnos.remove(Integer.valueOf(1));
+        campos:
+          - {etiqueta: Turnos que quedan, formato: numero}
+        correctas: [342]
+        errores:
+          5342: borra_por_valor
+          142: borra_por_posicion
+          542: los_cambia
+        explicaciones:
+          borra_por_valor: "El 5 sigue ahí. `remove(1)` recibe un `int`: ¿lo toma como posición o como valor?"
+          borra_por_posicion: "El turno 1 sigue ahí. `Integer.valueOf(1)` es un objeto: mira qué borra `remove` cuando recibe uno."
+          los_cambia: "Has intercambiado las dos líneas. Una borra por posición y la otra, por valor: ¿cuál es cuál?"
+          otro: Haz primero una línea y escribe cómo queda la lista. La segunda se aplica a esa lista, no a la inicial.
+        conclusion: "`remove(1)` quita el 5, que está en la posición 1. `remove(Integer.valueOf(1))` quita el valor 1."
+    pistas:
+      - Los cambios están entre los papeles de la mesa. Escribe la lista después de cada línea.
+      - Las posiciones empiezan en 0. `add(i, x)` inserta, `set(i, x)` sustituye y `remove` borra por posición si recibe un `int`, o por valor si recibe un objeto.
+      - En la lista de nombres, Vera ocupa el sitio de Marta y al final se va Ana. En la de turnos se van el 5 y el 1.
+    solucion: "`add(1, \"Iker\")` desplaza a los demás, `set(3, \"Vera\")` cambia a Marta por Vera y `remove(0)` quita a Ana. En la lista de enteros, `remove(1)` borra la posición 1 y `remove(Integer.valueOf(1))`, el valor 1."
+    recompensa: {digito: 5, descripcion: personas que quedan en la lista}
+
+  fila-y-cadena:
+    concepto: c02
+    titulo: La fila y la cadena
+    sala: aula-magistral
+    material:
+      tipo: imagen
+      imagen: fila-y-cadena.png
+    pasos:
+      - tipo: tabla
+        pregunta: ¿Qué trabajo da cada cosa?
+        filas:
+          - {id: leer-fila, texto: Leer quién está en el puesto 5 de la fila}
+          - {id: leer-cadena, texto: Leer quién está en el puesto 5 de la cadena}
+          - {id: final-fila, texto: Añadir a alguien al final de la fila}
+          - {id: primero-fila, texto: Meter a alguien el primero en la fila}
+          - {id: primero-cadena, texto: Meter a alguien el primero en la cadena}
+        opciones: [Moverse de sitio, Ir de uno en uno, Ninguno]
+        correctas:
+          - {leer-fila: Ninguno, leer-cadena: Ir de uno en uno, final-fila: Ninguno, primero-fila: Moverse de sitio, primero-cadena: Ninguno}
+        errores:
+          leer-cadena=Ninguno: cadena_directa
+          final-fila=Moverse de sitio: ignora_la_capacidad
+          primero-cadena=Moverse de sitio: cadena_se_desplaza
+          primero-fila=Ninguno: fila_sin_desplazar
+        explicaciones:
+          cadena_directa: La lista solo recuerda a la primera persona y a la última. ¿Cómo llega hasta el puesto 5?
+          ignora_la_capacidad: Mira los asientos 8 y 9. ¿Tiene que moverse alguien para que se siente otra persona?
+          cadena_se_desplaza: "En la cadena no hay asientos: solo cambian unos enlaces."
+          fila_sin_desplazar: El asiento 0 está ocupado. ¿Qué tiene que hacer quien está sentado ahí?
+          otro: En la fila, cada puesto está en un sitio conocido. En la cadena, cada persona solo conoce a sus vecinas.
+        conclusion: En un `ArrayList` cuesta hacer hueco. En una `LinkedList`, llegar.
+      - tipo: escribir
+        pregunta: "Alguien se sienta en el puesto 2 de la fila: ¿cuántas personas se mueven? Y para llegar al puesto 5 de la cadena, ¿cuántos saltos da `LinkedList` de una persona a otra?"
+        campos:
+          - {id: personas, etiqueta: Personas que se mueven, formato: numero, longitud: 3}
+          - {id: saltos, etiqueta: Saltos, formato: numero, longitud: 3}
+        correctas:
+          - {personas: 6, saltos: 2}
+        errores:
+          personas=8: capacidad_por_tamano
+          personas=5: olvida_al_del_puesto
+          saltos=5: solo_desde_el_principio
+          saltos=3: cuenta_personas
+        explicaciones:
+          capacidad_por_tamano: Has contado los asientos vacíos. Solo se mueve quien está sentado.
+          olvida_al_del_puesto: Quien ocupa ahora el puesto 2 también tiene que dejar el sitio.
+          solo_desde_el_principio: Desde el principio son esos, pero la lista también recuerda a la última persona. ¿Qué extremo está más cerca?
+          cuenta_personas: Has contado personas. Un salto es pasar de una a la siguiente.
+          otro: Señala en el dibujo a cada persona que se mueve. Después, busca el extremo de la cadena más cercano al puesto 5.
+        conclusion: "Se mueven las personas de los puestos 2 a 7. En la cadena se llega desde el final: del 7 al 6 y del 6 al 5."
+    pistas:
+      - El dibujo está en la pizarra. Compara los asientos de la fila con los enlaces de la cadena.
+      - En un `ArrayList` se llega directamente, pero insertar desplaza a los que van detrás. En una `LinkedList` se cambian enlaces, pero hay que llegar desde el extremo más cercano.
+      - En la fila se mueven los puestos del 2 al 7. En la cadena, empieza por Noa y retrocede hasta Vera.
+    solucion: "Al insertar en el puesto 2 de una fila de 8, se desplazan 8 − 2 = 6 personas; los asientos vacíos no cuentan. Al puesto 5 se llega antes desde el último, el 7: dos saltos."
+    recompensa: {digitos: [6, 2], descripcion: personas que se mueven y saltos}
+
+  el-que-se-salta:
+    concepto: c03
+    titulo: El que se salta
+    sala: sala-servidores
+    material:
+      tipo: codigo
+      titulo: Llamada al estrado
+      texto: |
+        // Llama a quien ha llegado y lo quita
+        int i = 0;
+        while (i < lista.size()) {
+          String p = lista.get(i);
+          if (haLlegado(p)) {
+            llamar(p);
+            lista.remove(i);
+          }
+          i++;
+        }
+    pasos:
+      - tipo: senalar
+        pregunta: Han llegado Iker, Luis, Vera, Hugo y Noa, en ese orden, pero solo se ha llamado a Iker, Vera y Noa. Quien ya ha salido tiene que quitarse de la lista. ¿Qué línea hace que se pase de largo a la siguiente persona?
+        pulsables: [2, 3, 4, 5, 6, 7, 9]
+        correctas: [9]
+        errores:
+          7: culpa_al_borrado
+          3: culpa_a_la_condicion
+          4: culpa_a_la_lectura
+        explicaciones:
+          culpa_al_borrado: Esa línea quita a quien ya ha salido, y eso es lo que se quiere. ¿Qué le pasa a `i` justo después?
+          culpa_a_la_condicion: Es verdad que el tamaño va cambiando, pero se consulta en cada vuelta. El salto ocurre dentro del bucle.
+          culpa_a_la_lectura: "`get(i)` lee bien la posición `i`. La pregunta es si `i` vale lo que debe."
+          otro: "Sigue el bucle con lápiz: llama a Iker, bórralo y apunta quién queda en la posición 0 y cuánto vale `i`."
+        conclusion: Al borrar a Iker, Luis pasa a la posición 0. `i` avanza a 1 y nadie lo mira.
+      - tipo: completar
+        pregunta: "Completa el bucle con el iterador `it`. Quien no ha llegado se queda en la lista."
+        material:
+          tipo: codigo
+          titulo: Llamada al estrado
+          texto: |
+            // Llama a quien ha llegado y lo quita
+            int i = 0;
+            while (i < lista.size()) {
+              String p = lista.get(i);
+              if (haLlegado(p)) {
+                llamar(p);
+                lista.remove(i);
+              }
+              i++;
+            }
+
+            // Versión nueva, con un iterador
+            Iterator<String> it = lista.iterator();
+        plantilla: |
+          while ({condicion}) {
+            String p = {persona};
+            if (haLlegado(p)) {
+              llamar(p); {quitar};
+            }
+          }
+        piezas: ["lista.remove(p)", "it.next()", "lista.size() > 0", "it.remove()", "it.hasNext()"]
+        correctas:
+          - {condicion: "it.hasNext()", persona: "it.next()", quitar: "it.remove()"}
+        errores:
+          - {cuando: {quitar: "lista.remove(p)"}, error: borra_por_fuera}
+          - {cuando: {condicion: "lista.size() > 0"}, error: espera_lista_vacia}
+        explicaciones:
+          borra_por_fuera: "Cambia la lista por fuera del iterador: lo normal es que lance `ConcurrentModificationException`."
+          espera_lista_vacia: Si alguien no ha llegado, la lista nunca se queda vacía. ¿Cómo se sabe que el recorrido ha terminado?
+          otro: "Un iterador hace tres cosas: dice si queda alguien, da la siguiente persona y borra la última que ha dado."
+        conclusion: "`it.remove()` borra sin que el iterador pierda el sitio. Nadie se queda sin mirar."
+    pistas:
+      - El bucle está en la consola. Recórrelo con los cinco nombres y anota `i` en cada vuelta.
+      - Al borrar en la posición `i`, el siguiente pasa a ocuparla. Si `i` avanza, se lo salta. Un iterador lleva su propia cuenta y borra con su propio `remove`.
+      - "El fallo está en la línea que avanza `i` siempre. En el bucle nuevo: preguntar con `hasNext`, leer con `next` y borrar con el `remove` del iterador."
+    solucion: "Tras `remove(i)`, el siguiente elemento ocupa la posición `i`, pero `i++` pasa a la de después. Con un iterador se borra con `it.remove()`, que mantiene la cuenta. `lista.remove(p)` no sirve, porque cambia la lista por fuera del iterador."
+    recompensa: {informacion: El programa se saltaba a quien ocupaba el sitio de la última persona llamada.}
+
+  aviso-en-medio:
+    concepto: c04
+    titulo: Un aviso en medio
+    sala: armario
+    material:
+      tipo: codigo
+      titulo: Cadena de avisos
+      texto: |
+        // Cada nodo solo conoce al siguiente
+        class Nodo<T> {
+          T dato;
+          Nodo<T> siguiente;
+        }
+
+        // Cadena de ahora:
+        // Iker -> Luis -> Vera -> Hugo -> Noa
+        //
+        // actual es el nodo de Vera
+    pasos:
+      - tipo: ordenar
+        pregunta: Leo tiene que ir justo detrás de Vera. Ordena las instrucciones.
+        elementos:
+          enganchar-vera: actual.siguiente = nuevo;
+          dato: nuevo.dato = "Leo";
+          enganchar-leo: nuevo.siguiente = actual.siguiente;
+          crear: Nodo<String> nuevo = new Nodo<>();
+        correctas:
+          - [crear, dato, enganchar-leo, enganchar-vera]
+          - [crear, enganchar-leo, dato, enganchar-vera]
+          - [crear, enganchar-leo, enganchar-vera, dato]
+        errores:
+          crear!=1: usa_antes_de_crear
+          enganchar-vera<enganchar-leo: pierde_el_resto
+        explicaciones:
+          usa_antes_de_crear: Antes de enganchar a Leo o de ponerle nombre, su nodo tiene que existir.
+          pierde_el_resto: Si Vera ya apunta a Leo, ¿quién recuerda dónde estaba Hugo?
+          otro: Dibuja la cadena y cambia una flecha con cada instrucción. No sueltes a nadie que todavía necesites.
+        conclusion: Primero se engancha Leo a Hugo y después, Vera a Leo. Así no se pierde a nadie.
+      - tipo: completar
+        pregunta: Luis avisa por otro lado y sale de la cadena. Completa el código que quita al que va detrás de `actual`. Tiene que servir también si `actual` es el último.
+        material:
+          tipo: codigo
+          titulo: Cadena de avisos
+          texto: |
+            // Cada nodo solo conoce al siguiente
+            class Nodo<T> {
+              T dato;
+              Nodo<T> siguiente;
+            }
+
+            // Cadena de ahora:
+            // Iker -> Luis -> Vera -> Leo -> Hugo -> Noa
+            //
+            // actual es el nodo de Iker
+        plantilla: |
+          if ({condicion}) {
+            {destino} = {origen};
+          }
+        piezas:
+          condicion: ["actual != null", "actual.siguiente != null"]
+          destino: ["actual", "actual.siguiente", "actual.siguiente.siguiente"]
+          origen: ["actual.siguiente", "null", "actual.siguiente.siguiente"]
+        correctas:
+          - {condicion: "actual.siguiente != null", destino: "actual.siguiente", origen: "actual.siguiente.siguiente"}
+        errores:
+          - {cuando: {destino: "actual"}, error: mueve_la_variable}
+          - {cuando: {origen: "null"}, error: corta_la_cadena}
+          - {cuando: {destino: "actual.siguiente", origen: "actual.siguiente"}, error: no_cambia_nada}
+          - {cuando: {condicion: "actual != null"}, error: no_mira_el_siguiente}
+        explicaciones:
+          mueve_la_variable: Así cambia a quién mira la variable, pero en la cadena no se mueve ningún enlace.
+          corta_la_cadena: Se va Luis, pero también todos los que iban detrás.
+          no_cambia_nada: Iker sigue apuntando a Luis. ¿A quién tendría que apuntar?
+          no_mira_el_siguiente: "Con Iker funciona. Pero si `actual` es el último, no hay nadie detrás: ¿qué pasa al pedir su siguiente?"
+          otro: ¿Qué enlace hay que cambiar para que nadie apunte a Luis? ¿A quién tiene que llevar?
+        conclusion: Iker pasa a apuntar a Vera. Nadie apunta ya a Luis.
+    pistas:
+      - La cadena está en la pantalla del armario. Dibújala y sigue las flechas.
+      - Un nodo solo se alcanza desde el anterior. Antes de cambiar un enlace, guarda o usa el que se va a perder.
+      - "Para meter a Leo: crear el nodo, engancharlo a Hugo y después, Vera a Leo. Para quitar a Luis: el enlace de Iker tiene que saltar hasta Vera."
+    solucion: Si se cambia antes `actual.siguiente`, el nuevo nodo acaba apuntándose a sí mismo y se pierde el resto. Para borrar, el anterior apunta al siguiente del que se va, después de comprobar que existe.
+    recompensa: {informacion: "La cadena de avisos vuelve a estar entera: Iker, Vera, Leo, Hugo y Noa."}
+
+  programa-definitivo:
+    concepto: c05
+    titulo: El programa definitivo
+    sala: aula-magistral
+    pistas_desde: {cerraduras: [atril]}
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: Programa del acto, n personas
+      tamano_texto: 18
+      texto: |
+        PARTE 1. LOS DIPLOMAS
+        El presentador pide n veces a una persona por su número, en cualquier orden: `get(i)`.
+
+        PARTE 2. LA SALIDA
+        Un iterador recorre la lista una vez y quita a cada persona cuando sale: `it.remove()`. Al final han salido todas.
+
+        Cada parte puede usar una lista distinta.
+    pasos:
+      - tipo: tabla
+        pregunta: ¿Con qué lista es O(1) cada operación? El coste amortizado también vale.
+        filas:
+          - {id: leer, texto: "`get(i)`"}
+          - {id: al-final, texto: "`add(x)`, al final"}
+          - {id: borrar-primero, texto: "`remove(0)`"}
+          - {id: en-medio, texto: "`add(i, x)`, en medio"}
+          - {id: iterador, texto: "`it.remove()`"}
+        opciones: [Solo ArrayList, Solo LinkedList, Las dos, Ninguna]
+        correctas:
+          - {leer: Solo ArrayList, al-final: Las dos, borrar-primero: Solo LinkedList, en-medio: Ninguna, iterador: Solo LinkedList}
+        errores:
+          en-medio=Solo LinkedList: olvida_llegar
+          leer=Las dos: lectura_directa
+          leer=Solo LinkedList: lectura_directa
+          al-final=Solo LinkedList: olvida_el_amortizado
+          iterador=Las dos: iterador_sin_desplazar
+        explicaciones:
+          olvida_llegar: Cambiar los enlaces es inmediato. ¿Y llegar hasta esa posición?
+          lectura_directa: En una `LinkedList` no se sabe dónde está la posición `i` sin recorrer nodos.
+          olvida_el_amortizado: Un `ArrayList` crece de vez en cuando, pero casi siempre hay sitio al final. Eso es el coste amortizado.
+          iterador_sin_desplazar: El iterador ya está en el sitio, pero en un `ArrayList` queda un hueco. ¿Qué pasa con los de detrás?
+          otro: "Para cada operación, hazte dos preguntas: ¿hay que llegar hasta allí?, ¿hay que mover a alguien?"
+        conclusion: Una operación es O(1) si no hay que llegar ni que mover a nadie.
+      - tipo: completar
+        pregunta: ¿Cuánto cuesta cada parte entera y qué lista conviene?
+        plantilla: |
+          PARTE 1. LOS DIPLOMAS
+          Con ArrayList: {array1}. Con LinkedList: {enlazada1}.
+          Conviene {lista1}.
+          PARTE 2. LA SALIDA
+          Con ArrayList: {array2}. Con LinkedList: {enlazada2}.
+          Conviene {lista2}.
+        piezas:
+          array1: [O(1), O(n), O(n²)]
+          enlazada1: [O(1), O(n), O(n²)]
+          lista1: [ArrayList, LinkedList]
+          array2: [O(1), O(n), O(n²)]
+          enlazada2: [O(1), O(n), O(n²)]
+          lista2: [ArrayList, LinkedList]
+        correctas:
+          - {array1: O(n), enlazada1: O(n²), lista1: ArrayList, array2: O(n²), enlazada2: O(n), lista2: LinkedList}
+        errores:
+          - {cuando: {array1: O(1)}, error: cuenta_una_operacion}
+          - {cuando: {enlazada1: O(1)}, error: cuenta_una_operacion}
+          - {cuando: {array2: O(1)}, error: cuenta_una_operacion}
+          - {cuando: {enlazada2: O(1)}, error: cuenta_una_operacion}
+          - {cuando: {enlazada1: O(n)}, error: olvida_recorrer}
+          - {cuando: {array2: O(n)}, error: olvida_desplazar}
+          - {cuando: {lista1: LinkedList}, error: eleccion_sin_costes}
+          - {cuando: {lista2: ArrayList}, error: eleccion_sin_costes}
+        explicaciones:
+          cuenta_una_operacion: Ese es el coste de una sola operación. Aquí se repite n veces.
+          olvida_recorrer: Son n lecturas, y cada una vuelve a recorrer la cadena.
+          olvida_desplazar: Cada vez que alguien sale, los de detrás se mueven. Y salen n personas.
+          eleccion_sin_costes: Compara los dos costes de esa parte. ¿Cuál crece más despacio?
+          otro: Calcula lo que cuesta una operación y multiplica por las veces que se hace.
+        conclusion: No hay una lista mejor siempre. Depende de lo que se haga con ella.
+    pistas:
+      - Mira qué operación se repite en cada parte del acto.
+      - El coste total es el de una operación por las veces que se repite. En un `ArrayList` cuesta mover y en una `LinkedList`, llegar.
+      - "Parte 1: n lecturas inmediatas o n recorridos. Parte 2: n desplazamientos o n cambios de enlace."
+    solucion: Leer por posición cuesta O(1) en un `ArrayList` y O(n) en una `LinkedList`; repetido n veces, O(n) y O(n²). Al borrar con un iterador ocurre lo contrario, porque el `ArrayList` desplaza en cada borrado.

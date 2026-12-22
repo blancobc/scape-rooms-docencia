@@ -1,0 +1,4 @@
+# El proyecto de Ren'Py se crea con la skill escape-room-evaluable: no se sube.
+renpy/
+# El del piloto no se genera: es su código.
+!/vaso-doble/piloto/renpy/

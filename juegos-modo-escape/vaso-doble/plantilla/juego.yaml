@@ -1,0 +1,519 @@
+# Operación Vaso Doble, modo escape, con la plantilla. Los textos son los del piloto
+# (../piloto). Usa la extensión diagrama-estados.
+
+juego:
+  id: vaso-doble-escape
+  titulo: Operación Vaso Doble
+  subtitulo: Modo escape
+  tema: las máquinas de estados UML
+  uso: adquisicion
+  final:
+    completada: Reparaste los cinco fallos y configuraste el aviso de capacidad. El circuito de devolución permite lavar los vasos y volver a usarlos.
+    abandonada: La máquina se queda fuera de servicio. Tus respuestas hasta ahora quedan registradas.
+
+ajustes:
+  reloj:
+    limite_min: 30
+    rotulo: APERTURA EN
+    aviso_agotado: 08:00 · La facultad ha abierto. Termina la reparación en la prórroga.
+  coste_pista_s: [60, 120, 180]
+  penalizacion_codigo_s: 30
+  texto_pistas: Llamar a la encargada
+
+# Los identificadores de las tareas y su redacción son los del original, para compararlos.
+conceptos:
+  acciones:
+    nombre: Acciones de las transiciones
+    tarea: Elegir en qué transición debe ejecutarse una acción para obtener el comportamiento esperado.
+  guardas:
+    nombre: Guardas excluyentes
+    tarea: Definir guardas mutuamente excluyentes que funcionen también en los valores límite.
+  after:
+    nombre: Eventos de tiempo relativo
+    tarea: Usar after(...) y elegir el estado desde el que debe comenzar a contarse un plazo.
+  at:
+    nombre: Eventos de fecha y hora
+    tarea: Usar at(...) para provocar una transición en una fecha y hora programadas.
+  when:
+    nombre: Eventos de cambio
+    tarea: Usar when(...) para reaccionar a un cambio de condición y distinguirlo de una guarda.
+
+encuestas:
+  # Solo aquí: el original tenía el 3 marcado y hay que poder comparar las partidas.
+  preseleccion: 3
+  tareas_generales:
+    interpretacion: Interpretar un diagrama de estados UML y seguir qué ocurre al producirse una secuencia de eventos.
+  experiencia:
+    motivacion: La actividad ha aumentado mi motivación para practicar con diagramas de estados.
+
+personajes:
+  encargada: {nombre: Encargada, expresiones: [neutra, contenta, preocupada, pensativa]}
+
+inicio: cafeteria
+objetos_iniciales: [llave]
+
+salas:
+  cafeteria:
+    nombre: Cafetería
+    capas:
+      papelera:
+      vasos-prueba: {hasta: {objetos: [vasos]}}
+    zonas:
+      maquina:
+        va_a: maquina
+      bandeja:
+        texto: "En la bandeja, junto a la máquina, hay tres vasos marcados con cinta de colores: 7,9 cm, 8,0 cm y 8,1 cm. Son los vasos de prueba del técnico."
+        da: vasos
+        despues: En la bandeja solo quedan vasos limpios para el desayuno.
+      mostrador:
+        guion: encargada_nota
+        da: nota
+        variantes:
+          - si: {objetos: [nota]}
+            guion: encargada_charla
+            da: null
+      mesas:
+        texto: "Sobre una mesa alguien ha olvidado una servilleta con cuentas a boli: «14 devoluciones × 2 € = 28 €. Café gratis hasta marzo»."
+      papelera:
+        texto: Entre servilletas y sobres de azúcar asoma una tira de papel larga. Es un ticket de la máquina con el registro de eventos de anoche.
+        da: ticket
+        despues: En la papelera solo quedan servilletas y sobres de azúcar.
+  maquina:
+    nombre: Máquina de devolución
+    imagen: maquina-cerrada
+    vista_de: cafeteria
+    salida: {a: cafeteria, etiqueta: Volver a la cafetería}
+    variantes:
+      - {si: {cerraduras: [candado]}, imagen: maquina-abierta}
+    zonas:
+      pantalla:
+        texto: La pantalla muestra «Fuera de servicio». Desde el menú de mantenimiento se puede consultar el registro de la última devolución de anoche, con la hora de cada evento.
+        reto: r3
+        variantes:
+          - si: {retos: [r3]}
+            reto: null
+          - si: {cerraduras: [candado], retos: [r3]}
+            texto: La pantalla muestra «Inserta el vaso». Desde el menú de mantenimiento sigue disponible el registro de la última devolución de anoche.
+      compuerta:
+        texto: La compuerta está cerrada. Fuera de servicio, la máquina no admite vasos.
+        variantes:
+          - si: {cerraduras: [candado]}
+            texto: La compuerta está abierta y espera un vaso.
+      cerradura:
+        cerradura: panel
+      rejilla:
+        texto: Por la rejilla se ve el depósito lleno hasta arriba con los vasos de anoche. Junto al sensor de lleno parpadea un piloto rojo.
+        variantes:
+          - si: {cerraduras: [candado]}
+            texto: Por la rejilla ves el depósito a rebosar. El piloto del sensor de lleno está encendido, pero la pantalla sigue pidiendo vasos.
+            reto: r5
+  panel:
+    nombre: Panel técnico
+    imagen: panel-tecnico
+    vista_de: cafeteria
+    salida: {a: maquina, etiqueta: Cerrar el panel}
+    zonas:
+      editor:
+        pasos:
+          pregunta: ¿Qué diagrama quieres abrir?
+          pendiente: Diagnosticado · falta la reparación
+          superado: Reparado
+          vacio:
+            - "El editor de transiciones permite componer cada transición con piezas: tipo de evento, parámetro, guarda y acción."
+            - Todavía no sabes qué reparar. Estudia primero lo que has encontrado.
+      banco:
+        guion: ver_banco
+      candado:
+        cerradura: candado
+
+objetos:
+  llave:
+    nombre: Llave del panel
+    descripcion: La llave que te ha dado la encargada. Abre el panel técnico del lateral de la máquina.
+  ticket:
+    nombre: Ticket de la máquina
+    descripcion: Una tira larga impresa por la máquina con el registro de eventos de anoche.
+    reto: r1
+  vasos:
+    nombre: Tres vasos de prueba
+    descripcion: "Tres vasos marcados con cinta de colores: 7,9 cm, 8,0 cm y 8,1 cm."
+    reto: r2
+  nota:
+    nombre: Nota de la encargada
+    descripcion: "«Revisión semanal: mañana a las 08:00 en punto. Ni antes ni después.»"
+    reto: r4
+
+cerraduras:
+  panel:
+    tipo: llave
+    nombre: Cerradura del panel
+    objeto: llave
+    lleva_a: panel
+    texto_cerrada: La cerradura del panel técnico. Necesitas una llave.
+    texto_abre: Giras la llave de la encargada. El panel lateral se abre y deja a la vista el editor de transiciones, el banco de pruebas y un candado de cuatro dígitos sobre el interruptor de puesta en servicio.
+  candado:
+    tipo: codigo
+    nombre: Candado de puesta en servicio
+    texto: "En la tapa, alguien ha escrito a rotulador: «€ por vaso · vasos aceptados · segundos de espera · hora de la revisión»."
+    codigo_de: [r1, r2, r3, r4]
+    exige: [r1, r2, r3, r4]
+    texto_pendiente:
+      - "El candado se abre. Levantas el interruptor. La máquina arranca, pero el banco de pruebas la detiene en el acto: falla {pendientes}."
+      - Cuando todas las reparaciones estén en verde, podrás volver a intentarlo.
+    texto_abre: El candado se abre. Debajo está el interruptor de puesta en servicio.
+    guion: puesta_en_servicio
+    texto_abierta: El candado cuelga abierto. La máquina ya está en servicio.
+
+retos:
+  r1:
+    concepto: acciones
+    titulo: Un vaso, dos euros
+    sala: cafeteria
+    material:
+      tipo: diagrama-estados
+      titulo: Diagrama instalado anoche
+      estados: [Disponible, Esperando vaso, Vaso validado]
+      # Defectuoso: abona al validar y al confirmar la recogida.
+      transiciones:
+        t1: {de: Disponible, a: Esperando vaso, evento: iniciarDevolucion()}
+        t2: {de: Esperando vaso, a: Vaso validado, evento: validarVaso(), accion: abonar(1 €)}
+        t3: {de: Vaso validado, a: Disponible, evento: confirmarRecogida(), accion: abonar(1 €)}
+        t4: {de: Vaso validado, a: Esperando vaso, evento: retirarVaso()}
+      papel:
+        titulo: DEV-02 · Registro de eventos · 12/12
+        texto: |
+          21:47:03   iniciarDevolucion()
+          21:47:05   validarVaso()
+          21:47:06   retirarVaso()
+          21:47:09   validarVaso()
+          21:47:10   retirarVaso()
+          21:47:12   validarVaso()
+          21:47:14   confirmarRecogida()
+          Vasos recogidos: 1
+    pasos:
+      - tipo: escribir
+        pregunta: Sigue el ticket sobre el diagrama tal como está. ¿Cuántos euros abonó la máquina en esta secuencia?
+        campos: [{formato: numero, unidad: €}]
+        correctas: [4]
+        errores: {1: esperado, 2: una_pasada, 3: solo_validar, 7: todos_eventos}
+        explicaciones:
+          esperado: "Ese sería el abono correcto: un vaso, un euro. La pregunta es cuánto abonó la máquina defectuosa, con el diagrama tal como está."
+          una_pasada: validarVaso() aparece varias veces en el ticket. Cada vez que se dispara esa transición, se ejecuta su acción.
+          solo_validar: "Revisa también la transición que confirma la recogida: ¿lleva alguna acción?"
+          todos_eventos: No todos los eventos abonan dinero. Solo suman las transiciones que llevan / abonar(1 €).
+          otro: No coincide. Recorre el ticket evento a evento sobre el diagrama y suma 1 € cada vez que se dispare una transición con / abonar(1 €).
+        conclusion: "La máquina abonó 4 €: 1 € en cada una de las tres validaciones y otro al confirmar la recogida, por un solo vaso."
+        siguiente: Ahora repara el diagrama en el editor de transiciones del panel técnico.
+      - tipo: diagrama-estados
+        zona: panel.editor
+        texto_otra_zona: Ya sabes qué falla. La reparación se hace en el editor del panel técnico.
+        pregunta: "Un vaso, un euro: abonar 1 € solo cuando el vaso cae al depósito, y nada si se retira o no se mete."
+        piezas:
+          t1: {accion: ["", abonar(1 €)]}
+          t2: {accion: ["", abonar(1 €)]}
+          t3: {accion: ["", abonar(1 €)]}
+          t4: {accion: ["", abonar(1 €)]}
+        frases_total:
+          abonar: se abonan {obtenido} €; se esperaba {esperado} €
+        casos:
+          - nombre: Devolución normal
+            eventos: {0: iniciarDevolucion(), 2: validarVaso(), 3: confirmarRecogida()}
+            espera: {total: {abonar: 1}, estado_final: Disponible}
+          - nombre: El truco del vídeo (validar y retirar dos veces)
+            eventos: {0: iniciarDevolucion(), 2: validarVaso(), 3: retirarVaso(), 6: validarVaso(), 7: retirarVaso(), 9: validarVaso(), 11: confirmarRecogida()}
+            espera: {total: {abonar: 1}, estado_final: Disponible}
+          - nombre: Abrir la compuerta y marcharse sin vaso
+            eventos: {0: iniciarDevolucion()}
+            espera: {total: {abonar: 0}}
+        errores:
+          - {cuando: {t1.accion: "", t2.accion: abonar(1 €), t3.accion: abonar(1 €), t4.accion: ""}, error: sin_cambios}
+          - {cuando: {t1.accion: "", t2.accion: abonar(1 €), t3.accion: "", t4.accion: ""}, error: abono_al_validar}
+          - {cuando: {t1.accion: abonar(1 €), t2.accion: "", t3.accion: "", t4.accion: ""}, error: abono_al_iniciar}
+          - {cuando: {t1.accion: "", t2.accion: "", t3.accion: "", t4.accion: abonar(1 €)}, error: abono_al_retirar}
+          - {cuando: {t1.accion: "", t2.accion: "", t3.accion: "", t4.accion: ""}, error: sin_abono}
+        otros: varios_abonos
+        conclusion: "El abono está solo en la transición que confirma que el vaso ha caído al depósito: un vaso, un euro."
+    pistas:
+      - Anoche alguien tiró a la papelera el ticket que imprime la máquina. Ahí está la secuencia de eventos de cada devolución.
+      - Una acción escrita tras la barra, como / abonar(1 €), se ejecuta cada vez que se dispara esa transición. Cuenta cuántas transiciones con abono recorre un solo vaso en el ticket.
+      - En el ticket, cada vaso pasa por validarVaso() y por confirmarRecogida(), y las dos transiciones abonan 1 €. Deja el abono solo en la que confirma que el vaso ha caído al depósito.
+    solucion: "La máquina abonó 4 €: 1 € en cada una de las tres validaciones y otro al confirmar la recogida, por un solo vaso. El abono va solo en la transición que confirma que el vaso ha caído al depósito: un vaso, un euro."
+    recompensa: {digito: 1, descripcion: € por vaso}
+
+  r2:
+    concepto: guardas
+    titulo: Le falta un milímetro
+    sala: cafeteria
+    material:
+      tipo: diagrama-estados
+      titulo: Validación instalada anoche
+      estados: [Esperando vaso, Vaso validado, Vaso rechazado]
+      # Defectuoso: con 8,0 cm se cumplen las dos guardas.
+      transiciones:
+        ta: {de: Esperando vaso, a: Vaso validado, evento: validarVaso(altura), guarda: altura >= 8}
+        tr: {de: Esperando vaso, a: Vaso rechazado, evento: validarVaso(altura), guarda: altura <= 8}
+      papel:
+        titulo: Vasos de prueba del técnico
+        texto: |
+          Cinta roja ······ 7,9 cm
+          Cinta amarilla ·· 8,0 cm
+          Cinta verde ····· 8,1 cm
+
+          Especificación: se aceptan
+          los vasos de 8 cm o más.
+    pasos:
+      - tipo: tabla
+        pregunta: Con las guardas tal como están, ¿por qué salida va cada vaso?
+        filas: ["7,9 cm", "8,0 cm", "8,1 cm"]
+        opciones: [Aceptado, Rechazado, Las dos, Ninguna]
+        correctas: [{f1: Rechazado, f2: Las dos, f3: Aceptado}]
+        errores:
+          f1=Aceptado: lectura_guardas
+          f1=Las dos: lectura_guardas
+          f1=Ninguna: lectura_guardas
+          f3=Rechazado: lectura_guardas
+          f3=Las dos: lectura_guardas
+          f3=Ninguna: lectura_guardas
+          f2=Rechazado: limite_rechazado
+          f2=Aceptado: solo_primera_guarda
+          f2=Ninguna: limite_ninguna
+        explicaciones:
+          lectura_guardas: "Revisa los vasos de 7,9 y 8,1 cm: compara cada altura con las dos guardas, una por una."
+          limite_rechazado: "Ese es el síntoma que vio el técnico, pero evalúa las dos guardas con 8,0 cm: ¿cuántas se cumplen?"
+          solo_primera_guarda: "Con 8,0 cm se cumple [altura ≥ 8], pero no te quedes ahí: comprueba también la otra guarda."
+          limite_ninguna: ≥ y ≤ incluyen el valor límite. Comprueba de nuevo qué pasa con 8,0 cm.
+          otro: Compara cada altura con las dos guardas, incluidos los valores límite.
+        conclusion: Con 8,0 cm se cumplen las dos guardas a la vez, así que la máquina no sabe qué salida tomar.
+        siguiente: Ahora corrige las guardas en el editor del panel técnico.
+      - tipo: diagrama-estados
+        zona: panel.editor
+        texto_otra_zona: Ya sabes qué falla. La reparación se hace en el editor del panel técnico.
+        pregunta: Aceptar los vasos de 8 cm o más y rechazar el resto; cada altura debe tener una sola salida.
+        piezas:
+          ta:
+            operador: [">", ">=", "<", "<="]
+            valor: {nombre: Valor (cm), opciones: ["7,9", "8", "8,1"]}
+          tr:
+            operador: [">", ">=", "<", "<="]
+            valor: {nombre: Valor (cm), opciones: ["7,9", "8", "8,1"]}
+        casos:
+          - {nombre: "Vaso de 7,9 cm", eventos: {0: "validarVaso(altura = 7,9)"}, espera: {estado_final: Vaso rechazado}}
+          - {nombre: "Vaso de 7,95 cm", eventos: {0: "validarVaso(altura = 7,95)"}, espera: {estado_final: Vaso rechazado}}
+          - {nombre: "Vaso de 8,0 cm", eventos: {0: "validarVaso(altura = 8,0)"}, espera: {estado_final: Vaso validado}}
+          - {nombre: "Vaso de 8,1 cm", eventos: {0: "validarVaso(altura = 8,1)"}, espera: {estado_final: Vaso validado}}
+        errores:
+          - {cuando: {ta.operador: ">=", ta.valor: "8", tr.operador: "<=", tr.valor: "8"}, error: sin_cambios}
+          - {cuando: {ta.operador: ">", ta.valor: "8", tr.operador: "<=", tr.valor: "8"}, error: limite_en_rechazo}
+          - {cuando: {ta.operador: ">", ta.valor: "8", tr.operador: "<", tr.valor: "8"}, error: limite_sin_salida}
+          - {cuando: {ta.valor: "7,9", tr.valor: ["8", "8,1"]}, error: valores_distintos}
+          - {cuando: {ta.valor: "8", tr.valor: ["7,9", "8,1"]}, error: valores_distintos}
+          - {cuando: {ta.valor: "8,1", tr.valor: ["7,9", "8"]}, error: valores_distintos}
+        otros: operadores
+        conclusion: "Las guardas se excluyen entre sí y cubren el límite: el vaso de 8 cm se acepta y ninguna medida activa las dos salidas."
+    pistas:
+      - En la bandeja que hay junto a la máquina están los tres vasos de prueba del técnico. Estúdialos con las guardas de la validación.
+      - Las guardas que salen de un mismo estado con el mismo evento deben excluirse entre sí y cubrir todos los casos, también el valor límite. Evalúa cada altura en las dos guardas.
+      - Ahora el vaso de 8,0 cm cumple las dos guardas. La aceptación debe incluir el límite, [altura ≥ 8], y el rechazo excluirlo, [altura < 8].
+    solucion: "Con 8,0 cm se cumplen las dos guardas a la vez, así que la máquina no sabe qué salida tomar. Con [altura ≥ 8] y [altura < 8] se excluyen entre sí y cubren el límite: el vaso de 8 cm se acepta."
+    recompensa: {digito: 2, descripcion: vasos aceptados}
+
+  r3:
+    concepto: after
+    titulo: Cinco segundos
+    sala: maquina
+    material:
+      tipo: diagrama-estados
+      titulo: Temporizador instalado anoche
+      estados: [Disponible, Esperando vaso, Validando vaso]
+      # Defectuoso: la compuerta se cierra en cuanto se abre.
+      transiciones:
+        t1: {de: Disponible, a: Esperando vaso, evento: iniciarDevolucion(), accion: abrirCompuerta()}
+        t2: {de: Esperando vaso, a: Validando vaso, evento: detectarVaso()}
+        t3: {de: Esperando vaso, a: Disponible, evento: after(0 s), accion: cerrarCompuerta()}
+      papel:
+        titulo: Pantalla · Última devolución
+        texto: |
+          07:12:00   Máquina en «Disponible»
+          07:12:06   iniciarDevolucion()
+          07:12:08   detectarVaso()
+
+          Mensaje: «Tiempo agotado.
+          Gracias por tu paciencia»
+    pasos:
+      - tipo: escribir
+        pregunta: Según el diagrama instalado, ¿en qué segundo se cerró la compuerta? (07:12:__)
+        campos: [{formato: numero, unidad: s}]
+        correctas: [6]
+        errores: {11: plazo_previsto, 5: cuenta_desde_disponible, 8: al_detectar}
+        explicaciones:
+          plazo_previsto: Esos serían los cinco segundos que debería esperar. Mira qué plazo tiene el after instalado.
+          cuenta_desde_disponible: after(...) cuenta desde que se entra en su estado de origen. ¿Cuál es el origen de la transición con after?
+          al_detectar: detectarVaso() solo tiene efecto si la máquina sigue en «Esperando vaso». ¿Seguía ahí a las 07:12:08?
+          otro: "Sigue el registro sobre el diagrama: ¿cuándo entra la máquina en «Esperando vaso» y cuándo vence el after?"
+        conclusion: "La compuerta se cerró en el segundo 6, el mismo en que se abrió: el after tiene un plazo de 0 s."
+        siguiente: Ahora corrige el temporizador en el editor del panel técnico.
+      - tipo: diagrama-estados
+        zona: panel.editor
+        texto_otra_zona: Ya sabes qué falla. La reparación se hace en el editor del panel técnico.
+        pregunta: La compuerta espera 5 s desde que se abre; si llega un vaso antes, pasa a validarlo.
+        piezas:
+          t3:
+            origen: [Disponible, Esperando vaso, Validando vaso]
+            plazo: [0 s, 3 s, 5 s, 8 s]
+        casos:
+          - nombre: Abrir la compuerta y no meter ningún vaso
+            inicio: "07:12:00"
+            fin: "07:12:30"
+            eventos: {"07:12:06": iniciarDevolucion()}
+            espera: {acciones: {cerrarCompuerta: ["07:12:11"]}, estado_final: Disponible}
+          - nombre: Meter el vaso 3 s después de abrir
+            inicio: "07:12:00"
+            fin: "07:12:30"
+            eventos: {"07:12:06": iniciarDevolucion(), "07:12:09": detectarVaso()}
+            espera: {acciones: {cerrarCompuerta: []}, estado_final: Validando vaso}
+        errores:
+          - {cuando: {t3.origen: Disponible}, error: origen_desde_disponible}
+          - {cuando: {t3.origen: Validando vaso}, error: origen_desde_validando}
+          - {cuando: {t3.plazo: 0 s}, error: plazo_0_s}
+          - {cuando: {t3.plazo: 3 s}, error: plazo_3_s}
+          - {cuando: {t3.plazo: 8 s}, error: plazo_8_s}
+        conclusion: "El plazo empieza al entrar en «Esperando vaso»: la compuerta espera cinco segundos desde que se abre."
+    pistas:
+      - La pantalla de la máquina conserva el registro de la última devolución. Compáralo con el temporizador instalado.
+      - after(...) empieza a contar al entrar en el estado de origen de su transición. Su parámetro es el plazo que espera.
+      - Con after(0 s) la compuerta se cierra en el mismo instante en que se abre. Deja el after en «Esperando vaso» con un plazo de 5 s.
+    solucion: "La compuerta se cerró en el segundo 6, el mismo en que se abrió: el after tiene un plazo de 0 s. El plazo empieza al entrar en «Esperando vaso», así que con after(5 s) la compuerta espera cinco segundos desde que se abre."
+    recompensa: {digito: 5, descripcion: segundos de espera}
+
+  r4:
+    concepto: at
+    titulo: Revisión programada
+    sala: cafeteria
+    material:
+      tipo: diagrama-estados
+      titulo: Programación instalada anoche
+      estados: [Disponible, Programado, En diagnóstico]
+      # Defectuoso: t2 no tiene evento y se dispara en cuanto se guarda la programación.
+      transiciones:
+        t1: {de: Disponible, a: Programado, evento: programarDiagnostico(fechaHora)}
+        t2: {de: Programado, a: En diagnóstico, accion: iniciarDiagnostico()}
+        t3: {de: En diagnóstico, a: Disponible, evento: finalizarDiagnostico()}
+      papel:
+        titulo: Nota de la encargada
+        texto: |
+          Revisión semanal:
+          mañana a las 08:00 en punto.
+          Ni antes ni después.
+
+          Pantalla:
+          07:35  Programación guardada
+          07:35  Autodiagnóstico en curso
+    pasos:
+      - tipo: escribir
+        pregunta: "La encargada propone: «Ponle un after(8 h), que de aquí a mañana hay tiempo». Si guardas a las 07:35, ¿a qué hora empezaría la revisión?"
+        campos: [{formato: hora}]
+        correctas: ["15:35"]
+        errores: {"08:00": after_como_hora, "07:35": en_el_acto}
+        explicaciones:
+          after_como_hora: "after(8 h) no indica una hora del reloj: es un plazo que empieza a contar al entrar en «Programado»."
+          en_el_acto: Eso es lo que pasa ahora, con la transición sin evento. Calcula qué pasaría con after(8 h).
+          otro: after(8 h) cuenta ocho horas desde que la máquina entra en «Programado», es decir, desde que guardas.
+        conclusion: Con after(8 h) la revisión empezaría a las 15:35, en plena hora de comer. La hora depende de cuándo se guarde.
+        siguiente: Ahora elige el evento adecuado en el editor del panel técnico.
+      - tipo: diagrama-estados
+        zona: panel.editor
+        texto_otra_zona: Ya sabes qué falla. La reparación se hace en el editor del panel técnico.
+        pregunta: La revisión empieza mañana a las 08:00, guardes cuando guardes la programación.
+        piezas:
+          t2: {evento: ["", after(8 h), "at(08:00)", "at(mañana 08:00)"]}
+        casos:
+          - nombre: Guardar la programación a las 07:35
+            eventos: {"07:35": programarDiagnostico()}
+            fin: 172800
+            espera: {acciones: {iniciarDiagnostico: ["mañana 08:00"]}}
+          - nombre: Guardar la programación a las 16:00
+            eventos: {"16:00": programarDiagnostico()}
+            fin: 172800
+            espera: {acciones: {iniciarDiagnostico: ["mañana 08:00"]}}
+        errores:
+          - {cuando: {t2.evento: ""}, error: sin_evento}
+          - {cuando: {t2.evento: after(8 h)}, error: after_como_hora}
+          - {cuando: {t2.evento: "at(08:00)"}, error: at_hoy}
+        conclusion: La revisión empieza en la fecha y hora programadas, guardes cuando guardes la programación.
+    pistas:
+      - La encargada dejó en el mostrador una nota con la hora de la revisión semanal.
+      - Una transición sin evento se dispara nada más entrar en su estado. after(...) cuenta un plazo; at(...) espera a una fecha y hora concretas.
+      - Ahora la revisión arranca nada más guardar. after(8 h) la llevaría a las 15:35 y at(08:00) a la apertura de hoy. Usa at(mañana 08:00).
+    solucion: Con after(8 h) la revisión empezaría a las 15:35, en plena hora de comer, porque la hora depende de cuándo se guarde. Con at(mañana 08:00) empieza en la fecha y hora programadas, guardes cuando guardes la programación.
+    recompensa: {digito: 8, descripcion: hora de la revisión}
+
+  r5:
+    concepto: when
+    titulo: Todavía cabe uno más
+    sala: maquina
+    # Hasta la puesta en servicio no se puede hacer, así que no sale entre las pistas.
+    pistas_desde: {cerraduras: [candado]}
+    material:
+      tipo: diagrama-estados
+      titulo: Control de capacidad instalado anoche
+      estados: [Disponible, Depósito lleno]
+      # Defectuoso: la guarda solo se evalúa cuando llega comprobarCapacidad().
+      transiciones:
+        t1: {de: Disponible, a: Depósito lleno, evento: comprobarCapacidad(), guarda: depositoLleno, accion: bloquearDevoluciones()}
+      papel:
+        titulo: Registro del sensor de lleno
+        texto: |
+          07:58:10   depositoLleno: falso → verdadero
+          07:58:25   detectarVaso()
+          07:58:40   comprobarCapacidad()
+                     (tras recoger el vaso)
+    pasos:
+      - tipo: escribir
+        pregunta: Con el diagrama tal como está, ¿a qué hora pasó la máquina a «Depósito lleno»?
+        campos: [{formato: hora}]
+        correctas: ["07:58:40"]
+        errores: {"07:58:10": guarda_como_cambio, "07:58:25": al_detectar}
+        explicaciones:
+          guarda_como_cambio: "Una guarda no es un evento: solo se comprueba cuando llega el evento de su transición. ¿Qué evento es?"
+          al_detectar: detectarVaso() no aparece en este diagrama. ¿Qué evento dispara la transición a «Depósito lleno»?
+          otro: Busca en el registro el evento que dispara la transición y comprueba si en ese momento se cumple la guarda.
+        conclusion: La máquina no se bloqueó hasta las 07:58:40, cuando llegó comprobarCapacidad(). Entre tanto aceptó un vaso más con el depósito lleno.
+        siguiente: Ahora cámbialo en el editor del panel técnico.
+      - tipo: diagrama-estados
+        zona: panel.editor
+        texto_otra_zona: Ya sabes qué falla. La reparación se hace en el editor del panel técnico.
+        pregunta: Bloquear las devoluciones en cuanto el sensor marque lleno, sin esperar a otro evento.
+        piezas:
+          t1:
+            evento:
+              nombre: Evento y guarda
+              opciones: ["comprobarCapacidad() [depositoLleno]", when(depositoLleno), after(5 s), when(not depositoLleno)]
+        casos:
+          - nombre: El sensor pasa a lleno sin que nadie devuelva
+            inicio: "07:58:00"
+            fin: "07:59:00"
+            variables: {depositoLleno: falso}
+            eventos: {"07:58:10": depositoLleno = verdadero}
+            espera: {acciones: {bloquearDevoluciones: ["07:58:10"]}, estado_final: Depósito lleno}
+          - nombre: Hay espacio y se comprueba la capacidad
+            inicio: "07:58:00"
+            fin: "07:59:00"
+            variables: {depositoLleno: falso}
+            eventos: {"07:58:20": comprobarCapacidad()}
+            espera: {acciones: {bloquearDevoluciones: []}, estado_final: Disponible}
+          - nombre: Se vacía el depósito
+            inicio: "07:58:00"
+            fin: "07:59:00"
+            variables: {depositoLleno: verdadero}
+            eventos: {"07:58:10": depositoLleno = falso}
+            espera: {acciones: {bloquearDevoluciones: []}, estado_final: Disponible}
+        errores:
+          - {cuando: {t1.evento: "comprobarCapacidad() [depositoLleno]"}, error: guarda_sin_evento}
+          - {cuando: {t1.evento: after(5 s)}, error: plazo}
+          - {cuando: {t1.evento: when(not depositoLleno)}, error: condicion_inversa}
+        conclusion: when(depositoLleno) reacciona en el instante en que el sensor pasa de falso a verdadero, sin esperar a otro evento.
+    pistas:
+      - Mira el depósito por la rejilla del frontal de la máquina y consulta el registro del sensor de lleno.
+      - when(condición) se dispara en el instante en que la condición pasa de falsa a verdadera. Una guarda solo se comprueba cuando llega el evento de su transición.
+      - La guarda [depositoLleno] espera a que llegue comprobarCapacidad(), así que entra un vaso más. Usa when(depositoLleno).
+    solucion: La máquina no se bloqueó hasta las 07:58:40, cuando llegó comprobarCapacidad(), y entre tanto aceptó un vaso más con el depósito lleno. when(depositoLleno) reacciona en el instante en que el sensor pasa de falso a verdadero, sin esperar a otro evento.

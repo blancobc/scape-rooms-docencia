@@ -101,7 +101,7 @@ Comprobaciones hechas el 21/12/2026, antes de generar en serie:
 2. **Vista cercana por referencia:** conserva la máquina, pero se inventa el fondo. Funciona mejor partir de un recorte de la sala (tabla «Si algo sale mal»).
 3. **Primeros planos en blanco:** salen sin letras ni líneas.
 
-**Integrar las imágenes en `operacion-vaso-doble-escape/` es otra tarea** y se habla antes: hay que cambiar los nombres `.png` de `escape_pantallas.rpy` y `script.rpy`, las zonas de `escape_datos.rpy` y la posición de las capas en `escape_flujo.rpy`.
+**Las imágenes de la fase 1 ya están en `juegos-modo-escape/vaso-doble/piloto/`,** que lleva su propia copia. Cambiar una allí es otra tarea y se habla antes: hay que copiar el archivo a `renpy/game/images/` y, si cambian sus zonas o la posición de una capa, actualizar `escape_datos.rpy` o `escape_pantallas.rpy`.
 
 ## Formato de la lista
 

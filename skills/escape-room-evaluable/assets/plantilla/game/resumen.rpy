@@ -112,7 +112,7 @@ screen paso_fallado(fallado):
                     spacing 6
                     text error["titulo"] size 17 color COLOR_AVISO
                     for dada in error["respuestas"]:
-                        use respuesta_enmarcada(fallado["paso"], dada["texto"], dada["respuesta"])
+                        use respuesta_enmarcada(fallado["paso"], dada["texto"], dada["respuesta"], dada["mal"])
                     text tx(error["explicacion"]) size 20
             if fallado["agotado"]:
                 vbox:
@@ -120,9 +120,9 @@ screen paso_fallado(fallado):
                     text "Respuesta correcta" size 17 color COLOR_SUPERADO
                     use respuesta_enmarcada(fallado["paso"], fallado["paso"]["texto_correcto"], fallado["paso"].get("correctas", [None])[0])
 
-screen respuesta_enmarcada(paso, texto, respuesta):
+screen respuesta_enmarcada(paso, texto, respuesta, mal=()):
     frame:
         xfill True
         padding (12, 8)
         background Solid(COLOR_FONDO)
-        use respuesta_escrita(paso, texto, respuesta, 680, 19)
+        use respuesta_escrita(paso, texto, respuesta, 680, 19, mal)

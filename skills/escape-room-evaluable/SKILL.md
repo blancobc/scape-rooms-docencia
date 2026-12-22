@@ -141,5 +141,5 @@ Los dos primeros scripts necesitan PyYAML. El análisis solo lo usa con `--juego
 - Las duraciones y las penalizaciones no se han calibrado con alumnado.
 - No se puede guardar una partida y seguir otro día.
 - Solo se ha probado en Linux y Windows. Web, macOS y pantalla táctil hay que comprobarlos antes de usarlos en clase.
-- La biblioteca solo tiene salas de universidad.
+- Todas las salas de la biblioteca son interiores.
 - Las fórmulas entran como imagen.

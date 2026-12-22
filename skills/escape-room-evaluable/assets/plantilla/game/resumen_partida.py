@@ -15,11 +15,14 @@ def estado_reto(partida, reto):
 
 
 def errores_de(paso, fallos):
-    """Las respuestas falladas, juntas las que tienen la misma explicación."""
+    """Las respuestas falladas, juntas las que tienen la misma explicación. En la última se señala
+    lo que estaba mal."""
     grupos = []
     for numero, fallo in enumerate(fallos, 1):
         explicacion = correccion.explicacion_resumen(paso, fallo["respuesta"], fallo["error"])
-        dada = dict(numero=numero, respuesta=fallo["respuesta"], texto=correccion.legible(paso, fallo["respuesta"]))
+        marcas = correccion.marcas_de_fallo(paso, fallo["respuesta"], True) if numero == len(fallos) else None
+        mal = marcas["mal"] if marcas else []
+        dada = dict(numero=numero, respuesta=fallo["respuesta"], mal=mal, texto=correccion.legible(paso, fallo["respuesta"], mal))
         for grupo in grupos:
             if grupo["explicacion"] == explicacion:
                 grupo["respuestas"].append(dada)

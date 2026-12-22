@@ -45,5 +45,6 @@ default mostrar_zonas = False
 default fondo_visible = None  # sala que se ve de fondo
 default respuesta_paso = {}
 default respuesta_corregida = None  # la última que se ha corregido, para saber si ha cambiado
-default hueco_activo = None  # en `completar`
+default hueco_activo = None  # el hueco de `completar` o el campo de `escribir`
+default marcas_paso = None  # lo que se marca de respuesta_corregida: correccion.marcas_de_fallo
 default resultado_final = ""

@@ -28,22 +28,25 @@ screen respuesta_ordenar(paso):
             spacing 4
             for n in range(1, len(paso["elementos"]) + 1):
                 $ puesta = respuesta_paso.get(n)
+                $ mal = bool(puesta) and esta_mal(paso, puesta)
+                $ tinta = COLOR_TEXTO if mal else COLOR_FONDO
                 button:
                     id ("puesto_%d" % n)
                     xsize 610
                     yminimum alto_fila
                     padding (12, 4)
-                    background Solid(COLOR_ACENTO)
-                    hover_background Solid("#c9f5e8")
+                    background Solid(COLOR_MAL if mal else COLOR_ACENTO)
+                    hover_background Solid("#a84040" if mal else "#c9f5e8")
+                    foreground (sello_mal(paso, puesta) if mal else None)
                     insensitive_background Solid("#173b4188")
                     action SetDict(respuesta_paso, n, None)
                     sensitive bool(puesta)
                     hbox:
                         spacing 12
                         yalign 0.5
-                        text ("%d." % n) size 19 color (COLOR_FONDO if puesta else COLOR_ACENTO) min_width 24 yalign 0.5
+                        text ("%d." % n) size 19 color (tinta if puesta else COLOR_ACENTO) min_width 24 yalign 0.5
                         if puesta:
-                            text tx_o_codigo(textos[puesta], paso["codigo"]) size tamano font letra color COLOR_FONDO yalign 0.5
+                            text tx_o_codigo(textos[puesta], paso["codigo"]) size tamano font letra color tinta yalign 0.5
         # Tras un error ya se sabe cómo funciona, y el aviso necesita ese sitio.
         if not aviso_paso:
             text "Pulsa los elementos en orden. Para quitar uno, púlsalo arriba." size medidas_material.TAMANO_AYUDA color COLOR_ACENTO

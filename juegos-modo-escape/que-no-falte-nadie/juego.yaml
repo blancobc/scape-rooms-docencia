@@ -267,7 +267,7 @@ retos:
           ignora_la_capacidad: Mira los asientos 8 y 9. ¿Tiene que moverse alguien para que se siente otra persona?
           cadena_se_desplaza: "En la cadena no hay asientos: solo cambian unos enlaces."
           fila_sin_desplazar: El asiento 0 está ocupado. ¿Qué tiene que hacer quien está sentado ahí?
-          otro: En la fila, cada puesto está en un sitio conocido. En la cadena, cada persona solo conoce a sus vecinas.
+          otro: La fila tiene cada puesto en un sitio conocido. En la cadena, cada persona solo conoce a sus vecinas.
         conclusion: En un `ArrayList` cuesta hacer hueco. En una `LinkedList`, llegar.
       - tipo: escribir
         pregunta: "Alguien se sienta en el puesto 2 de la fila: ¿cuántas personas se mueven? Y para llegar al puesto 5 de la cadena, ¿cuántos saltos da `LinkedList` de una persona a otra?"

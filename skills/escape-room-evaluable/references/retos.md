@@ -16,6 +16,7 @@ Según lo que el alumno debe saber hacer, no según la asignatura.
 
 - **La elección múltiple no existe** como tipo. Si lo que tienes es una pregunta con cuatro opciones, busca qué haría el alumno para llegar a la respuesta.
 - **Que no se acierte por azar.** Dos piezas o dos celdas son mitad y mitad: mejor varias filas, varios huecos o un segundo paso.
+- **Con solo dos opciones, marcar el fallo ya da la respuesta:** si «Sí» está mal, es «No». Pon tres o más opciones o piezas siempre que tengan sentido. Importa más en repaso, que solo tiene dos intentos (apartado 5).
 - **`escribir` solo para respuestas cortas y sin ambigüedad.** Si hay varias formas correctas, ponlas todas en `correctas`.
 
 ## 2. Partes de un reto
@@ -102,7 +103,7 @@ Cada paso lleva:
 ```
 
 - Si las filas son textos sueltos, sus identificadores son `f1`, `f2`…
-- **Hasta cinco filas de una línea,** con la pregunta y las explicaciones de dos líneas como mucho. Al fallar, el aviso ocupa sitio: si algo no cabe, el comprobador avisa.
+- **Hasta cinco filas de una línea,** con la pregunta y las explicaciones de dos líneas como mucho. Al fallar, el aviso ocupa sitio y empieza con el texto de la fila, así que hazlo corto. Si algo no cabe, el comprobador avisa.
 - **Opciones cortas,** para que quepan en una línea: hasta unas 40 letras entre todas.
 - `codigo: true` las muestra con letra de código.
 
@@ -219,6 +220,20 @@ errores:
 - **La explicación dice por qué es un error,** sin dar la respuesta. En adquisición se lee con la pregunta delante y hay que poder seguir pensando.
 - **Escribe siempre `otro`** en adquisición: una pregunta que ayude a empezar.
 - **Nada de «incorrecto» a secas ni de ironía.**
+
+### Qué ve el alumno al fallar
+
+En los pasos con varias partes, lo que está mal se ve en rojo y con una ✗. Al cambiar una parte, su marca desaparece.
+
+| | Adquisición | Repaso, tras el primer fallo |
+|---|---|---|
+| **Qué se marca** | Todo lo que está mal. Si el mensaje habla solo de una parte, esa lleva además un borde | Todo lo que está mal, sin borde |
+| **Qué se lee** | De qué parte habla y la explicación: «En el hueco con borde: …» | «Lo marcado no es correcto. Te queda un intento.» Las explicaciones salen en el resumen final, que señala lo que estaba mal en la última respuesta fallada |
+
+- **En `ordenar`** solo se marcan los elementos que nombra el error y no están en su puesto. Con `otro`, el primero que no va en su puesto.
+- **`senalar`, las extensiones y los pasos de una sola parte** no se marcan.
+- **Los comienzos los pone el juego:** «En el hueco marcado: …», «En «texto de la fila»: …», «En «etiqueta del campo»: …» o «En lo marcado: …». Escribe la explicación para que se lea bien detrás: no empieces por «En…» ni repitas el nombre de la fila.
+- **El mensaje habla de las partes que nombra `cuando`.** Pon ahí las que explica, y solo esas.
 
 ## 6. Dos pasos
 

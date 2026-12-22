@@ -15,9 +15,12 @@ init python:
         try:
             r = correccion.corregir(paso, respuesta_paso)
         except correccion.RespuestaNoValida as aviso:
-            store.respuesta_corregida = None
+            store.respuesta_corregida = store.marcas_paso = None
             return "", str(aviso)
         store.respuesta_corregida = dict(respuesta_paso)
+        store.marcas_paso = None if r["correcta"] else correccion.marcas_de_fallo(paso, respuesta_paso, partida.repaso)
+        if marcas_paso:
+            store.hueco_activo = marcas_paso["foco"][0]
         if partida.repetida(reto, indice, r["opcion"]):
             return "", correccion.AVISO_REPETIDA
         registro_actual.sala = partida.sala
@@ -26,12 +29,28 @@ init python:
         if r["correcta"]:
             return "acierto", ""
         partida.anotar_fallo(reto, indice, respuesta_paso, r["opcion"], r["error"])
-        if not partida.repaso:
-            return "", correccion.explicacion(paso, r["error"])
-        # En repaso no se explica nada hasta el resumen final.
         if partida.agotado(reto, indice):
             return "agotado", ""
-        return "", correccion.AVISO_REPASO
+        return "", correccion.aviso_de_fallo(paso, r["error"], marcas_paso, partida.repaso)
+
+    def esta_mal(paso, parte):
+        return correccion.sigue_marcada(paso, marcas_paso, parte, respuesta_paso, respuesta_corregida)
+
+    def sello_mal(paso, parte, color=COLOR_TEXTO):
+        """Lo que se dibuja encima de una parte que está mal: una ✗ en la esquina y, si el mensaje
+        habla de ella y no de todas, un borde. No ocupa sitio, así que nada cambia de tamaño."""
+        piezas = []
+        con_borde = marcas_paso["borde"] and parte in marcas_paso["foco"]
+        if con_borde:
+            for grosor, tono in ((4, COLOR_FONDO), (3, COLOR_BORDE)):
+                piezas += [Transform(Solid(tono), ysize=grosor, yalign=y) for y in (0.0, 1.0)]
+                piezas += [Transform(Solid(tono), xsize=grosor, xalign=x) for x in (0.0, 1.0)]
+        piezas.append(Text("✗", size=14, bold=True, color=color, align=(1.0, 0.0), offset=((-4, 1) if con_borde else (-1, -2))))
+        return Fixed(*piezas)
+
+    def con_marcas(texto):
+        """Las partes que `legible` ha señalado, con una ✗ y en otro color."""
+        return texto.replace(correccion.ABRE_MAL, "{color=%s}✗\u00a0" % COLOR_AVISO).replace(correccion.CIERRA_MAL, "{/color}")
 
     def aviso_al_entrar(reto, indice):
         """Los intentos gastados siguen contando al salir y volver."""
@@ -67,7 +86,7 @@ init python:
         """Respuesta de partida: vacía, la que trae el paso o, si la conserva, la que se dejó a medias."""
         paso = JUEGO["retos"][reto]["pasos"][indice]
         store.hueco_activo = None
-        store.respuesta_corregida = None
+        store.respuesta_corregida = store.marcas_paso = None
         # Los campos de texto necesitan un valor inicial.
         store.respuesta_paso = dict(paso.get("inicial") or {c["id"]: "" for c in paso.get("campos", ())})
         if (reto, indice) in partida.borradores:
@@ -206,7 +225,7 @@ label entregar_recompensas(reto, ganadas):
 
 # Una respuesta para leerla: la correcta, o la que dio el jugador. En `completar` con imagen se
 # dibujan las piezas en su sitio; en los demás tipos basta con el texto.
-screen respuesta_escrita(paso, texto, respuesta=None, ancho=680, tamano=21):
+screen respuesta_escrita(paso, texto, respuesta=None, ancho=680, tamano=21, mal=()):
     if paso["tipo"] == "completar" and paso.get("imagen") and respuesta:
         $ ancho_imagen, alto_imagen, escala = medidas_material.ajustar(paso["tamano"], min(ancho, medidas_material.ANCHO_PLANTILLA), medidas_material.ALTO_IMAGEN_PLANTILLA)
         fixed:
@@ -217,10 +236,10 @@ screen respuesta_escrita(paso, texto, respuesta=None, ancho=680, tamano=21):
                     pos (int(datos["x"] * escala), int(datos["y"] * escala))
                     anchor (0.5, 0.5)
                     padding (8, 4)
-                    background Solid("#316760")
-                    text texto_pieza(respuesta[datos["id"]]) size 17
+                    background Solid(COLOR_MAL if datos["id"] in mal else "#316760")
+                    text (("✗\u00a0" if datos["id"] in mal else "") + texto_pieza(respuesta[datos["id"]])) size 17
     else:
-        text tx_o_codigo(texto, paso.get("codigo") or paso["tipo"] == "escribir"):
+        text con_marcas(tx_o_codigo(texto, paso.get("codigo") or paso["tipo"] == "escribir")):
             size (16 if paso.get("codigo") else tamano)
             font (FUENTE_CODIGO if paso.get("codigo") else "DejaVuSans.ttf")
             xmaximum ancho
@@ -330,7 +349,7 @@ screen material_reto(material, paso):
 # Si la respuesta ya no es la que se corrigió, el aviso lo dice: si no, parece que habla de la nueva.
 # Va con letra más pequeña, para ocupar lo mismo, y se reserva el sitio del mayor de los dos
 # textos: nada se mueve al contestar.
-screen aviso_respuesta(aviso):
+screen aviso_respuesta(aviso, paso=None):
     $ anterior = respuesta_corregida is not None and respuesta_paso != respuesta_corregida
     $ texto_anterior = tx(correccion.aviso_anterior(aviso, partida.repaso))
     frame:
@@ -341,7 +360,8 @@ screen aviso_respuesta(aviso):
             yfit True
             if anterior:
                 text tx(aviso) size medidas_material.TAMANO_AVISO color "#0000"
-                text texto_anterior size medidas_material.TAMANO_AVISO_ANTERIOR color COLOR_AVISO_ANTERIOR
+                $ aviso_corto = correccion.aviso_sin_marca(paso, marcas_paso, aviso, respuesta_paso, respuesta_corregida)
+                text tx(correccion.aviso_anterior(aviso_corto, partida.repaso)) size medidas_material.TAMANO_AVISO_ANTERIOR color COLOR_AVISO_ANTERIOR
             else:
                 text tx(aviso) id "aviso_actual" size medidas_material.TAMANO_AVISO color COLOR_AVISO
                 if respuesta_corregida is not None:
@@ -375,7 +395,7 @@ screen reto(reto_id, indice, aviso):
             spacing medidas_material.SEPARACION_PASO
             text tx(paso["pregunta"]) size 24
             if aviso:
-                use aviso_respuesta(aviso)
+                use aviso_respuesta(aviso, paso)
             use expression ("respuesta_" + paso["tipo"]) pass (paso)
     hbox:
         pos (610, 636)

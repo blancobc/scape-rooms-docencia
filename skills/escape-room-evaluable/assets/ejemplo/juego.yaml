@@ -321,7 +321,7 @@ retos:
         explicaciones:
           copia_sin_comillas: Son las palabras exactas de Vega. Sin comillas, parece que la frase la ha escrito el grupo.
           comillas_sin_copia: Las comillas prometen las palabras exactas, y Vega no escribió eso.
-          falta_la_pagina: En una frase copiada, la página permite encontrarla en el libro. Mira las normas.
+          falta_la_pagina: La página permite encontrar la frase copiada en el libro. Mira las normas.
           falta_el_anio: La página no basta. Sin el año no se sabe de qué obra es.
           idea_sin_cita: Está contada con otras palabras, pero la conclusión es del experimento de otra persona. También se cita.
           otro: Compara cada hueco con las normas y comprueba que no falta ningún dato.
@@ -361,7 +361,7 @@ retos:
           vega=1, ibanez=2, mora-2021=3: por_titulo
           mora-2019=1, ibanez=4: por_anio
         explicaciones:
-          anios_al_reves: Los apellidos están bien. Fíjate en las dos obras de Mora y en lo que dice la pizarra sobre el año.
+          anios_al_reves: Son dos obras de Mora. Fíjate en lo que dice la pizarra sobre el año.
           por_titulo: Has seguido el orden alfabético de los títulos. En esta lista manda el apellido.
           por_anio: Has empezado por la obra más antigua. El año solo se mira cuando se repite el apellido.
           otro: Ordena primero los apellidos. Mira el año solo si el apellido se repite.

@@ -29,10 +29,14 @@ screen opciones_fila(paso, numero_fila, fila, medidas):
         spacing medidas_material.SEPARACION_OPCIONES
         box_wrap_spacing medidas_material.SEPARACION_LINEAS_OPCIONES
         for numero_opcion, opcion in enumerate(paso["opciones"]):
+            $ mal = respuesta_paso.get(fila["id"]) == opcion and esta_mal(paso, fila["id"])
             textbutton tx(opcion):
                 id ("fila_%d_%d" % (numero_fila, numero_opcion))
                 style "casilla"
                 padding (medidas_material.MARGEN_OPCION, medidas["margen_opcion"])
                 text_size medidas_material.tamano_opcion(paso)
+                selected_background Solid(COLOR_MAL if mal else COLOR_ACENTO)
+                text_selected_color (COLOR_TEXTO if mal else COLOR_FONDO)
+                foreground (sello_mal(paso, fila["id"]) if mal else None)
                 selected respuesta_paso.get(fila["id"]) == opcion
                 action SetDict(respuesta_paso, fila["id"], opcion)

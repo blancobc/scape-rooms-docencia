@@ -278,7 +278,7 @@ retos:
           f2=Aceptado: solo_primera_guarda
           f2=Ninguna: limite_ninguna
         explicaciones:
-          lectura_guardas: "Revisa los vasos de 7,9 y 8,1 cm: compara cada altura con las dos guardas, una por una."
+          lectura_guardas: "Compara esa altura con las dos guardas, una por una."
           limite_rechazado: "Ese es el síntoma que vio el técnico, pero evalúa las dos guardas con 8,0 cm: ¿cuántas se cumplen?"
           solo_primera_guarda: "Con 8,0 cm se cumple [altura ≥ 8], pero no te quedes ahí: comprueba también la otra guarda."
           limite_ninguna: ≥ y ≤ incluyen el valor límite. Comprueba de nuevo qué pasa con 8,0 cm.

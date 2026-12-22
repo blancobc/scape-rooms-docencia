@@ -167,7 +167,7 @@ screen lectura_diagrama(reto_id, datos, indice, paso, aviso):
             spacing 12
             text tx(paso["pregunta"]) size 24
             if aviso:
-                use aviso_respuesta(aviso)
+                use aviso_respuesta(aviso, paso)
             use expression ("respuesta_" + paso["tipo"]) pass (paso)
     hbox:
         pos (550, 640)

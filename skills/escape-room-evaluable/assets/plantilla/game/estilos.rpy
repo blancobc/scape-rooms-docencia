@@ -2,6 +2,10 @@ define COLOR_TEXTO = "#fff6e5"
 define COLOR_ACENTO = "#a6ead5"
 define COLOR_AVISO = "#ffb1a7"
 define COLOR_AVISO_ANTERIOR = "#b3a3a0"
+# Lo que está mal: normal y, si además es el hueco o el campo activo, claro.
+define COLOR_MAL = "#8f2f2f"
+define COLOR_MAL_ACTIVO = "#ffb1a7"
+define COLOR_BORDE = "#ffd84a"
 define COLOR_FONDO = "#10292e"
 define -60 FUENTE_CODIGO = "fuentes/DejaVuSansMono.ttf"
 

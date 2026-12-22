@@ -32,14 +32,17 @@ init python:
 screen hueco(paso, datos, activo, tamano, ancho, veces=0):
     $ puesta = respuesta_paso.get(datos["id"])
     $ elegido = activo == datos["id"]
+    $ mal = esta_mal(paso, datos["id"])
+    $ fondo_elegido = COLOR_MAL_ACTIVO if mal else COLOR_ACENTO
     button:
         id ("hueco_" + datos["id"] + ("_%d" % veces if veces else ""))
         xminimum ancho
         xmaximum medidas_material.ANCHO_MAXIMO_HUECO
         yminimum medidas_material.ALTO_HUECO
         padding (medidas_material.MARGEN_HUECO, 3)
-        background Solid(COLOR_ACENTO if elegido else "#316760")
-        hover_background Solid(COLOR_ACENTO if elegido else "#3f8077")
+        background Solid(fondo_elegido if elegido else COLOR_MAL if mal else "#316760")
+        hover_background Solid(fondo_elegido if elegido else "#a84040" if mal else "#3f8077")
+        foreground (sello_mal(paso, datos["id"], COLOR_FONDO if elegido else COLOR_TEXTO) if mal else None)
         action SetVariable("hueco_activo", datos["id"])
         if puesta is None:
             text "?" size tamano color (COLOR_FONDO if elegido else COLOR_TEXTO) align (0.5, 0.5)

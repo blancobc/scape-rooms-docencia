@@ -82,7 +82,7 @@ Escribe `informe.md`, `partidas.csv`, `conceptos.csv`, `retos.csv`, `pasos.csv` 
 
 **Qué mirar, en este orden:**
 
-1. **Acierto a la primera por concepto.** Es lo que mejor indica qué se sabe.
+1. **Acierto a la primera por concepto.** Es lo que mejor indica qué se sabe. No le afecta que el juego marque los fallos, porque ocurre después.
 2. **Error más frecuente de cada paso.** Dice qué confusión hay detrás y qué explicar en clase.
 3. **`otro` muy repetido.** Hay un error que nadie previó. Mira qué respondieron en el CSV y propón añadirlo.
 4. **Pistas y tiempo.** Muchas pistas con pocos errores suele indicar que no se encontraba el material, no que faltara el concepto.
@@ -99,4 +99,6 @@ Escribe `informe.md`, `partidas.csv`, `conceptos.csv`, `retos.csv`, `pasos.csv` 
 - **No atribuyas mejoras al juego:** no hay grupo de comparación.
 - El tiempo de un reto incluye lo que se haga entre medias. Usa la mediana.
 - En repaso, el límite de dos intentos cambia el acierto final. No lo compares con adquisición.
+- **Desde el segundo intento es más fácil acertar,** porque el juego marca qué partes están mal. En repaso, por eso, el acierto final dice menos que antes: fíjate en el acierto a la primera.
+- **No compares los intentos ni el acierto final con partidas de versiones anteriores,** que no marcaban los fallos. El CSV no indica con cuál se jugó: guíate por la fecha en que repartiste el juego.
 - La decisión del ODS no tiene aciertos: describe el reparto.

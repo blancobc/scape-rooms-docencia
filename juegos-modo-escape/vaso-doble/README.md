@@ -27,14 +27,27 @@ El análisis de la skill lee los dos formatos, pero hace un informe de cada uno:
 
 ## Jugar
 
-Hacen falta Python con PyYAML y el SDK de Ren'Py (probado con la versión 8.6.2). Desde la raíz del repositorio:
+No hace falta instalar nada. El paquete es el de la versión `plantilla`:
+
+1. Descarga [vaso-doble-escape-pc.zip](vaso-doble-escape-pc.zip) (51 MB). Sirve para Windows y Linux.
+2. Descomprímelo entero antes de abrir el juego.
+3. **En Windows,** abre `vaso-doble-escape.exe`. Puede salir un aviso de editor desconocido, porque el programa no está firmado: pulsa «Más información» y «Ejecutar de todas formas».
+4. **En Linux,** ejecuta `vaso-doble-escape.sh`.
+
+Al terminar, el botón «Abrir carpeta del CSV» enseña el archivo que hay que entregar.
+
+## Modificarlo con Ren'Py
+
+Para cambiar el juego hacen falta Python con PyYAML y el SDK de Ren'Py (probado con la versión 8.6.2). Desde la raíz del repositorio:
 
 ```bash
 python3 skills/escape-room-evaluable/scripts/crear_juego.py juegos-modo-escape/vaso-doble/plantilla
 <sdk>/renpy.sh juegos-modo-escape/vaso-doble/plantilla/renpy
 ```
 
-La primera orden crea la carpeta `renpy/`, que git ignora. El piloto se abre directamente, sin crearlo, como explica su [README](piloto/README.md).
+La primera orden crea la carpeta `renpy/`, que git ignora. Los cambios se hacen en los archivos de `plantilla/`. Para repartir la versión modificada hay que [exportarla](../../skills/escape-room-evaluable/references/renpy.md#7-publicar): el ZIP no se actualiza solo.
+
+El piloto no tiene paquete: se abre con Ren'Py directamente, sin crearlo, como explica su [README](piloto/README.md).
 
 En `plantilla/`, [juego.yaml](plantilla/juego.yaml) lleva las salas, los retos, las encuestas y los ajustes, y contiene las respuestas; [guion.rpy](plantilla/guion.rpy), los diálogos, la decisión y los finales; y [pruebas.rpy](plantilla/pruebas.rpy), las partidas automáticas.
 

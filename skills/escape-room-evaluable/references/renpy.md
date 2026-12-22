@@ -264,12 +264,32 @@ Después, una persona tiene que jugar la partida entera. Las pruebas no dicen si
 ## 7. Publicar
 
 1. Crea el juego otra vez **sin** `--pruebas`.
-2. **Escritorio:** «Generar distribuciones» en el lanzador de Ren'Py.
+2. **Escritorio:** «Generar distribuciones» en el lanzador de Ren'Py, o por órdenes, como se explica abajo.
 3. **Web:** «Web» en el lanzador. El ZIP lleva `index.html` en la raíz.
 4. **Prueba el resultado real,** no solo que se haya generado: una partida entera en el navegador, con la descarga del CSV, y dentro de la plataforma donde lo verá el alumnado (itch.io o Moodle). Está sin comprobar.
 5. **Declara el uso de IA** en las imágenes, también en la ficha de la plataforma.
 6. Revisa que no haya CSV de pruebas ni material que no se pueda publicar.
 
 No publiques en ningún servicio si el docente no lo ha pedido.
+
+### Exportar por órdenes
+
+Para Windows y Linux, con el juego ya creado (probado con Ren'Py 8.6.2):
+
+```bash
+RENPY_PATH_TO_SAVES=<carpeta temporal> <sdk>/renpy.sh <sdk>/launcher distribute <juego>/renpy --destination <carpeta de salida> --package pc --no-update
+```
+
+- **Resultado:** `<id>-pc.zip`, con el `id` de `juego.yaml`. Sirve para los dos sistemas y ocupa unos 50 MB, casi todo del motor.
+- **No exportes dos juegos a la vez con el mismo SDK.** El lanzador los mezcla: un paquete puede salir con el contenido del otro juego y sin dar ningún error. Hazlo de uno en uno, o con una copia del SDK para cada uno.
+- **Mira qué lleva dentro:** `game/datos_juego.json` tiene que ser el del juego, y no puede haber `pruebas.rpy`, CSV ni partidas guardadas.
+- **Las respuestas van en ese archivo,** que se lee con cualquier editor. Díselo al docente.
+- **Partidas automáticas con el paquete:** descomprímelo en una carpeta temporal, copia `pruebas.rpy` en su `game/` y ejecuta lo siguiente. La carpeta del paquete se repite antes de `--savedir`:
+
+```bash
+<paquete>/<id>.sh <paquete> --savedir <carpeta temporal> test default
+```
+
+- **En Windows** puede salir un aviso de editor desconocido, porque el `.exe` no está firmado. Avisa al docente y al alumnado.
 
 Documentación oficial: https://www.renpy.org/doc/html/web.html y https://itch.io/docs/creators/html5

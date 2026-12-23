@@ -1,0 +1,978 @@
+# Fase 2: ocho kits de la universidad, cinco personajes y objetos comunes. 85 imágenes finales.
+# Cómo se usa: references/produccion.md. Los textos en inglés son lo que recibe el modelo;
+# el cierre de estilo de cada tipo lo añade generar.py (se ve con --simular).
+#
+# Usa siempre --solo: el orden de la lista es el de producción, por bloques, y entre uno y otro
+# decide el usuario.
+#
+# Criterios de esta fase:
+#   - Cada kit tiene una capa en la sala (un objeto grande, lejos del punto de interés) y otra en la
+#     vista cercana (lo que el jugador se lleva). Lo pequeño no sale bien en una sala entera.
+#   - Las vistas de un interior (cajón, armario abierto) se crean desde cero. Las que enseñan un mueble
+#     de la sala parten de un recorte de ella («-encuadre»).
+#   - Las vistas se llaman <kit>-<vista>, para saber de qué sala son.
+#   - El icono de inventario repite forma y color de su capa.
+#   - Nada oscuro en el inventario: la barra es #103c3b y no se vería.
+#   - El vidrio se pide opaco: si es transparente, deja pasar el magenta del fondo.
+#   - Las zonas previstas están en comentarios. Las coordenadas se miden sobre la imagen elegida.
+
+trabajo: ~/IA/escape-assets/fase-2     # originales y hojas de revisión, fuera del repositorio
+
+assets:
+
+  # ============================================================================
+  # BLOQUE 0 · Prueba de cambio de ropa
+  # ============================================================================
+  # Las dos caras neutras hacen falta de todos modos. La ropa va con «final: false»: aquí solo se
+  # prueba el método, y la ropa de oficios se producirá en la fase 3. «conservar» es obligatorio
+  # aquí: el texto de serie pide mantener la misma ropa y contradiría el cambio.
+
+  - id: tecnico-neutro
+    tipo: personaje
+    uso: Técnico informático. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A man about 30 years old, a university IT technician.
+      Short tousled dark brown hair, short neat beard, brown eyes, smooth matte skin.
+      Plain light grey polo shirt with short sleeves and a buttoned collar. No glasses, no earrings, no badge.
+
+  - id: profesora-neutra
+    tipo: personaje
+    uso: Profesora y experta. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A woman about 40 years old, a university professor, with brown skin.
+      Curly black hair tied up in a high bun, dark brown eyes, smooth matte skin.
+      Dark burgundy blazer with long sleeves, open over a plain cream blouse. No glasses, no earrings, no necklace.
+
+  # Fácil: una prenda por encima de la que ya lleva.
+  - id: tecnico-bata
+    tipo: personaje
+    de: tecnico-neutro
+    final: false
+    lote: 4
+    uso: Prueba de ropa, nivel fácil. Bata abierta sobre el polo.
+    cambio: >-
+      Change only his clothes: he now wears a plain white lab coat with long sleeves, open at the front,
+      over the same light grey polo shirt. The lab coat has simple lapels and no pocket, no pen and no badge
+    conservar: >-
+      same person, same face, same calm expression, same hair, same beard, same skin tone, same neck,
+      same body size, same pose with both arms at the sides, same framing, same drawing style
+      and same flat background color
+
+  # Medio: otra prenda, que cubre más.
+  - id: tecnico-mono
+    tipo: personaje
+    de: tecnico-neutro
+    final: false
+    lote: 4
+    uso: Prueba de ropa, nivel medio. Mono de trabajo en lugar del polo.
+    cambio: >-
+      Change only his clothes: instead of the polo shirt, he now wears a plain navy blue work coverall
+      with long sleeves, a simple collar and one front zipper. No pockets, no tools and no badge
+    conservar: >-
+      same person, same face, same calm expression, same hair, same beard, same skin tone, same neck,
+      same body size, same pose with both arms at the sides, same framing, same drawing style
+      and same flat background color
+
+  # Difícil: otra prenda, que descubre piel que en la original no se ve.
+  - id: profesora-sanitaria
+    tipo: personaje
+    de: profesora-neutra
+    final: false
+    lote: 4
+    uso: Prueba de ropa, nivel difícil. Uniforme sanitario de manga corta en lugar de la americana.
+    cambio: >-
+      Change only her clothes: instead of the blazer and the blouse, she now wears a plain teal medical scrub top
+      with a V-neck and short sleeves. Her bare forearms are visible, with the same brown skin as her face.
+      No pocket, no stethoscope and no badge
+    conservar: >-
+      same person, same face, same calm expression, same curly hair in a high bun, same skin tone, same neck,
+      same body size, same pose with both arms at the sides, same framing, same drawing style
+      and same flat background color
+
+  # Una expresión sobre la ropa cambiada: comprueba que las dos ediciones se suman.
+  - id: tecnico-bata-contento
+    tipo: personaje
+    de: tecnico-bata
+    final: false
+    uso: Prueba de ropa. Expresión sobre la bata.
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with his eyes open"
+    # El texto de serie dice «same wrinkles» y a un personaje joven le dibuja arrugas.
+    conservar: >-
+      same young man about 30 years old, same smooth clean skin, same simple flat face shading,
+      same short beard only along the jaw and chin, same clean-shaven bare skin between nose and mouth, same hair,
+      same clothes, same pose, same framing, same drawing style and same flat background color
+
+  # ============================================================================
+  # BLOQUE 1 · Dos kits piloto: despacho y laboratorio de informática
+  # ============================================================================
+  # Entre los dos prueban lo nuevo: capa que esconde algo, capa en una vista cercana, vista de un
+  # interior desde cero y vista a partir de un recorte.
+
+  # --- despacho ---------------------------------------------------------------
+  # Zonas previstas: estanteria (Estantería), cuadro (Cuadro), globo (Globo terráqueo), escritorio (Escritorio).
+  - id: despacho
+    tipo: sala
+    uso: Despacho de un profesor, de día.
+    contenido: >-
+      A tidy university professor's office in the daytime, wide view.
+      On the left, against the wall, one tall wooden bookcase full of books with plain spines.
+      In the center of the back wall, at eye level, one large framed painting of a simple mountain landscape,
+      hanging alone with plenty of empty wall around it.
+      Below the painting and in front of the wall, standing alone on the floor, one small globe on a wooden stand.
+      On the right, one large wooden desk seen from the front, with three closed drawers with round brass handles,
+      and a brown leather chair behind it. On the desk, only one green desk lamp.
+      On the far right, one window with white blinds.
+      The floor in front is clear and empty.
+    zonas:
+      - {id: estanteria, etiqueta: Estantería, x: 0, y: 70, ancho: 328, alto: 570}
+      - {id: cuadro, etiqueta: Cuadro, x: 505, y: 115, ancho: 262, alto: 198}
+      - {id: globo, etiqueta: Globo terráqueo, x: 435, y: 400, ancho: 108, alto: 200}
+      - {id: escritorio, etiqueta: Escritorio, x: 690, y: 430, ancho: 530, alto: 210}
+
+  # Al apartar el cuadro aparece la caja fuerte: la sala final lleva la caja y la capa es el cuadro.
+  # Es una sola zona («cuadro»), del tamaño del cuadro; el juego le cambia la etiqueta.
+  - id: cuadro
+    tipo: capa
+    sala: despacho
+    uso: Cuadro de la pared. Al quitarlo aparece una caja fuerte.
+    cambio: >-
+      The framed painting is gone. In its place, in the center of that same wall area, there is one small square
+      grey metal wall safe, smaller than the painting, with one plain round dial and one small handle.
+      Around the safe there is only clean wall
+    conservar: >-
+      same wall color, same bookcase, same globe, same desk, same chair, same lamp, same window, same positions,
+      same camera angle, same colors and same drawing style
+
+  # Zonas previstas: agenda (Agenda), sobres (Sobres), sello (Sello), tinta (Tampón de tinta).
+  - id: despacho-cajon
+    tipo: sala
+    uso: Vista cercana del despacho. Cajón del escritorio abierto, visto desde arriba.
+    contenido: >-
+      Close-up view from directly above of one open wooden desk drawer that fills the whole image.
+      The drawer is the same warm brown wood as an office desk, with a clean flat bottom.
+      Inside, well separated from each other: on the left, one large closed brown leather diary with a strap;
+      in the center, one small stack of blank cream envelopes;
+      on the upper right, one wooden rubber stamp with a round handle;
+      on the lower right, one round closed metal ink pad tin.
+    zonas:
+      - {id: agenda, etiqueta: Agenda, x: 198, y: 175, ancho: 300, alto: 398}
+      - {id: sobres, etiqueta: Sobres, x: 550, y: 265, ancho: 220, alto: 195}
+      - {id: sello, etiqueta: Sello, x: 845, y: 150, ancho: 152, alto: 155}
+      - {id: tinta, etiqueta: Tampón de tinta, x: 828, y: 392, ancho: 184, alto: 178}
+
+  - id: agenda-cajon
+    tipo: capa
+    sala: despacho-cajon
+    uso: Agenda del cajón. Pasa al inventario (objeto «agenda»).
+    cambio: Remove the brown leather diary and its shadow from the drawer, leaving only the clean wooden bottom
+
+  # --- laboratorio-informatica ------------------------------------------------
+  # Zonas previstas: ordenadores (Ordenadores), pizarra (Pizarra), taquilla (Taquilla),
+  # puesto (Puesto del profesor), mochila (Mochila).
+  - id: laboratorio-informatica
+    tipo: sala
+    uso: Aula de ordenadores de la facultad.
+    contenido: >-
+      A bright modern university computer lab, wide view.
+      On the left, against the wall, one long white desk with three black computer monitors in a row, all turned off.
+      In the center of the back wall, one large empty whiteboard.
+      To the right of the whiteboard, against the back wall, one tall grey metal locker with a closed door.
+      On the right, in front, one large separate light wood desk. On this desk, one big black computer monitor
+      turned off, one plain light grey keyboard and one large white computer tower.
+      In the center left of the floor, standing alone and far from the desks, one mustard yellow backpack.
+      The floor in front is clear and empty.
+    zonas:
+      - {id: ordenadores, etiqueta: Ordenadores, x: 0, y: 262, ancho: 314, alto: 245}
+      - {id: pizarra, etiqueta: Pizarra, x: 318, y: 133, ancho: 342, alto: 197}
+      - {id: taquilla, etiqueta: Taquilla, x: 713, y: 150, ancho: 195, alto: 232}
+      - {id: puesto, etiqueta: Puesto del profesor, x: 908, y: 228, ancho: 352, alto: 290}
+      - {id: mochila, etiqueta: Mochila, x: 402, y: 402, ancho: 138, alto: 225}
+
+  - id: mochila
+    tipo: capa
+    sala: laboratorio-informatica
+    uso: Mochila olvidada en el suelo. Contiene un objeto pequeño (memoria USB, tarjeta, nota…).
+    cambio: Remove the yellow backpack and its shadow, leaving only the clean floor
+
+  #   elegir.py L laboratorio-informatica-encuadre --recortar laboratorio-informatica X Y ANCHO ALTO
+  # 16:9, alrededor del puesto de la derecha y sin la mochila. Con la sala ya limpia.
+  - id: laboratorio-informatica-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado del puesto del profesor. Se hace con elegir.py --recortar.
+    contenido: Crop of the computer lab.   # no se genera
+
+  # Zonas previstas: pantalla (Pantalla), teclado (Teclado), torre (Ordenador), usb (Memoria USB).
+  - id: laboratorio-informatica-puesto
+    tipo: sala
+    de: laboratorio-informatica-encuadre
+    lote: 4
+    uso: Vista cercana del laboratorio de informática. Puesto con monitor, para un reto en pantalla.
+    cambio: >-
+      Redraw this image with crisp clean dark outlines and sharp details.
+      The monitor is a smooth plain black glass, turned off.
+      On the empty desk surface, next to the keyboard, lies one large thick blue USB stick with a metal connector
+    conservar: >-
+      same desk, same monitor, same keyboard, same white computer tower, same wall, same positions, same framing,
+      same camera angle, same colors and same drawing style
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 490, y: 66, ancho: 408, alto: 330}
+      - {id: teclado, etiqueta: Teclado, x: 318, y: 400, ancho: 520, alto: 122}
+      - {id: torre, etiqueta: Ordenador, x: 900, y: 160, ancho: 332, alto: 360}
+      - {id: usb, etiqueta: Memoria USB, x: 700, y: 524, ancho: 230, alto: 72}
+
+  - id: usb-puesto
+    tipo: capa
+    sala: laboratorio-informatica-puesto
+    uso: Memoria USB sobre la mesa. Pasa al inventario (objeto «memoria-usb»).
+    cambio: Remove the blue USB stick and its shadow, leaving only the clean desk surface
+
+  # ============================================================================
+  # BLOQUE 2 · Los otros seis kits
+  # ============================================================================
+
+  # --- sala-servidores --------------------------------------------------------
+  # Primera sala sin ventanas. El cierre de estilo pide «soft daylight»: comprueba que no las inventa.
+  # Zonas previstas: armarios (Armarios de servidores), puerta (Puerta), consola (Consola),
+  # armario (Armario abierto), herramientas (Caja de herramientas).
+  - id: sala-servidores
+    tipo: sala
+    uso: Sala de servidores, sin ventanas.
+    contenido: >-
+      A clean closed server room with plain white walls and no windows, evenly lit by white ceiling lamps, wide view.
+      On the left, a row of three tall black server cabinets with closed doors and a few small green lights.
+      In the center of the back wall, one closed grey metal door.
+      To the right of the door, one small metal desk with one blank dark monitor.
+      On the right, in front, one separate tall black server cabinet with its door open, showing metal trays inside.
+      In the center left of the floor, standing alone, one large red metal toolbox with a handle.
+      The floor in front is clear and empty.
+    zonas:
+      - {id: armarios, etiqueta: Armarios de servidores, x: 0, y: 118, ancho: 330, alto: 522}
+      - {id: puerta, etiqueta: Puerta, x: 557, y: 199, ancho: 143, alto: 305}
+      - {id: consola, etiqueta: Consola, x: 728, y: 335, ancho: 210, alto: 186}
+      - {id: armario, etiqueta: Armario abierto, x: 973, y: 163, ancho: 261, alto: 477}
+      - {id: herramientas, etiqueta: Caja de herramientas, x: 333, y: 503, ancho: 212, alto: 137}
+
+  - id: caja-herramientas
+    tipo: capa
+    sala: sala-servidores
+    lote: 4
+    uso: Caja de herramientas en el suelo. Contiene el destornillador, la linterna u otro objeto.
+    cambio: Remove the red metal toolbox and its shadow, leaving only the clean floor
+
+  # Zonas previstas: pantalla (Pantalla), conexiones (Conexiones), bandejas (Discos), disco (Disco suelto).
+  - id: sala-servidores-armario
+    tipo: sala
+    uso: Vista cercana de la sala de servidores. Interior del armario, con pantalla y conexiones.
+    contenido: >-
+      Close-up front view of the inside of an open black server cabinet, seen straight on and filling the whole image.
+      In the upper half, one very large blank dark screen with a light grey metal frame.
+      Below the screen, one plain smooth light grey panel with a row of six large empty square sockets.
+      At the bottom left, three identical slim upright rectangular computer drive modules side by side in their slots,
+      light grey metal, each with a flat plain smooth front and one small vertical lever handle.
+      At the bottom right, separated from the others by a wide empty dark gap, one single larger computer drive module
+      of the same light grey metal, a thick solid closed metal box with a flat plain smooth front and one lever handle,
+      sticking halfway out of its dark rectangular slot.
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 238, y: 66, ancho: 790, alto: 250}
+      - {id: conexiones, etiqueta: Conexiones, x: 200, y: 338, ancho: 866, alto: 92}
+      - {id: bandejas, etiqueta: Discos, x: 280, y: 450, ancho: 228, alto: 190}
+      - {id: disco, etiqueta: Disco suelto, x: 782, y: 450, ancho: 246, alto: 190}
+
+  - id: disco-armario
+    tipo: capa
+    sala: sala-servidores-armario
+    lote: 4
+    uso: Disco a medio sacar. Pasa al inventario (objeto «disco-duro»).
+    cambio: >-
+      The single pulled-out metal drive module at the bottom right is gone. In its place there is only one empty dark
+      rectangular slot in the cabinet
+
+  # --- biblioteca -------------------------------------------------------------
+  # Zonas previstas: estanteria (Estantería), mesa (Mesa de lectura), corcho (Tablón), fichero (Fichero),
+  # carrito (Carrito de libros).
+  - id: biblioteca
+    tipo: sala
+    uso: Biblioteca de la universidad, sin público.
+    contenido: >-
+      A quiet university library in the daytime, wide view.
+      On the left, one tall dark wood bookcase full of books with plain spines.
+      In the center background, one tall window with green trees outside. In front of the window, one long wooden
+      reading table with one green desk lamp on it.
+      To the right of the window, on the wall, one empty cork board with a wooden frame.
+      On the right, in front, one wide wooden card catalog cabinet with rows of small closed drawers with plain smooth fronts and brass handles.
+      In the center left of the floor, standing alone, one small metal book cart with two rows of books with plain spines.
+      The floor in front is clear and empty.
+    zonas:
+      - {id: estanteria, etiqueta: Estantería, x: 0, y: 70, ancho: 250, alto: 570}
+      - {id: mesa, etiqueta: Mesa de lectura, x: 506, y: 375, ancho: 284, alto: 195}
+      - {id: corcho, etiqueta: Tablón, x: 700, y: 156, ancho: 172, alto: 150}
+      - {id: fichero, etiqueta: Fichero, x: 898, y: 130, ancho: 382, alto: 510}
+      - {id: carrito, etiqueta: Carrito de libros, x: 314, y: 398, ancho: 190, alto: 242}
+
+  - id: carrito-libros
+    tipo: capa
+    sala: biblioteca
+    lote: 4
+    uso: Carrito de libros. Al apartarlo deja paso o descubre un objeto.
+    cambio: Remove the metal book cart with all its books and its shadow, leaving only the clean floor
+
+  # Zonas previstas: libros (Libros antiguos), caja (Caja de madera), libro-rojo (Libro rojo),
+  # libros-balda (Libros de la balda: al final son dos, de pie).
+  - id: biblioteca-estanteria
+    tipo: sala
+    uso: Vista cercana de la biblioteca. Dos baldas de la estantería.
+    contenido: >-
+      Close-up front view of one dark chestnut brown wood bookcase, evenly lit, seen straight on and filling the
+      whole image, with two wide shelves. The back panel and the shelves are the same muted dark chestnut brown wood.
+      The upper shelf is full of thick old books with plain spines in brown, dark green and blue.
+      On the lower shelf, well separated from each other: on the left, one closed wooden box with a plain smooth front and a brass keyhole;
+      in the center, three books leaning on each other;
+      on the right, standing alone with empty space around it, one very thick red book with one gold band on its spine.
+    zonas:
+      - {id: libros, etiqueta: Libros antiguos, x: 98, y: 68, ancho: 1090, alto: 170}
+      - {id: caja, etiqueta: Caja de madera, x: 136, y: 458, ancho: 300, alto: 180}
+      - {id: libros-balda, etiqueta: Libros de la balda, x: 548, y: 426, ancho: 160, alto: 202}
+      - {id: libro-rojo, etiqueta: Libro rojo, x: 860, y: 368, ancho: 202, alto: 270}
+
+  - id: libro-estanteria
+    tipo: capa
+    sala: biblioteca-estanteria
+    lote: 4
+    uso: Libro rojo de la balda. Pasa al inventario (objeto «libro»).
+    cambio: >-
+      Remove the thick red book standing alone on the right of the lower shelf, leaving only the empty dark chestnut brown wood shelf
+
+  # --- aula-magistral ---------------------------------------------------------
+  # Zonas previstas: puerta (Puerta), atril (Atril), pizarra (Pizarra), mesa (Mesa del profesor), maletin (Maletín).
+  - id: aula-magistral
+    tipo: sala
+    uso: Aula grande, vista desde la primera fila.
+    contenido: >-
+      The front of a large university lecture hall, wide view.
+      In the middle of the empty floor, in the foreground, standing alone with empty floor all around it,
+      one large light tan leather briefcase with a handle and a plain smooth front.
+      In the center of the front wall, one very wide empty dark green chalkboard with a wooden frame.
+      On the far left of the wall, one closed wooden double door.
+      Against the wall, between the door and the chalkboard, one tall narrow wooden lectern with a plain smooth front.
+      On the right, one large wooden teacher's desk, seen slightly from above, with its whole top visible and empty.
+      The rest of the floor is clear and empty, with no seats.
+    zonas:
+      - {id: puerta, etiqueta: Puerta, x: 70, y: 66, ancho: 220, alto: 318}
+      - {id: atril, etiqueta: Atril, x: 345, y: 220, ancho: 122, alto: 196}
+      - {id: pizarra, etiqueta: Pizarra, x: 470, y: 66, ancho: 504, alto: 198}
+      - {id: mesa, etiqueta: Mesa del profesor, x: 916, y: 288, ancho: 344, alto: 230}
+      - {id: maletin, etiqueta: Maletín, x: 550, y: 450, ancho: 186, alto: 190}
+
+  - id: maletin
+    tipo: capa
+    sala: aula-magistral
+    lote: 4
+    uso: Maletín en el suelo. Contiene un objeto o un documento.
+    cambio: Remove the light tan leather briefcase and its shadow, leaving only the clean floor
+
+  - id: aula-magistral-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado de la mesa del profesor, con parte de la pizarra. Se hace con elegir.py --recortar.
+    contenido: Crop of the lecture hall.   # no se genera
+
+  # Zonas previstas: pizarra (Pizarra), tizas (Tizas), mando (Mando), papeles (Papeles).
+  - id: aula-magistral-mesa
+    tipo: sala
+    de: aula-magistral-encuadre
+    lote: 4
+    uso: Vista cercana del aula magistral. Mesa del profesor, con la pizarra detrás para el reto.
+    cambio: >-
+      Redraw this image with thin clean dark outlines, same line thickness as in the original image, and sharp details.
+      On the top of the desk there are now three things, well separated from each other:
+      on the left, one open box with thick white chalk sticks; in the center, one long narrow light grey television remote control
+      lying flat on the desk, pointing diagonally, with two rows of plain blank round dark grey buttons; on the right, one stack of blank white paper sheets
+    conservar: >-
+      same wooden desk, same empty dark green chalkboard, same wall, same positions, same framing,
+      same camera angle, same colors and same drawing style
+    zonas:
+      - {id: pizarra, etiqueta: Pizarra, x: 0, y: 66, ancho: 482, alto: 312}
+      - {id: tizas, etiqueta: Tizas, x: 384, y: 404, ancho: 172, alto: 126}
+      - {id: mando, etiqueta: Mando, x: 558, y: 460, ancho: 234, alto: 102}
+      - {id: papeles, etiqueta: Papeles, x: 832, y: 434, ancho: 258, alto: 126}
+
+  - id: mando-mesa
+    tipo: capa
+    sala: aula-magistral-mesa
+    lote: 4
+    uso: Mando sobre la mesa. Pasa al inventario (objeto «mando-proyector»).
+    cambio: Remove the light grey remote control and its shadow, leaving only the clean top of the wooden desk
+
+  # --- laboratorio-quimica ----------------------------------------------------
+  # Zonas previstas: campana (Campana extractora), armario (Armario de reactivos), extintor (Extintor),
+  # mesa (Mesa de trabajo), bidon (Bidón de residuos).
+  - id: laboratorio-quimica
+    tipo: sala
+    uso: Laboratorio de prácticas de química.
+    contenido: >-
+      A bright clean university chemistry laboratory, wide view, seen straight on at eye level, with a flat back wall and
+      vertical lines perfectly upright.
+      In the center left of the empty floor, standing alone and upright with empty floor all around it,
+      one yellow plastic drum with a plain smooth front and a black lid.
+      On the left, against the side wall, one large white fume hood with its glass front closed and nothing inside.
+      In the center of the back wall, one wide cabinet with glass doors and rows of brown bottles with blank white labels.
+      To the right of the cabinet, hanging alone on the wall, one plain smooth red fire extinguisher.
+      On the right, in front, one large white laboratory bench with a long empty top. On the bench there are only two things,
+      far from each other: on the left, one simple metal rack with four large empty glass test tubes in a row;
+      on the right, one white scale with a plain smooth front and a blank dark display.
+      The rest of the floor is clear and empty.
+    zonas:
+      - {id: campana, etiqueta: Campana extractora, x: 80, y: 156, ancho: 202, alto: 380}
+      - {id: armario, etiqueta: Armario de reactivos, x: 468, y: 136, ancho: 268, alto: 378}
+      - {id: extintor, etiqueta: Extintor, x: 878, y: 120, ancho: 88, alto: 158}
+      - {id: mesa, etiqueta: Mesa de trabajo, x: 738, y: 316, ancho: 540, alto: 324}
+      - {id: bidon, etiqueta: Bidón de residuos, x: 314, y: 378, ancho: 152, alto: 250}
+
+  - id: bidon-residuos
+    tipo: capa
+    sala: laboratorio-quimica
+    lote: 4
+    uso: Bidón de residuos. Al apartarlo deja paso o descubre un objeto.
+    cambio: Remove the yellow plastic drum with the black lid and its shadow, leaving only the clean floor
+
+  - id: laboratorio-quimica-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado de la mesa de trabajo. Se hace con elegir.py --recortar.
+    contenido: Crop of the chemistry laboratory.   # no se genera
+
+  # Los tubos se distinguen por color y por altura: una pista no puede depender solo del color.
+  # Zonas previstas: gradilla (Gradilla), balanza (Balanza), matraz (Matraz).
+  - id: laboratorio-quimica-mesa
+    tipo: sala
+    de: laboratorio-quimica-encuadre
+    lote: 4
+    uso: Vista cercana del laboratorio de química. Mesa con gradilla y balanza.
+    cambio: >-
+      Redraw this image with thin clean dark outlines, same line thickness as in the original image, and sharp details.
+      The four large test tubes in the metal rack now hold one plain colored liquid each, like four rising steps from left to
+      right: the first tube has blue liquid only at the very bottom, the second tube is half full of green liquid,
+      the third tube is three quarters full of yellow liquid, and the fourth tube is full to the top with red liquid.
+      In the empty gap between the rack and the white scale, touching neither of them, stands one small conical flask
+      filled with thick teal liquid
+    conservar: >-
+      same white bench, same metal rack, same white scale with a blank dark display, same wall, same positions,
+      same framing, same camera angle, same colors and same drawing style
+    zonas:
+      - {id: gradilla, etiqueta: Gradilla, x: 54, y: 120, ancho: 566, alto: 242}
+      - {id: matraz, etiqueta: Matraz, x: 662, y: 218, ancho: 124, alto: 162}
+      - {id: balanza, etiqueta: Balanza, x: 820, y: 220, ancho: 400, alto: 154}
+
+  - id: matraz-mesa
+    tipo: capa
+    sala: laboratorio-quimica-mesa
+    lote: 4
+    uso: Matraz sobre la mesa. Pasa al inventario (objeto «matraz»).
+    cambio: Remove the conical flask with teal liquid and its shadow, leaving only the clean white bench
+
+  # --- cuarto-tecnico ---------------------------------------------------------
+  # Zonas previstas: estante (Estante), valvula (Válvula), puerta (Puerta), cuadro-electrico (Cuadro eléctrico),
+  # caja (Caja de cartón).
+  - id: cuarto-tecnico
+    tipo: sala
+    uso: Cuarto de instalaciones del edificio, sin ventanas.
+    contenido: >-
+      A clean closed utility room in a basement, with plain light grey concrete walls and no windows,
+      evenly lit by white ceiling lamps, wide view, seen straight on at eye level, with a flat back wall.
+      In the center left of the empty floor, standing alone with empty floor all around it,
+      one large closed cardboard box with plain smooth sides.
+      On the left, against the side wall, one grey metal shelf with a few plain paint cans and plain boxes.
+      In the center of the back wall, two thick horizontal pipes with one large red valve wheel.
+      To the right of the pipes, one closed dark grey metal door.
+      On the right, in front, one large light grey electrical cabinet on the wall, with its door closed and a plain smooth front.
+      The rest of the floor is clear and empty.
+    zonas:
+      - {id: estante, etiqueta: Estante, x: 50, y: 240, ancho: 172, alto: 384}
+      - {id: valvula, etiqueta: Válvula, x: 436, y: 218, ancho: 110, alto: 112}
+      - {id: puerta, etiqueta: Puerta, x: 756, y: 220, ancho: 164, alto: 310}
+      - {id: cuadro-electrico, etiqueta: Cuadro eléctrico, x: 996, y: 174, ancho: 210, alto: 464}
+      - {id: caja, etiqueta: Caja de cartón, x: 306, y: 410, ancho: 224, alto: 230}
+
+  - id: caja-carton
+    tipo: capa
+    sala: cuarto-tecnico
+    lote: 4
+    uso: Caja de cartón en el suelo. Contiene una herramienta u otro objeto.
+    cambio: Remove the large cardboard box and its shadow, leaving only the clean floor
+
+  # Aquí la capa puede funcionar al revés: aparece cuando el jugador coloca el fusible.
+  # Zonas previstas: interruptores (Interruptores), pantalla (Pantalla), cables (Cables), fusible (Portafusibles).
+  - id: cuarto-tecnico-cuadro
+    tipo: sala
+    uso: Vista cercana del cuarto técnico. Interior del cuadro eléctrico.
+    contenido: >-
+      Close-up front view of the inside of an open light grey electrical cabinet, seen straight on and filling the whole image.
+      In the upper half, one row of six identical large plain smooth black switches, evenly spaced, all in the same position.
+      In the lower left, one large blank dark screen with a metal frame.
+      In the lower center, a few thick colored cables.
+      In the lower right, separated from the cables, one wide black fuse holder. Inside it lies one large thick electrical fuse,
+      horizontal: a white ceramic cylinder with one shiny copper colored metal cap on its left end and another on its right end.
+    zonas:
+      - {id: interruptores, etiqueta: Interruptores, x: 220, y: 76, ancho: 770, alto: 146}
+      - {id: pantalla, etiqueta: Pantalla, x: 158, y: 330, ancho: 364, alto: 310}
+      - {id: cables, etiqueta: Cables, x: 526, y: 346, ancho: 204, alto: 294}
+      - {id: fusible, etiqueta: Portafusibles, x: 790, y: 472, ancho: 312, alto: 166}
+
+  - id: fusible-cuadro
+    tipo: capa
+    sala: cuarto-tecnico-cuadro
+    lote: 4
+    uso: Fusible en su sitio. Pasa al inventario o aparece al colocarlo (objeto «fusible»).
+    cambio: >-
+      The white fuse with its two copper caps is gone. On the flat black plate, exactly where the two copper caps were,
+      there are now two small empty light grey metal clips with dark outlines, one on the left and one on the right,
+      and between them only the plain black plate
+
+  # --- archivo ----------------------------------------------------------------
+  # Zonas previstas: estantes (Estantes), lector (Lector de microfilm), puerta (Puerta), archivadores (Archivadores),
+  # cajas (Cajas apiladas).
+  - id: archivo
+    tipo: sala
+    uso: Archivo histórico de la universidad, sin ventanas.
+    contenido: >-
+      A tidy old archive room in a basement, with plain cream walls and no windows, evenly lit by white ceiling lamps, wide view,
+      seen straight on at eye level, with a flat back wall.
+      In the center left of the empty floor, standing alone with empty floor all around it,
+      one neat stack of three closed plain cardboard archive boxes with plain smooth sides.
+      On the left, against the side wall, one tall wooden shelf with rows of closed plain cardboard archive boxes.
+      In the center of the back wall, one small wooden table with one old microfilm reader, a bulky beige machine
+      with a large blank dark screen and a plain smooth body.
+      To the right of the table, one closed wooden door.
+      On the right, in front, three tall dark green metal filing cabinets side by side, with closed drawers with plain smooth fronts.
+      The rest of the floor is clear and empty.
+    zonas:
+      - {id: estantes, etiqueta: Estantes, x: 0, y: 70, ancho: 254, alto: 570}
+      - {id: lector, etiqueta: Lector de microfilm, x: 502, y: 314, ancho: 254, alto: 270}
+      - {id: puerta, etiqueta: Puerta, x: 778, y: 174, ancho: 164, alto: 378}
+      - {id: archivadores, etiqueta: Archivadores, x: 946, y: 142, ancho: 334, alto: 498}
+      - {id: cajas, etiqueta: Cajas apiladas, x: 258, y: 406, ancho: 214, alto: 234}
+
+  - id: cajas-archivo
+    tipo: capa
+    sala: archivo
+    lote: 4
+    uso: Pila de tres cajas de archivo. Contiene un objeto o lo esconde.
+    cambio: Remove the stack of three cardboard boxes standing alone on the floor and its shadow, leaving only the clean floor
+
+  # Zonas: carpetas y carpetas-derecha (Carpetas, a los lados de la roja), carpeta (Carpeta roja), tirador (Tirador),
+  # cerradura (Cerradura).
+  - id: archivo-cajon
+    tipo: sala
+    uso: Vista cercana del archivo. Cajón del archivador abierto.
+    contenido: >-
+      Close-up symmetrical front view, slightly from above, of one open dark green metal filing cabinet drawer that fills the
+      whole image. Inside the drawer there is one row of flat cream colored paper folders, one behind another, all facing the
+      viewer, each with a small blank tab on its top edge.
+      In the middle of the row, one single thin flat bright red paper folder, also facing the viewer, stands up much higher
+      than all the others, so that its upper half is clearly visible.
+      On the plain smooth front of the drawer there are two separate things: in the center, one wide horizontal metal handle;
+      on the far right, away from the handle, one large round steel lock with a keyhole.
+    zonas:
+      - {id: carpetas, etiqueta: Carpetas, x: 212, y: 162, ancho: 200, alto: 248}
+      - {id: carpeta, etiqueta: Carpeta roja, x: 414, y: 108, ancho: 448, alto: 270}
+      - {id: carpetas-derecha, etiqueta: Carpetas, x: 864, y: 162, ancho: 190, alto: 248}
+      - {id: tirador, etiqueta: Tirador, x: 470, y: 545, ancho: 366, alto: 90}
+      - {id: cerradura, etiqueta: Cerradura, x: 1018, y: 524, ancho: 126, alto: 116}
+
+  - id: carpeta-cajon
+    tipo: capa
+    sala: archivo-cajon
+    lote: 4
+    uso: Carpeta roja que sobresale. Pasa al inventario (objeto «carpeta»).
+    cambio: >-
+      Remove the bright red folder from the middle of the drawer, leaving only the cream colored folders,
+      all at the same height
+
+  # ============================================================================
+  # BLOQUE 3 · Personajes: el resto de caras y las expresiones
+  # ============================================================================
+
+  - id: conserje-neutro
+    tipo: personaje
+    uso: Conserje del edificio. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A man about 60 years old, the caretaker of a university building.
+      Short white hair, thick white mustache, blue eyes, a few fine smile lines at the corners of the eyes,
+      smooth matte skin, smooth forehead.
+      Kind and friendly grandfatherly face, softly curved relaxed eyebrows, open eyes and a very faint gentle smile
+      under the mustache.
+      Plain navy blue work coverall with long sleeves, a simple collar and one front zipper, with a plain smooth chest.
+      No glasses, no hat, no badge.
+
+  # El pañuelo va recogido dentro de la rebeca para que no cruce la línea entre cabeza y ropa.
+  - id: alumna-neutra
+    tipo: personaje
+    uso: Alumna, compañera del jugador. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A young adult woman, 21 years old, a university student.
+      She wears a plain light blue headscarf that covers her hair and her neck, neatly tucked into her cardigan.
+      Brown eyes, smooth matte skin.
+      Plain cream knitted cardigan with long sleeves, buttoned up. No glasses, no jewelry, no bag.
+
+  - id: alumno-neutro
+    tipo: personaje
+    uso: Alumno, compañero del jugador. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A young adult man, 21 years old, a university student.
+      Short messy blond hair swept up off the forehead, green eyes, clean-shaven, smooth matte skin.
+      Kind and friendly face, softly curved relaxed eyebrows, open eyes and a very faint gentle smile.
+      Plain orange hoodie with long sleeves and no drawstrings. No glasses, no earrings, no backpack.
+
+  # Todas parten de la cara neutra y se elige pegando solo la cara, dentro del contorno (--zona): así no salen halos. Conserje, profesora y alumna llevan
+  # «conservar» propio: el texto de serie pide «same smooth clean skin, same facial hair, same hair», que al
+  # conserje le quita las arrugas, a la profesora no le corresponde y en la alumna no nombra el pañuelo.
+
+  - id: tecnico-contento
+    tipo: personaje
+    de: tecnico-neutro
+    uso: Técnico contento.
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
+
+  - id: tecnico-preocupado
+    tipo: personaje
+    de: tecnico-neutro
+    uso: Técnico preocupado.
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+
+  - id: tecnico-pensativo
+    tipo: personaje
+    de: tecnico-neutro
+    uso: Técnico pensativo.
+    cambio: "Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+
+  - id: profesora-contenta
+    tipo: personaje
+    de: profesora-neutra
+    uso: Profesora contenta.
+    cambio: "Change only her facial expression: she now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: profesora-preocupada
+    tipo: personaje
+    de: profesora-neutra
+    uso: Profesora preocupada.
+    cambio: "Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: profesora-pensativa
+    tipo: personaje
+    de: profesora-neutra
+    uso: Profesora pensativa.
+    cambio: "Change only her facial expression: she now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same woman about 40 years old, same person and same age, same smooth clean brown skin,
+      same curly black hair in a high bun, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: conserje-contento
+    tipo: personaje
+    de: conserje-neutro
+    uso: Conserje contento.
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: conserje-preocupado
+    tipo: personaje
+    de: conserje-neutro
+    uso: Conserje preocupado.
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: conserje-pensativo
+    tipo: personaje
+    de: conserje-neutro
+    uso: Conserje pensativo.
+    cambio: "Change only his facial expression: he now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same man about 60 years old, same person and same age, same few fine smile lines at the corners of the eyes,
+      same smooth matte skin, same thick white mustache, same short white hair, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: alumna-contenta
+    tipo: personaje
+    de: alumna-neutra
+    uso: Alumna contenta.
+    cambio: "Change only her facial expression: she now has a gentle warm happy smile, with eyes open"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: alumna-preocupada
+    tipo: personaje
+    de: alumna-neutra
+    uso: Alumna preocupada.
+    cambio: "Change only her facial expression: she now looks slightly concerned and attentive, with her eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: alumna-pensativa
+    tipo: personaje
+    de: alumna-neutra
+    uso: Alumna pensativa.
+    cambio: "Change only her facial expression: she now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+    conservar: >-
+      same young woman, 21 years old, same person and same age, same smooth clean skin,
+      same plain light blue headscarf covering her hair and her neck, same clothes, same pose, same framing,
+      same drawing style and same flat background color
+
+  - id: alumno-contento
+    tipo: personaje
+    de: alumno-neutro
+    uso: Alumno contento.
+    cambio: "Change only his facial expression: he now has a gentle warm happy smile, with eyes open"
+
+  - id: alumno-preocupado
+    tipo: personaje
+    de: alumno-neutro
+    uso: Alumno preocupado.
+    cambio: "Change only his facial expression: he now looks slightly concerned and attentive, with his eyebrows just a little raised in the middle, a smooth plain forehead and a small closed mouth"
+
+  - id: alumno-pensativo
+    tipo: personaje
+    de: alumno-neutro
+    uso: Alumno pensativo.
+    cambio: "Change only his facial expression: he is now thinking about a problem. Both of his eyes look clearly up and to the right side of the image, with both green irises in the upper right corner of the eyes. One eyebrow is slightly raised. His mouth is closed, small and straight, without a smile"
+
+  # ============================================================================
+  # BLOQUE 4 · Objetos de inventario y primeros planos
+  # ============================================================================
+  # Si el objeto sale también como capa, compara los dos antes de elegir y ajusta el texto al color y la
+  # forma que haya tenido la capa.
+
+  # --- Comunes (12). Llave, nota y ticket ya están, de la fase 1 --------------
+  - id: carta
+    tipo: objeto
+    uso: Inventario. Carta cerrada.
+    contenido: One thick closed cream colored envelope, seen from the back, with a triangular flap and one large round red wax seal in the middle.
+
+  - id: tarjeta-acceso
+    tipo: objeto
+    uso: Inventario. Tarjeta para abrir una puerta.
+    contenido: >-
+      One thick flat white plastic access card with rounded corners, with one wide straight blue stripe along the top edge,
+      one flat square golden smart card chip on the left and one flat grey rectangle on the right.
+
+  - id: candado
+    tipo: objeto
+    uso: Inventario. Candado cerrado, de llave.
+    contenido: One thick closed padlock with a large golden brass body, one big black keyhole in the center and a thick steel shackle.
+    colocacion: It stands upright, seen from the front
+
+  - id: linterna
+    tipo: objeto
+    uso: Inventario. Linterna.
+    contenido: One short thick bright yellow flashlight with a wide head and one large button, turned off.
+
+  - id: lupa
+    tipo: objeto
+    uso: Inventario. Lupa.
+    contenido: >-
+      One large magnifying glass with a very thick golden ring and a short thick brown wooden handle.
+      The lens is a solid opaque pale blue disc with one white shine, not transparent.
+
+  - id: memoria-usb
+    tipo: objeto
+    uso: Inventario. Memoria USB. La misma que la capa «usb-puesto».
+    contenido: >-
+      One large thick bright blue USB stick with a plain straight rectangular plastic body and a light grey metal connector at one end, without cap.
+
+  - id: telefono
+    tipo: objeto
+    uso: Inventario. Teléfono móvil apagado.
+    contenido: One thick modern smartphone with a wide white frame and a plain dark grey screen, turned off, seen from the front.
+
+  - id: libro
+    tipo: objeto
+    uso: Inventario. Libro. El mismo que la capa «libro-estanteria».
+    contenido: >-
+      One very thick closed red hardcover book with one wide gold band on its spine and cream pages.
+
+  - id: plano
+    tipo: objeto
+    uso: Inventario. Plano de un edificio.
+    contenido: >-
+      One large bright blue paper sheet, thick, rolled at the left and right ends, with an architect floor plan drawn on it
+      in very thick white lines: an L-shaped building with three rooms of different sizes and gaps in the walls for the doors.
+
+  - id: caja
+    tipo: objeto
+    uso: Inventario. Caja de madera cerrada.
+    contenido: >-
+      One closed wide low wooden chest made of smooth plain warm light brown wood, with a flat wooden lid and one large golden
+      lock plate with a black keyhole in the middle of the front.
+    colocacion: It stands upright, seen from the front and slightly from above
+
+  - id: reloj
+    tipo: objeto
+    uso: Inventario. Reloj de bolsillo, sin cifras.
+    contenido: >-
+      One large round golden pocket watch with a very short thick chain. Its white face has twelve simple short black marks
+      without any numerals, and two thick black hands.
+    colocacion: It is seen from the front
+
+  - id: destornillador
+    tipo: objeto
+    uso: Inventario. Destornillador.
+    contenido: One short thick screwdriver with a wide bright orange handle and a thick light steel flat tip.
+
+  # --- Propios de los kits (16) -----------------------------------------------
+  - id: cable-red
+    tipo: objeto
+    uso: Inventario. Cable de red. Laboratorio de informática y sala de servidores.
+    contenido: >-
+      One very thick yellow network cable coiled into one compact ring, with its two ends coming out at the bottom, each one with
+      a large light grey rectangular network plug with a row of thin golden contacts.
+    colocacion: The coil is seen from the front
+
+  - id: ficha-prestamo
+    tipo: objeto
+    uso: Inventario. Ficha de préstamo. Biblioteca.
+    contenido: >-
+      One thick cream colored index card with one round hole at the bottom, one wide red band across the top
+      and a few wide plain grey printed stripes below it.
+
+  - id: mando-proyector
+    tipo: objeto
+    uso: Inventario. Mando del proyector. El mismo que la capa «mando-mesa». Aula magistral.
+    contenido: >-
+      One long narrow light grey remote control with rounded corners, with two rows of plain dark grey round buttons
+      and one red round button at the top end.
+
+  - id: tizas
+    tipo: objeto
+    uso: Inventario. Caja de tizas. Aula magistral.
+    contenido: >-
+      One small open light brown cardboard box full of very thick white chalk sticks sticking out of it.
+    colocacion: It stands upright, seen from the front
+
+  - id: examen
+    tipo: objeto
+    uso: Inventario. Examen doblado. Aula magistral.
+    contenido: >-
+      One thick white paper sheet with crisp straight edges, with five wide plain grey printed stripes and one large red check mark
+      drawn in the upper right corner.
+
+  - id: agenda
+    tipo: objeto
+    uso: Inventario. Agenda. La misma que la capa «agenda-cajon». Despacho.
+    contenido: >-
+      One thick closed chestnut brown leather diary, warm brown with a slight reddish tone, with rounded corners, a thin stitched
+      border, cream pages and one short wide brown leather closing strap on its right edge.
+
+  - id: sello
+    tipo: objeto
+    uso: Inventario. Sello de caucho. Despacho.
+    contenido: >-
+      One large rubber stamp with a thick round brown wooden handle, a wide rectangular brown wooden base
+      and a dark grey rubber sole under it.
+    colocacion: It stands upright, seen from the front
+
+  - id: matraz
+    tipo: objeto
+    uso: Inventario. Matraz. El mismo que la capa «matraz-mesa». Laboratorio de química.
+    contenido: >-
+      One large conical laboratory flask with thick dark outlines, filled two thirds with thick opaque bright emerald teal liquid.
+      The glass above the liquid is solid opaque pale aqua, not transparent, with one white shine.
+    colocacion: It stands upright, seen from the front
+
+  - id: guantes
+    tipo: objeto
+    uso: Inventario. Guantes de laboratorio. Laboratorio de química.
+    contenido: >-
+      One pair of thick light blue rubber gloves, lying flat side by side with a small gap between them. Each glove has four separate
+      thick fingers and one thumb, and a wide rolled cuff.
+    colocacion: The pair stands upright, seen from the front
+
+  - id: frasco
+    tipo: objeto
+    uso: Inventario. Frasco de reactivo con la etiqueta en blanco. Laboratorio de química.
+    contenido: One wide opaque brown bottle with a thick white cap and one large blank white label.
+    colocacion: It stands upright, seen from the front
+
+  - id: disco-duro
+    tipo: objeto
+    uso: Inventario. Disco duro en su bandeja. El mismo que la capa «disco-armario». Sala de servidores.
+    contenido: >-
+      One thick closed light grey metal box, almost square, with a smooth plain front panel, one small screw in each
+      corner, one thick metal handle on its left side and one round bright green light near the bottom.
+
+  - id: fusible
+    tipo: objeto
+    uso: Inventario. Fusible. El mismo que la capa «fusible-cuadro». Cuarto técnico.
+    contenido: >-
+      One thick short white ceramic cylinder fuse with two wide copper orange metal end caps.
+
+  - id: llave-inglesa
+    tipo: objeto
+    uso: Inventario. Llave inglesa. Cuarto técnico.
+    contenido: One short thick adjustable wrench made of light steel, with a wide open jaw and a thick red rubber grip.
+
+  - id: carpeta
+    tipo: objeto
+    uso: Inventario. Carpeta. La misma que la capa «carpeta-cajon». Archivo.
+    contenido: >-
+      One thick closed bright red paper folder with one darker red blank tab at the upper left corner and several white sheets
+      sticking out of it.
+
+  - id: microfilm
+    tipo: objeto
+    uso: Inventario. Bobina de microfilm. Archivo.
+    contenido: One round light grey film reel with five large round holes and a short wide strip of brown film with square perforations coming out of it.
+    colocacion: The reel is seen from the front
+
+  # Se distingue de «llave» por la forma, no solo por el color.
+  - id: llave-pequena
+    tipo: objeto
+    uso: Inventario. Llave plana moderna, distinta de «llave». Archivo.
+    contenido: One short thick modern flat silver steel key, with a wide square head with one round hole and a zigzag edge on one side.
+
+  # --- Primeros planos en blanco: el texto lo escribe Ren'Py ------------------
+  - id: carta-blanca
+    tipo: detalle
+    uso: Carta para leer.
+    contenido: One blank cream colored letter sheet, flat, tall, with two soft horizontal fold creases.
+
+  - id: plano-blanco
+    tipo: detalle
+    uso: Plano para leer. El dibujo lo hace Ren'Py.
+    contenido: >-
+      One blank bright blue paper sheet, completely flat, a long horizontal rectangle twice as wide as it is tall, with straight
+      crisp edges and wide empty background above and below it.
+
+  - id: folio-blanco
+    tipo: detalle
+    uso: Folio para leer. Vale para el examen, los documentos de la carpeta y cualquier informe.
+    contenido: >-
+      One blank white paper sheet, completely flat, tall, with four straight corners and crisp thin dark edges.
+
+  - id: ficha-blanca
+    tipo: detalle
+    uso: Ficha para leer. Vale para la ficha de préstamo y para etiquetas.
+    contenido: >-
+      One blank cream colored index card, flat, in landscape format, with one round hole at the bottom.
+
+  - id: libro-abierto
+    tipo: detalle
+    uso: Libro abierto para leer, con dos páginas. Vale para el libro y la agenda.
+    contenido: One open book seen from above, with two blank cream colored pages and the edge of a red cover around them.

@@ -1,0 +1,89 @@
+# Juego de prueba, sin historia: lo que no cabe en una muestra de una sola sala.
+juego: {id: prueba-dos-salas, titulo: "Prueba [dos] {salas}", tema: las pruebas, uso: adquisicion}
+ajustes:
+  reloj: false
+  alias: true
+conceptos:
+  c01: {nombre: Leer barras, tarea: Leer un gráfico de barras.}
+  c02: {nombre: Horas, tarea: Sumar horas.}
+encuestas:
+  preseleccion: 3
+  experiencia: {motivacion: Texto propio del juego.}
+personajes:
+  tecnico: {nombre: Técnico, expresiones: [neutro]}
+objetos_iniciales: [linterna]
+salas:
+  cuarto-tecnico:
+    nombre: Cuarto técnico
+    capas:
+      caja-carton: {hasta: {objetos: [fusible]}}
+    recompensa: {informacion: "La puerta ya no está bloqueada.", guion: aviso_sala}
+    zonas:
+      caja: {texto: [Una caja., {tecnico: "Coge el fusible [nuevo] {ya}."}], da: fusible}
+      estante: {da: llave}
+      valvula: {texto: Una válvula., guion: charla}
+      cuadro-electrico: {va_a: cuadro}
+      puerta: {cerradura: puerta-archivo}
+  cuadro:
+    nombre: Cuadro eléctrico
+    imagen: cuarto-tecnico-cuadro
+    vista_de: cuarto-tecnico
+    salida: {a: cuarto-tecnico, etiqueta: Volver}
+    capas:
+      fusible-cuadro: {desde: {cerraduras: [hueco]}}
+    zonas:
+      fusible: {cerradura: hueco}
+      pantalla:
+        texto: La pantalla está apagada.
+        variantes:
+          - {si: {cerraduras: [hueco]}, texto: La pantalla se enciende., reto: barras}
+  archivo:
+    nombre: Archivo
+    capas: {cajas-archivo: }
+    zonas:
+      puerta: {va_a: cuarto-tecnico}
+      lector: {reto: horas}
+      estantes: {texto: Estantes.}
+objetos:
+  linterna: {nombre: Linterna, descripcion: Una linterna.}
+  fusible: {nombre: Fusible, descripcion: Un fusible.}
+  llave: {nombre: Llave, descripcion: Una llave.}
+cerraduras:
+  hueco: {tipo: colocar, nombre: Hueco, objeto: fusible, texto_cerrada: Falta un fusible.}
+  puerta-archivo: {tipo: llave, nombre: Puerta, objeto: llave, lleva_a: archivo}
+retos:
+  barras:
+    concepto: c01
+    titulo: Barras
+    sala: cuadro
+    material: {tipo: imagen, imagen: barras.png, texto: Cinco barras.}
+    pasos:
+      - tipo: escribir
+        pregunta: ¿Qué barra es la más alta?
+        campos: [{formato: numero, longitud: 2}]
+        correctas: [4]
+        errores: {3: casi}
+        explicaciones: {casi: La tercera se queda corta.}
+    pistas: [a, b, c]
+    solucion: La cuarta.
+  horas:
+    concepto: c02
+    titulo: Horas
+    sala: archivo
+    material:
+      tipo: codigo
+      soporte: plano-blanco
+      titulo: Código [con] {llaves}
+      texto: |
+        inicio = [9, 50]
+        if x < 3 { y[0] = "09:50"; }
+            sangrado = {a: 1}
+    pasos:
+      - tipo: escribir
+        pregunta: Suma 15 minutos a las 9:50. ¿Qué hora es?
+        campos: [{formato: hora}]
+        correctas: ["10:05"]
+        errores: {"9:55": sin_acarreo}
+        explicaciones: {sin_acarreo: x}
+    pistas: [a, b, c]
+    solucion: Las 10:05.

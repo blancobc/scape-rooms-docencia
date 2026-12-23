@@ -1,0 +1,197 @@
+# Fase 1: kit de la cafetería de Operación Vaso Doble y la encargada.
+# Cómo se usa: references/produccion.md. Los textos en inglés son lo que recibe el modelo;
+# el cierre de estilo de cada tipo lo añade generar.py (se ve con --simular).
+
+trabajo: ~/IA/escape-assets/fase-1     # originales y hojas de revisión, fuera del repositorio
+
+assets:
+
+  # --- Sala principal ---------------------------------------------------------
+  - id: cafeteria
+    tipo: sala
+    uso: Cafetería de la facultad, a las 07:30 y sin público.
+    contenido: >-
+      A bright modern university cafeteria in the early morning, wide view.
+      On the left, a wooden service counter with a coffee machine.
+      In the center background, large windows with a green campus outside.
+      On the right, standing against the wall, a dark green cup return machine, about as tall as a person,
+      with plenty of empty wall above it. The front of the machine has a small blank dark screen built into its upper part
+      and one large round opening below the screen. The machine is turned off, with no lights and no buttons.
+      On the side panel of the machine, one brass keyhole plate.
+      To the right of the machine, a small wooden side table with a tray full of white paper cups.
+      In the center of the floor, standing alone, one metal waste bin with a crumpled paper sticking out of it.
+      On the back left, two empty wooden tables with chairs.
+      The floor in front is clear and empty.
+    # Coordenadas de 1280 × 720. Nombres de zona: los que usa el piloto.
+    zonas:
+      - {id: maquina, etiqueta: Máquina de devolución, x: 785, y: 160, ancho: 222, alto: 470}
+      - {id: bandeja, etiqueta: Bandeja de vasos, x: 1015, y: 360, ancho: 255, alto: 110}
+      - {id: mostrador, etiqueta: Mostrador, x: 0, y: 190, ancho: 270, alto: 380}
+      - {id: mesas, etiqueta: Mesas, x: 300, y: 390, ancho: 215, alto: 160}
+      - {id: papelera, etiqueta: Papelera, x: 570, y: 440, ancho: 110, alto: 200}
+
+  # Vasos de prueba: el modelo no los añade sobre la sala entera, porque la bandeja se ve pequeña.
+  # Se retoca un recorte ampliado y se devuelve a la sala (references/produccion.md):
+  #   elegir.py L bandeja-encuadre --recortar cafeteria 1152 390 384 216
+  #   generar.py L --solo bandeja-vasos-prueba   ·   elegir.py L bandeja-vasos-prueba N --entera
+  #   elegir.py L cafeteria --pegar bandeja-vasos-prueba
+  # Después, las capas: se generan sobre la sala ya con los vasos.
+  - id: bandeja-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado de la bandeja de la cafetería (x 1152, y 390, 384 × 216). Se hace con elegir.py --recortar.
+    contenido: Crop of the cafeteria.   # no se genera
+
+  - id: bandeja-vasos-prueba
+    tipo: sala
+    final: false
+    de: bandeja-encuadre
+    uso: El recorte con los tres vasos de prueba delante de los vasos blancos. Se pega en la cafetería.
+    cambio: >-
+      Redraw this image with crisp clean dark outlines.
+      The tray now has two rows. The back row keeps all the stacks of plain white paper cups.
+      In a new front row, at the front edge of the tray, stand exactly three single paper cups,
+      each with a wide tape band around the middle: yellow on the left, blue in the middle, red on the right
+    conservar: >-
+      same stacks of plain white cups at the back of the tray, same side table, same wall, same green machine,
+      same positions, same framing, same camera angle, same colors and same drawing style
+
+  - id: vasos-prueba
+    tipo: capa
+    sala: cafeteria
+    uso: Los tres vasos de prueba de la bandeja. Desaparecen cuando el jugador los coge; los blancos se quedan.
+    cambio: >-
+      Remove only the three paper cups with yellow, blue and red tape bands from the front of the tray,
+      leaving the stacks of plain white cups behind them and the empty front of the tray
+
+  - id: papelera
+    tipo: capa
+    sala: cafeteria
+    uso: Papelera del centro. Contiene el ticket.
+    cambio: Remove the metal waste bin and its shadow, leaving only the clean floor
+
+  # --- Vistas cercanas --------------------------------------------------------
+  # Parten de un recorte ampliado de la cafetería para que máquina y fondo sean los mismos
+  # (references/produccion.md, «Si algo sale mal»).
+  - id: maquina-encuadre
+    tipo: sala
+    final: false
+    uso: Recorte ampliado de la cafetería ya preparada, sin capas (x 525, y 160, 720 × 405, a 1536 × 864). Referencia de la vista cercana.
+    contenido: Imported crop of the cafeteria.   # se importa con elegir.py --importar, no se genera
+
+  - id: maquina-cerrada
+    tipo: sala
+    de: maquina-encuadre
+    uso: Frontal de la máquina fuera de servicio, con la compuerta cerrada.
+    cambio: >-
+      Redraw this image with crisp clean dark outlines and sharp details.
+      The round hole in the lower half of the green machine is now covered by a closed round grey metal lid
+      that fills the whole circle, with one horizontal seam across its middle.
+      The rectangular screen in the upper half stays a smooth plain black glass, turned off.
+      On the green angled side panel, directly below the brass keyhole plate, there is now one dark ventilation grille.
+      Remove the corner of the wooden table at the bottom right
+    conservar: >-
+      same green machine, same dark screen, same brass keyhole plate, same windows, same trees and building outside,
+      same wall, same positions, same framing, same camera angle, same colors and same drawing style
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 765, y: 150, ancho: 215, alto: 205}
+      - {id: compuerta, etiqueta: Compuerta, x: 790, y: 445, ancho: 160, alto: 190}
+      - {id: cerradura, etiqueta: Cerradura del panel, x: 1000, y: 385, ancho: 100, alto: 100}
+      - {id: rejilla, etiqueta: Rejilla del depósito, x: 1000, y: 490, ancho: 115, alto: 100}
+
+  - id: maquina-abierta
+    tipo: sala
+    de: maquina-cerrada
+    uso: Frontal de la máquina en servicio, con la compuerta abierta.
+    cambio: >-
+      Remove the round grey metal lid from the round hole of the green machine: the hole is now open,
+      showing deep, empty, smooth black darkness inside the same round frame.
+      The blank screen of the machine now glows with a soft plain mint green light
+    conservar: >-
+      same machine, same keyhole, same ventilation grille at the bottom, same white daylight in the windows, same furniture,
+      same positions, same camera angle, same colors and same drawing style
+    zonas:
+      - {id: pantalla, etiqueta: Pantalla, x: 765, y: 150, ancho: 215, alto: 205}
+      - {id: compuerta, etiqueta: Compuerta, x: 790, y: 445, ancho: 160, alto: 190}
+      - {id: cerradura, etiqueta: Cerradura del panel, x: 1000, y: 385, ancho: 100, alto: 100}
+      - {id: rejilla, etiqueta: Rejilla del depósito, x: 1000, y: 490, ancho: 115, alto: 100}
+
+  - id: panel-tecnico
+    tipo: sala
+    uso: Interior del panel técnico, con sitio para el editor, el banco de pruebas y el candado.
+    contenido: >-
+      Close-up front view of the inside of an open technical panel of a dark green machine, seen straight on.
+      On the left, one very large blank dark screen with a metal frame.
+      On the upper right, one smaller blank dark screen with a row of five small round lights below it.
+      On the lower right, a closed metal cover with yellow and black warning stripes around it and a small steel padlock.
+      A few colored cables between the parts.
+    zonas:
+      - {id: editor, etiqueta: Editor de transiciones, x: 95, y: 85, ancho: 525, alto: 515}
+      - {id: banco, etiqueta: Banco de pruebas, x: 715, y: 75, ancho: 410, alto: 250}
+      - {id: candado, etiqueta: Candado de puesta en servicio, x: 720, y: 375, ancho: 405, alto: 262}
+
+  # --- Personaje --------------------------------------------------------------
+  - id: encargada-neutra
+    tipo: personaje
+    uso: Encargada de la cafetería. Cara de referencia para las demás expresiones.
+    contenido: >-
+      A woman about 50 years old, the manager of a university cafeteria.
+      Short straight black bob hair with a single grey streak at the front, thin round glasses, brown eyes,
+      a few fine smile lines at the corners of the eyes, smooth matte skin.
+      Mustard yellow t-shirt with rolled up sleeves and a plain dark green apron. No earrings, clean skin.
+
+  - id: encargada-contenta
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada contenta.
+    cambio: "Change only her facial expression: she now smiles warmly and happy"
+
+  - id: encargada-preocupada
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada preocupada.
+    cambio: "Change only her facial expression: she now looks a little worried and concerned, with a gentle frown, mouth closed"
+
+  - id: encargada-pensativa
+    tipo: personaje
+    de: encargada-neutra
+    uso: Encargada pensativa.
+    cambio: "Change only her facial expression: she now looks calm and thoughtful, as if considering an idea, glancing up to one side, with a faint closed-mouth smile"
+
+  # --- Objetos de inventario --------------------------------------------------
+  - id: llave
+    tipo: objeto
+    uso: Inventario. Llave del panel técnico.
+    contenido: >-
+      One antique golden key, with a simple round ring as the head, a short thick shaft and two large teeth
+      on one side of the end.
+
+  - id: ticket
+    tipo: objeto
+    uso: Inventario. Ticket con el registro de eventos de la noche (reto 1).
+    contenido: >-
+      One long blank cream colored paper receipt, slightly curled, wide and thick, with a zigzag cut at the bottom edge.
+
+  - id: vasos
+    tipo: objeto
+    uso: Inventario. Tres vasos de prueba de 7,9, 8,0 y 8,1 cm (reto 2).
+    contenido: >-
+      One compact group of three white paper cups standing side by side and touching each other, seen from the front.
+      Each cup has a wide band of colored tape around it: one yellow, one blue and one red.
+    colocacion: The group stands upright
+
+  - id: nota
+    tipo: objeto
+    uso: Inventario. Nota de la encargada con la programación de la revisión (reto 4).
+    contenido: One blank square yellow sticky note with one corner folded, large and thick.
+
+  # --- Primeros planos en blanco: el texto lo escribe Ren'Py ------------------
+  - id: ticket-blanco
+    tipo: detalle
+    uso: Ticket para leer.
+    contenido: One long blank cream colored paper receipt, flat, tall and narrow, with a zigzag cut at the bottom edge.
+
+  - id: nota-blanca
+    tipo: detalle
+    uso: Nota para leer.
+    contenido: One blank square yellow sticky note, flat, with a small piece of tape at the top.

@@ -1,0 +1,448 @@
+# Signatura perdida: repaso de punteros en C.
+
+juego:
+  id: signatura-perdida
+  titulo: Signatura perdida
+  subtitulo: Escape room sobre punteros en C
+  tema: los punteros en C
+  uso: repaso
+
+ajustes:
+  reloj:
+    limite_min: 30
+    rotulo: ARRANCA EN
+    aviso_agotado: 14:00 · El programa ha arrancado. Termina la corrección en la prórroga.
+  texto_pistas: Preguntar al conserje
+
+conceptos:
+  c01:
+    nombre: Dirección y contenido
+    tarea: "Seguir un código con `&` y `*` y decir qué vale cada variable."
+  c02:
+    nombre: Paso por referencia
+    tarea: Escribir una función que modifique variables de quien la llama.
+  c03:
+    nombre: Punteros válidos
+    tarea: Reconocer cuándo un puntero no se puede usar de forma segura.
+  c04:
+    nombre: Punteros a estructuras
+    tarea: Acceder a los campos de una estructura a través de un puntero.
+  c05:
+    nombre: Punteros y arrays
+    tarea: Recorrer un array con aritmética de punteros.
+
+personajes:
+  profesora: {nombre: Profesora, color: "#ffcd9a", expresiones: [neutra, contenta, preocupada, pensativa]}
+  conserje: {nombre: Conserje, expresiones: [neutro, contento, pensativo]}
+  tecnico: {nombre: Técnico, color: "#b9d4ff", expresiones: [neutro, contento, pensativo]}
+
+inicio: biblioteca
+
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas:
+      carrito-libros: {hasta: {objetos: [ficha-prestamo]}}
+    zonas:
+      estanteria:
+        va_a: estanteria
+      carrito:
+        texto: Lo apartas. Debajo hay una ficha con código en lugar de título.
+        da: ficha-prestamo
+      mesa:
+        texto: Alguien ha dejado un café y un examen de otro año. El café está frío; el examen, también.
+      corcho:
+        texto: «Se busca El Quijote. Última vez visto en 0x4000.»
+      fichero:
+        cerradura: cajon
+  estanteria:
+    nombre: Estantería
+    imagen: biblioteca-estanteria
+    vista_de: biblioteca
+    salida: {a: biblioteca, etiqueta: Volver a la biblioteca}
+    capas:
+      libro-estanteria: {hasta: {objetos: [libro]}}
+    zonas:
+      libros:
+        texto: Van seguidos y en orden, como debe ser.
+      libro-rojo:
+        da: libro
+      caja:
+        cerradura: caja
+        variantes:
+          - si: {cerraduras: [caja]}
+            cerradura: null
+            reto: prestamo
+  archivo:
+    nombre: Archivo
+    capas:
+      cajas-archivo: {hasta: {objetos: [microfilm]}}
+    zonas:
+      cajas:
+        texto: Apartas las cajas y aparece un microfilm.
+        da: microfilm
+      estantes:
+        texto: Cajas y más cajas de fichas antiguas. Todas llevan a algún libro.
+      lector:
+        texto: La pantalla está en negro. Le falta algo que leer.
+        variantes:
+          - si: {objetos: [microfilm]}
+            texto: null
+            reto: tomos
+      archivadores:
+        va_a: cajon-archivo
+      puerta:
+        va_a: biblioteca
+    recompensa:
+      objeto: llave-pequena
+      guion: llave_del_conserje
+  cajon-archivo:
+    nombre: Cajón del archivo
+    imagen: archivo-cajon
+    vista_de: archivo
+    salida: {a: archivo, etiqueta: Volver al archivo}
+    capas:
+      carpeta-cajon: {hasta: {objetos: [carpeta]}}
+    zonas:
+      carpeta:
+        da: carpeta
+
+objetos:
+  ficha-prestamo:
+    nombre: Ficha de préstamo
+    descripcion: Estaba bajo el carrito. En lugar de título, lleva código.
+    reto: ficha
+  libro:
+    nombre: Libro rojo
+    descripcion: Dentro hay una hoja del técnico.
+    reto: intercambiar
+  microfilm:
+    nombre: Microfilm
+    descripcion: Estaba tras las cajas apiladas. Se lee en el lector.
+  carpeta:
+    nombre: Carpeta roja
+    descripcion: Estaba en el cajón abierto del archivador. Dentro hay notas del técnico.
+    reto: fichas-sin-libro
+  llave-pequena:
+    nombre: Llave pequeña
+    descripcion: El técnico se la dejó al conserje en la mesa.
+
+cerraduras:
+  cajon:
+    tipo: codigo
+    nombre: Fichero
+    texto: Decenas de cajones con números de cuatro cifras. Necesitas saber cuál es.
+    codigo_de: [ficha, intercambiar]
+    lleva_a: archivo
+    texto_abre: El cajón 8321 se abre. Dentro está la llave del archivo. Sales al pasillo, abres la puerta del fondo y entras.
+  caja:
+    tipo: llave
+    nombre: Caja de madera
+    objeto: llave-pequena
+    texto_cerrada: "Una caja con cerradura. En la tapa pone: «Lo importante, dentro»."
+    texto_abre: La llave pequeña abre la caja. Dentro hay un listado.
+
+retos:
+  ficha:
+    concepto: c01
+    titulo: La ficha no es el libro
+    sala: biblioteca
+    material:
+      tipo: texto
+      soporte: ficha-blanca
+      titulo: "«La ficha tiene que apuntar a `copias`. Lo dejé así: `ficha = copias;`. No sé qué le pasa.»"
+      texto: — El técnico
+    pasos:
+      - tipo: completar
+        pregunta: "Elige la pieza para que `ficha` apunte a `copias`."
+        codigo: true
+        plantilla: |
+          int copias = 5;
+          int otras = 2;
+          int *ficha = NULL;
+
+          ficha = {pieza};
+          *ficha = 8;
+          ficha = &otras;
+          *ficha = *ficha + 1;
+        piezas:
+          pieza: ["copias", "&copias", "*copias"]
+        correctas: ["&copias"]
+        errores:
+          "copias": valor_por_direccion
+          "*copias": indireccion_en_entero
+        explicaciones:
+          valor_por_direccion: "Eso guarda un 5 en la ficha, como si 5 fuera una signatura. Un puntero guarda una dirección, y la de `copias` se obtiene con `&`."
+          indireccion_en_entero: "`*` va a la dirección que guarda un puntero. `copias` es un entero, no un puntero, así que no hay dirección a la que ir."
+      - tipo: escribir
+        pregunta: "Con la línea corregida, ¿cuánto valen `copias` y `otras` al final?"
+        material:
+          tipo: codigo
+          soporte: ficha-blanca
+          texto: |
+            int copias = 5;
+            int otras = 2;
+            int *ficha = NULL;
+
+            ficha = &copias;
+            *ficha = 8;
+            ficha = &otras;
+            *ficha = *ficha + 1;
+        campos:
+          - {id: copias, etiqueta: "`copias`", formato: numero}
+          - {id: otras, etiqueta: "`otras`", formato: numero}
+        correctas:
+          - {copias: 8, otras: 3}
+        errores:
+          - {cuando: {copias: 5, otras: 3}, error: indireccion_sin_efecto}
+          - {cuando: {copias: 9, otras: 2}, error: puntero_no_cambia}
+          - {cuando: {copias: 8, otras: 2}, error: ultima_sin_efecto}
+        explicaciones:
+          indireccion_sin_efecto: "`*ficha = 8` no cambia la ficha: cambia la variable a la que apunta, que en ese momento es `copias`."
+          puntero_no_cambia: "Después de `ficha = &otras`, la ficha apunta a otro sitio. La última línea suma en `otras`, no en `copias`."
+          ultima_sin_efecto: "La última línea lee lo que hay en `otras`, le suma 1 y lo guarda ahí mismo."
+    pistas:
+      - Mira la ficha que hay bajo el carrito y sigue el código línea a línea.
+      - "`&variable` da la dirección; `*puntero` va a esa dirección. En cada línea, pregúntate a dónde apunta la ficha en ese momento."
+      - "Con `&copias`, el 8 se guarda en `copias`. Luego la ficha pasa a `otras`, y la última línea le suma 1."
+    solucion: "La ficha guarda la dirección de `copias`, así que `*ficha = 8` cambia `copias`. Al asignarle `&otras`, apunta a `otras`, que pasa de 2 a 3."
+    recompensa: {digitos: [8, 3], descripcion: los dos primeros del cajón}
+
+  intercambiar:
+    concepto: c02
+    titulo: El cambio que no cambia
+    sala: estanteria
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      titulo: |-
+        «Esta función cambia dos signaturas entre sí. La he probado mil veces y no cambia nada.»
+        — El técnico
+      texto: |
+        void intercambiar(int a, int b) {
+          int tmp = a;
+          a = b;
+          b = tmp;
+        }
+
+        int main(void) {
+          int x = 1;
+          int y = 2;
+          intercambiar(x, y);
+          return 0;
+        }
+    pasos:
+      - tipo: tabla
+        pregunta: ¿Cuánto valen después de la llamada?
+        filas:
+          - {id: x, texto: "`x`"}
+          - {id: y, texto: "`y`"}
+        opciones: [0, 1, 2, 3]
+        correctas:
+          - {x: 1, y: 2}
+        errores:
+          - {cuando: {x: 2, y: 1}, error: espera_referencia}
+        explicaciones:
+          espera_referencia: "Eso es lo que quería el técnico. La función recibe copias de `x` y de `y`: intercambia las copias, que desaparecen al terminar."
+      - tipo: completar
+        pregunta: "Corrige la función y la llamada para que cambien `x` e `y`."
+        plantilla: |
+          void intercambiar({parametro}a, {parametro}b) {
+            int tmp = {cuerpo}a;
+            {cuerpo}a = {cuerpo}b;
+            {cuerpo}b = tmp;
+          }
+          /* llamada */
+          intercambiar({llamada}x, {llamada}y);
+        piezas:
+          parametro: ["int ", "int *", "int &"]
+          cuerpo: ["", "*", "&"]
+          llamada: ["", "&", "*"]
+        correctas:
+          - {parametro: "int *", cuerpo: "*", llamada: "&"}
+        errores:
+          - {cuando: {parametro: "int ", cuerpo: "", llamada: ""}, error: sin_cambios}
+          - {cuando: {parametro: "int *", cuerpo: "*", llamada: ""}, error: llamada_sin_direccion}
+          - {cuando: {parametro: "int *", cuerpo: "", llamada: "&"}, error: cuerpo_sin_indireccion}
+          - {cuando: {parametro: "int &"}, error: referencia_de_otro_lenguaje}
+        explicaciones:
+          sin_cambios: "Sigue recibiendo copias. Para cambiar las variables de `main`, la función necesita saber dónde están."
+          llamada_sin_direccion: La función espera direcciones y le llegan los valores 1 y 2, que tomaría como direcciones.
+          cuerpo_sin_indireccion: "Se intercambian los punteros, que son copias. `x` e `y` no se tocan."
+          referencia_de_otro_lenguaje: "Los parámetros con `&` existen en C++, pero no en C."
+    pistas:
+      - "Busca el libro rojo de la estantería: dentro hay una hoja."
+      - En C, los argumentos se copian. Para cambiar una variable de quien llama, la función tiene que recibir su dirección.
+      - "Los parámetros son `int *`, dentro se usa `*a` y `*b`, y la llamada pasa `&x` y `&y`."
+    solucion: "Por valor, la función trabaja con copias, y `x` e `y` siguen valiendo 1 y 2. Con las direcciones, `*a` y `*b` son las variables de `main`, que acaban valiendo 2 y 1."
+    recompensa: {digitos: [2, 1], descripcion: los dos últimos del cajón}
+
+  tomos:
+    concepto: c05
+    titulo: Tres libros más allá
+    sala: archivo
+    material:
+      tipo: codigo
+      titulo: |-
+        «Los tomos están seguidos en la balda. Si sabes dónde está el primero, sabes dónde están todos.»
+        — El técnico
+      texto: |
+        int tomos[5] = {10, 20, 30, 40, 50};
+        int *p = tomos;
+        p++;
+    pasos:
+      - tipo: escribir
+        pregunta: "¿Cuánto vale `*(p + 2)`?"
+        campos:
+          - {formato: numero}
+        correctas: [40]
+        errores:
+          30: olvida_incremento
+          22: suma_al_valor
+        explicaciones:
+          olvida_incremento: "Sería así si `p` siguiera en el primer tomo, pero `p++` ya lo ha movido al segundo."
+          suma_al_valor: "Eso es `*p + 2`: primero lee el 20 y luego suma. Los paréntesis hacen que primero avance el puntero."
+      - tipo: tabla
+        pregunta: ¿Cada expresión es el valor de un tomo o su dirección?
+        codigo: true
+        filas:
+          - {id: corchetes, texto: "tomos[2]"}
+          - {id: suma, texto: tomos + 2}
+          - {id: indireccion, texto: "*(tomos + 2)"}
+          - {id: ampersand, texto: "&tomos[2]"}
+        opciones: [Valor, Dirección]
+        correctas:
+          - {corchetes: Valor, suma: Dirección, indireccion: Valor, ampersand: Dirección}
+        errores:
+          suma=Valor: suma_es_valor
+          ampersand=Valor: ampersand_es_valor
+          indireccion=Dirección: indireccion_es_direccion
+          corchetes=Dirección: corchetes_es_direccion
+        explicaciones:
+          suma_es_valor: "Sumar a un puntero da otra dirección. Para leer lo que hay allí hace falta `*`."
+          ampersand_es_valor: "`&` da la dirección del elemento, no su contenido."
+          indireccion_es_direccion: "`*` va a la dirección y lee el valor. Es lo mismo que `tomos[2]`."
+          corchetes_es_direccion: "Los corchetes ya acceden al elemento: dan su valor."
+    pistas:
+      - Aparta las cajas del archivo. Lo que encuentres se lee en el lector.
+      - "Sumar 1 a un puntero lo lleva al elemento siguiente. `*` lee el valor; sin `*`, tienes una dirección."
+      - "Tras `p++`, `p` está en el 20. Dos posiciones más allá está el cuarto tomo."
+    solucion: "`p` empieza en el 10 y pasa al 20. `p + 2` apunta al 40, y `*` lo lee. `tomos + 2` y `&tomos[2]` son la misma dirección; `tomos[2]` y `*(tomos + 2)`, el mismo valor."
+
+  fichas-sin-libro:
+    concepto: c03
+    titulo: Fichas sin libro
+    sala: cajon-archivo
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: «Hay fichas que no llevan a ningún libro. Si el programa intenta seguirlas, se cierra.»
+      texto: — El técnico
+    pasos:
+      - tipo: tabla
+        pregunta: "¿Se puede usar `*p` sin peligro?"
+        filas:
+          - {id: nulo, texto: "`int *p = NULL;`"}
+          - {id: variable, texto: "`int num = 5; int *p = &num;`"}
+          - {id: local, texto: "`p` guarda `&x`, y `x` era local de una función que ya terminó"}
+          - {id: array, texto: "`int v[3] = {1, 2, 3}; int *p = v;`"}
+        opciones: [Sí, No]
+        correctas:
+          - {nulo: No, variable: Sí, local: No, array: Sí}
+        errores:
+          local=Sí: local_terminada
+          nulo=Sí: null_utilizable
+          array=No: array_no_valido
+          variable=No: direccion_no_valida
+        explicaciones:
+          local_terminada: "Al terminar la función, `x` deja de existir. El puntero conserva la signatura de un libro que ya no está."
+          null_utilizable: "`NULL` significa que no apunta a nada. Leer `*p` suele cerrar el programa."
+          array_no_valido: "El nombre del array sirve como dirección de su primer elemento, así que `*p` vale 1."
+          direccion_no_valida: "`num` existe y `p` guarda su dirección: es el uso normal de un puntero."
+      - tipo: senalar
+        pregunta: Esta parte busca el libro más barato de un autor. Cuando encuentra el primero, el programa se cierra. ¿En qué línea falla?
+        # Sin soporte: con el tamaño que hace falta para pulsar, el código no cabe en el folio.
+        material:
+          tipo: codigo
+          texto: |
+            libro_t *elegido = NULL;
+            for (int i = 0; i < total; i++) {
+              if (strcmp(autor, libros[i].author) == 0) {
+                if (libros[i].price < elegido->price) {
+                  elegido = &libros[i];
+                }
+              }
+            }
+            return elegido;
+        pulsables: [1, 2, 3, 4, 5, 9]
+        correctas: [4]
+        errores:
+          1: inicializacion
+          2: recorrido
+          3: comparacion_texto
+          5: asignacion
+          9: retorno
+        explicaciones:
+          inicializacion: "Empezar en `NULL` está bien: significa que todavía no hay ninguno elegido. El fallo es usarlo antes de elegir uno."
+          recorrido: "El bucle recorre los libros de 0 a `total - 1`, que es lo correcto."
+          comparacion_texto: "`strcmp` devuelve 0 cuando los textos son iguales, así que la comparación está bien."
+          asignacion: Guardar la dirección del libro es correcto. El programa se cierra antes de llegar aquí.
+          retorno: "Se devuelve la dirección de un libro del array, que sigue existiendo, o `NULL` si no hay ninguno."
+    pistas:
+      - En los archivadores hay un cajón abierto con una carpeta roja.
+      - "Antes de usar `*p` o `p->campo`, `p` tiene que apuntar a algo que exista."
+      - "La primera vez que coincide el autor, `elegido` todavía es `NULL`. Busca dónde se lee uno de sus campos."
+    solucion: "En la línea 4 se lee `elegido->price` cuando `elegido` es `NULL`. Se arregla comprobándolo antes: `if (elegido == NULL || libros[i].price < elegido->price)`."
+
+  prestamo:
+    concepto: c04
+    titulo: El préstamo
+    sala: estanteria
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      titulo: |-
+        «Si esto funciona, funciona todo. Por eso lo guardé bajo llave. Y luego perdí la llave.»
+        — El técnico
+      texto: |
+        typedef struct libro {
+          char title[MAX_STRING + 1];
+          int copias;
+        } libro_t;
+    pasos:
+      - tipo: completar
+        pregunta: "`libro` es un `libro_t *`. Completa la condición para saber si quedan copias."
+        plantilla: "if ({acceso} == 0) { return 0; }"
+        piezas:
+          acceso: ["libro->copias", "(*libro).copias", "*libro.copias", "libro.copias"]
+        correctas: ["libro->copias", "(*libro).copias"]
+        errores:
+          "libro.copias": punto_en_puntero
+          "*libro.copias": precedencia
+        explicaciones:
+          punto_en_puntero: "El punto se usa con la estructura. `libro` es un puntero, así que se usa `->`."
+          precedencia: "El punto se aplica antes que `*`, así que equivale a `*(libro.copias)`. Harían falta paréntesis: `(*libro).copias`."
+      - tipo: ordenar
+        pregunta: "Ordena el cuerpo de `prestar`. Devuelve -1 si no hay libro, 0 si no quedan copias y 1 si lo presta."
+        elementos:
+          resta: libro->copias--;
+          fin: return 1;
+          copias: if (libro->copias == 0) { return 0; }
+          nulo: if (libro == NULL) { return -1; }
+        correctas:
+          - [nulo, copias, resta, fin]
+        # Se comprueban en este orden.
+        errores:
+          fin!=4: retorno_antes
+          nulo!=1: acceso_sin_comprobar
+          resta<copias: resta_antes
+        explicaciones:
+          retorno_antes: "Al llegar a `return`, la función termina: lo que va detrás no se ejecuta."
+          acceso_sin_comprobar: "Antes de leer `libro->copias` hay que saber si `libro` apunta a algo."
+          resta_antes: Con 0 copias, quedarían -1 y se daría por prestado.
+    pistas_desde: {objetos: [llave-pequena]}
+    pistas:
+      - La caja de madera está en la estantería. Ya tienes su llave.
+      - "Con un puntero a una estructura, los campos se leen con `->`. Y primero se comprueba, después se usa."
+      - "El orden es: ¿hay libro?, ¿quedan copias?, restar una, devolver 1."
+    solucion: "`libro->copias` y `(*libro).copias` son equivalentes. Las dos comprobaciones van antes de restar, y la de `NULL` va la primera porque la otra ya usa el puntero."

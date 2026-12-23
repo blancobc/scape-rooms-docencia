@@ -1,0 +1,122 @@
+# Juego de prueba: el reto final está en la primera sala, en una vista cercana, dentro de
+# una caja que se abre con la llave de la segunda. También mide el material que no cabe.
+juego: {id: prueba-ida-y-vuelta, titulo: Ida y vuelta, tema: las pruebas, uso: adquisicion}
+ajustes:
+  reloj: {limite_min: 5, aviso_agotado: 14:00 · Se ha acabado el tiempo. Termina en la prórroga.}
+conceptos:
+  c01: {nombre: Uno, tarea: Tarea uno.}
+personajes:
+  tecnico: {nombre: Técnico, expresiones: [neutro]}
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas: {carrito-libros: }
+    zonas:
+      carrito: {reto: uno}
+      estanteria: {va_a: estanteria}
+      mesa: {texto: Una mesa.}
+      corcho: {texto: Una linterna., da: linterna}
+      fichero: {cerradura: cajon}
+  estanteria:
+    nombre: Estantería
+    imagen: biblioteca-estanteria
+    vista_de: biblioteca
+    salida: {a: biblioteca, etiqueta: Volver}
+    capas: {libro-estanteria: }
+    zonas:
+      libro-rojo: {reto: dos}
+      caja:
+        cerradura: caja
+        variantes:
+          - {si: {cerraduras: [caja]}, cerradura: null, reto: final}
+  archivo:
+    nombre: Archivo
+    salida: {a: biblioteca, etiqueta: Volver a la biblioteca}
+    capas: {cajas-archivo: }
+    zonas:
+      lector: {reto: tres}
+objetos:
+  linterna: {nombre: Linterna, descripcion: Una linterna.}
+  llave-pequena: {nombre: Llave pequeña, descripcion: Una llave.}
+cerraduras:
+  cajon: {tipo: codigo, nombre: Cajón, codigo_de: [uno, dos], lleva_a: archivo}
+  caja: {tipo: llave, nombre: Caja, objeto: llave-pequena}
+retos:
+  uno:
+    concepto: c01
+    titulo: Código de 48 caracteres
+    sala: biblioteca
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      texto: |
+        int main(void) {
+          if (strcmp(autor, libros[i].author) == 0) {
+        123456789012345678901234567890123456789012345678
+        }
+    pasos:
+      - {tipo: escribir, pregunta: Escribe mil quinientos., campos: [{formato: numero}], correctas: [1500]}
+    pistas: [a, b, c]
+    solucion: x
+    recompensa: {digito: 1}
+  dos:
+    concepto: c01
+    titulo: Texto largo
+    sala: estanteria
+    material:
+      tipo: texto
+      soporte: folio-blanco
+      titulo: Informe
+      texto: |
+        Párrafo 1. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 2. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 3. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 4. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 5. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 6. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 7. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 8. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 9. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 10. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 11. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+
+        Párrafo 12. Este texto es largo a propósito para que no quepa entero en el papel y haya que desplazarse.
+    pasos:
+      - {tipo: escribir, pregunta: Escribe 2., campos: [{formato: numero}], correctas: [2]}
+    pistas: [a, b, c]
+    solucion: x
+    recompensa: {digito: 2, guion: premio}
+  tres:
+    concepto: c01
+    titulo: Código que no cabe
+    sala: archivo
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      texto: |
+        corta();
+        1234567890123456789012345678901234567890123456789012345678901234567890
+    pasos:
+      - {tipo: escribir, pregunta: Escribe 3., campos: [{formato: numero}], correctas: [3]}
+    pistas: [a, b, c]
+    solucion: x
+    recompensa: {objeto: llave-pequena}
+  final:
+    concepto: c01
+    titulo: Final
+    sala: estanteria
+    material: {tipo: texto, texto: Corto.}
+    pasos:
+      - {tipo: escribir, pregunta: Escribe 4., campos: [{formato: numero}], correctas: [4]}
+    pistas: [a, b, c]
+    solucion: x

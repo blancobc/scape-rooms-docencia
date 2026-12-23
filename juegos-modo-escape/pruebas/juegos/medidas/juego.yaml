@@ -1,0 +1,119 @@
+# Juego de prueba, sin historia: pasos que ocupan mucho, para comparar las cuentas con lo dibujado.
+juego: {id: prueba-medidas, titulo: Medidas, tema: las pruebas, uso: adquisicion}
+ajustes: {reloj: false}
+conceptos:
+  c01: {nombre: Uno, tarea: Tarea uno.}
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas: {carrito-libros: }
+    zonas:
+      carrito: {reto: tablas}
+      mesa: {reto: opciones}
+      corcho: {reto: textos}
+      fichero: {reto: ordenes}
+retos:
+  tablas:
+    concepto: c01
+    titulo: Cinco filas
+    sala: biblioteca
+    material: &material {tipo: texto, texto: Nada.}
+    pasos:
+      # Con las medidas de siempre no cabe; con las filas juntas, sí.
+      - tipo: tabla
+        pregunta: ¿De qué tipo es cada una de las cinco variables que recoge la encuesta de este curso?
+        filas: [Número de hermanos, Estatura, Grupo sanguíneo, Grado de acuerdo, Peso]
+        opciones: [Nominal, Ordinal, Discreta, Continua]
+        correctas: [{f1: Discreta, f2: Continua, f3: Nominal, f4: Ordinal, f5: Continua}]
+        errores: {f4=Nominal: orden}
+        explicaciones:
+          orden: "Entre «nada» y «mucho» hay un orden. En las categorías nominales no lo hay."
+          otro: Mira si se cuenta o se mide.
+      # Cuatro filas: cabe con las de siempre y no cambia.
+      - tipo: tabla
+        pregunta: ¿De qué tipo es cada una de las cuatro variables que recoge la encuesta de este curso?
+        opciones: [Nominal, Ordinal, Discreta, Continua]
+        errores: {f4=Nominal: orden}
+        explicaciones: {orden: "Entre «nada» y «mucho» hay un orden. En las categorías nominales no lo hay."}
+        filas: [Número de hermanos, Estatura, Grupo sanguíneo, Grado de acuerdo]
+        correctas: [{f1: Discreta, f2: Continua, f3: Nominal, f4: Ordinal}]
+    pistas: [a, b, c]
+    solucion: x
+  opciones:
+    concepto: c01
+    titulo: Opciones largas
+    sala: biblioteca
+    material: *material
+    pasos:
+      # Las opciones pasan a otra línea.
+      - tipo: tabla
+        pregunta: ¿Qué trabajo da cada cosa?
+        filas: [Leer el puesto 5 de la fila, Leer el puesto 5 de la cadena, Añadir a alguien al final, Meter a alguien el primero en la cadena de personas que esperan en la puerta de la sala]
+        opciones: [Moverse todos de sitio, Ir de uno en uno, Ninguno de los dos]
+        correctas: [{f1: Ninguno de los dos, f2: Ir de uno en uno, f3: Ninguno de los dos, f4: Ninguno de los dos}]
+        errores: {f1=Ir de uno en uno: cadena}
+        explicaciones: {cadena: "La fila tiene los asientos numerados. ¿Hace falta pasar por los anteriores para llegar a uno del que ya se sabe el número? Piensa en cómo buscas tu asiento en un cine cuando llevas la entrada en la mano."}
+      # Una opción más ancha que el panel, código y opciones en línea con textos partidos.
+      - tipo: tabla
+        pregunta: Elige.
+        codigo: true
+        filas: ["for (int i = 0; i < total; i++) { suma += valores[i]; }", "x"]
+        opciones: [Recorre todos los valores desde el primero hasta el último y los va sumando en la misma variable, "`x` sola"]
+        correctas: [{f1: Recorre todos los valores desde el primero hasta el último y los va sumando en la misma variable, f2: "`x` sola"}]
+        explicaciones: {otro: No.}
+    pistas: [a, b, c]
+    solucion: x
+  textos:
+    concepto: c01
+    titulo: Textos con huecos
+    sala: biblioteca
+    material: *material
+    pasos:
+      # Piezas propias: un hueco ocupa mucho más que el otro.
+      - tipo: completar
+        pregunta: Completa la nota del informe. Todo lo demás se mantiene igual.
+        plantilla: |
+          Si sube el precio del café, la cantidad demandada {efecto} y quien vende {venta}.
+
+          En el gráfico, eso es un movimiento {movimiento}.
+        piezas:
+          efecto: [aumenta, disminuye, no cambia]
+          venta: [ingresa siempre más dinero que antes, ingresa más o menos según cuánto baje la cantidad, ingresa exactamente lo mismo que ingresaba antes de la subida del precio]
+          movimiento: [a otra curva, a lo largo de la curva]
+        correctas: [{efecto: disminuye, venta: ingresa más o menos según cuánto baje la cantidad, movimiento: a lo largo de la curva}]
+        errores: {movimiento=a otra curva: desplaza}
+        explicaciones: {desplaza: "La curva solo se desplaza si cambia algo distinto del precio, como la renta o los gustos."}
+      # Lista común: cada pieza se usa una vez.
+      - tipo: completar
+        pregunta: Completa.
+        plantilla: |
+          Primero {a}, después {b} y al final {c}, sin dejar enfriar la mezcla.
+          Se anota en `cuaderno.txt`.
+        piezas: [mezcla, reposo de veinte minutos a temperatura ambiente, filtrado, secado, "`agitar()`"]
+        correctas: [{a: mezcla, b: reposo de veinte minutos a temperatura ambiente, c: filtrado}]
+        explicaciones: {otro: Piensa qué hace falta para filtrar.}
+    pistas: [a, b, c]
+    solucion: x
+  ordenes:
+    concepto: c01
+    titulo: Cinco elementos
+    sala: biblioteca
+    material: *material
+    pasos:
+      # Cabe al empezar y no cabe tras un error.
+      - tipo: ordenar
+        pregunta: Ordena los números.
+        elementos: {cinco: "5", uno: "1", dos: "2", tres: "3", cuatro: "4"}
+        correctas: [[uno, dos, tres, cuatro, cinco]]
+        errores: {cinco=1: al_principio}
+        explicaciones: {al_principio: "El cinco es el más alto de todos, así que no puede ir delante de ninguno de los demás."}
+      - tipo: ordenar
+        pregunta: Ordena los pasos.
+        elementos:
+          tercero: Se apunta el resultado en el cuaderno y se comprueba con el de la otra mesa
+          primero: Se pesa
+          segundo: Se mezcla
+        correctas: [[primero, segundo, tercero]]
+        explicaciones: {otro: No.}
+    pistas: [a, b, c]
+    solucion: x

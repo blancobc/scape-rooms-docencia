@@ -1,0 +1,128 @@
+# Juego de prueba, sin historia: lo que se marca al fallar un paso con varias partes.
+juego: {id: prueba-marcas, titulo: Marcas, tema: las pruebas, uso: adquisicion}
+ajustes: {reloj: false}
+conceptos:
+  c01: {nombre: Uno, tarea: Tarea uno.}
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas: {carrito-libros: }
+    zonas:
+      carrito: {reto: huecos}
+      mesa: {reto: dibujo}
+      corcho: {reto: filas}
+      fichero: {reto: campos}
+      estanteria: {reto: orden}
+retos:
+  huecos:
+    concepto: c01
+    titulo: Huecos en un texto y en un código
+    sala: biblioteca
+    material: &material {tipo: texto, texto: Nada.}
+    pasos:
+      - tipo: completar
+        pregunta: Completa la nota del informe.
+        plantilla: |
+          Si sube el precio, la cantidad demandada {efecto}.
+          Si baja, {contrario}. Es un movimiento {movimiento}.
+          La renta {renta}.
+        piezas:
+          efecto: [aumenta, disminuye, no cambia]
+          contrario: [aumenta, disminuye, no cambia]
+          movimiento: [a otra curva, a lo largo de la curva]
+          renta: [aumenta, disminuye, no cambia]
+        correctas: [{efecto: disminuye, contrario: aumenta, movimiento: a lo largo de la curva, renta: no cambia}]
+        errores:
+          - {cuando: {efecto: aumenta, contrario: disminuye}, error: al_reves}
+          - {cuando: {movimiento: a otra curva}, error: desplaza}
+        explicaciones:
+          al_reves: Con un precio más alto, se compra menos.
+          desplaza: La curva solo se desplaza si cambia algo distinto del precio.
+          otro: Piensa primero qué hace quien compra.
+      - tipo: completar
+        codigo: true
+        pregunta: Corrige la función y la llamada.
+        plantilla: |
+          void intercambiar({parametro}a, {parametro}b) {
+            int tmp = {cuerpo}a;
+            {cuerpo}a = {cuerpo}b;
+          }
+          intercambiar({llamada}x, {llamada}y);
+        piezas:
+          parametro: ["int ", "int *", "int &"]
+          cuerpo: ["", "*", "&"]
+          llamada: ["", "&", "*"]
+        correctas: [{parametro: "int *", cuerpo: "*", llamada: "&"}]
+        errores: {"llamada=": sin_direccion}
+        explicaciones: {sin_direccion: La función espera direcciones., otro: "¿Qué recibe la función?"}
+    pistas: [a, b, c]
+    solucion: x
+  dibujo:
+    concepto: c01
+    titulo: Huecos en una imagen
+    sala: biblioteca
+    material: *material
+    pasos:
+      - tipo: completar
+        pregunta: Pon cada rótulo en su sitio.
+        imagen: esquema.png
+        huecos: {a: [150, 250], b: [400, 250], c: [650, 250]}
+        piezas: [Mezcla, Reposo, Filtrado, Secado]
+        correctas: [{a: Mezcla, b: Reposo, c: Filtrado}]
+        errores: {c=Secado: seca_antes}
+        explicaciones: {seca_antes: No se seca hasta después de filtrar., otro: Sigue el esquema de izquierda a derecha.}
+    pistas: [a, b, c]
+    solucion: x
+  filas:
+    concepto: c01
+    titulo: Filas de una tabla
+    sala: biblioteca
+    material: *material
+    pasos:
+      - tipo: tabla
+        pregunta: ¿De qué tipo es cada variable de la encuesta?
+        filas: [Número de hermanos, Estatura, Grupo sanguíneo, "Grado de acuerdo, de «nada» a «mucho»"]
+        opciones: [Nominal, Ordinal, Discreta, Continua]
+        correctas: [{f1: Discreta, f2: Continua, f3: Nominal, f4: Ordinal}]
+        errores: {f4=Nominal: ignora_el_orden}
+        explicaciones: {ignora_el_orden: Entre «nada» y «mucho» hay un orden., otro: Mira si se cuenta o se mide.}
+      - tipo: tabla
+        pregunta: ¿Necesita cita?
+        filas: [Una idea ajena, Un dato propio, Una frase copiada]
+        opciones: [Sí, No]
+        correctas: [{f1: Sí, f2: No, f3: Sí}]
+        errores: {"f1=No, f3=No": no_cita}
+        explicaciones: {no_cita: Las dos son de otra persona., otro: "¿De quién es cada una?"}
+    pistas: [a, b, c]
+    solucion: x
+  campos:
+    concepto: c01
+    titulo: Varios campos
+    sala: biblioteca
+    material: *material
+    pasos:
+      - tipo: escribir
+        pregunta: ¿Qué apellido, qué año y qué página van en la cita?
+        campos:
+          - {id: apellido, etiqueta: Apellido}
+          - {id: anio, etiqueta: Año, formato: numero, longitud: 4}
+          - {id: pagina, etiqueta: Página, formato: numero, longitud: 4}
+        correctas: [{apellido: Vega, anio: 2021, pagina: 47}, {apellido: Vega Salas, anio: 2021, pagina: 47}]
+        errores: {anio=2018: primera_edicion}
+        explicaciones: {primera_edicion: En 2018 salió la primera edición., otro: Mira la portada.}
+    pistas: [a, b, c]
+    solucion: x
+  orden:
+    concepto: c01
+    titulo: Elementos en orden
+    sala: biblioteca
+    material: *material
+    pasos:
+      - tipo: ordenar
+        pregunta: Ordena las fases de la mitosis.
+        elementos: {anafase: Las cromátidas se separan, telofase: Se forman dos núcleos, profase: Los cromosomas se condensan, metafase: Los cromosomas se alinean en el centro}
+        correctas: [[profase, metafase, anafase, telofase]]
+        errores: {anafase<metafase: separa_sin_alinear}
+        explicaciones: {separa_sin_alinear: Los cromosomas se alinean antes de separarse., otro: Sigue a los cromosomas.}
+    pistas: [a, b, c]
+    solucion: x

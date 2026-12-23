@@ -17,3 +17,5 @@ Para jugar se descarga un ZIP, sin instalar nada. Cada juego explica también c�
 Los juegos se crean con la [skill escape-room-evaluable](../skills/escape-room-evaluable/SKILL.md), que sirve para hacer otros a partir de los apuntes de cualquier asignatura.
 
 **Para docentes:** `juego.yaml` contiene las respuestas de todos los retos. También van dentro de cada ZIP.
+
+**Para cambiar la plantilla o un juego:** las pruebas automáticas están en [pruebas](pruebas/README.md).

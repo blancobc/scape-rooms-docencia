@@ -1,0 +1,164 @@
+# Juego de prueba, sin historia: `completar`, `ordenar` y `senalar` sobre código, tabla e imagen.
+juego: {id: prueba-cinco-tipos, titulo: Tipos, tema: las pruebas, uso: adquisicion}
+ajustes: {reloj: false}
+conceptos:
+  c01: {nombre: Uno, tarea: Tarea uno.}
+salas:
+  biblioteca:
+    nombre: Biblioteca
+    capas: {carrito-libros: }
+    zonas:
+      carrito: {reto: recuento}
+      mesa: {reto: funcion}
+      corcho: {reto: ancho}
+      fichero: {reto: esquema}
+      estanteria: {reto: siete}
+retos:
+  # El máximo de elementos en `ordenar`.
+  siete:
+    concepto: c01
+    titulo: Siete elementos
+    sala: biblioteca
+    material: {tipo: texto, texto: Del más bajo al más alto.}
+    pasos:
+      - tipo: ordenar
+        pregunta: Ordena los números.
+        elementos: {siete: "7", uno: "1", dos: "2", tres: "3", cuatro: "4", cinco: "5", seis: "6"}
+        correctas: [[uno, dos, tres, cuatro, cinco, seis, siete]]
+        errores: {siete=1: al_principio}
+        explicaciones: {al_principio: El siete es el más alto.}
+    pistas: [a, b, c]
+    solucion: x
+  recuento:
+    concepto: c01
+    titulo: Uno de más
+    sala: biblioteca
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      texto: |
+        int suma(int v[], int n) {
+          int i, total = 0;
+          for (i = 0; i <= n; i++) {
+            total += v[i];
+          }
+          return total;
+        }
+    pasos:
+      - tipo: senalar
+        pregunta: "v tiene n elementos. ¿En qué línea está el error?"
+        correctas: [3]
+        errores: {2: inicializacion, 4: acumulador}
+        explicaciones: {inicializacion: Está bien., acumulador: También está bien.}
+      - tipo: completar
+        pregunta: "Corrige la condición."
+        plantilla: "for (i = 0; i {op} n; i++)"
+        piezas: {op: ["<", "<=", ">", ">="]}
+        correctas: [{op: "<"}]
+        errores: {"op=<=": sin_cambios, "op=>": no_entra, "op=>=": no_entra}
+        explicaciones: {sin_cambios: Así estaba., no_entra: No entra nunca.}
+    pistas: [a, b, c]
+    solucion: x
+  # Un hueco repetido, piezas vacías, espacios al final y llaves que no son huecos.
+  funcion:
+    concepto: c01
+    titulo: Piezas vacías y repetidas
+    sala: biblioteca
+    material: {tipo: codigo, texto: "intercambiar(x, y);"}
+    pasos:
+      - tipo: completar
+        pregunta: Corrige la función y la llamada.
+        plantilla: |
+          void intercambiar({parametro}a, {parametro}b) {
+            int tmp = {cuerpo}a;
+            {cuerpo}a = {cuerpo}b;
+            {cuerpo}b = tmp;
+          }
+          /* llamada */
+          intercambiar({llamada}x, {llamada}y);
+        piezas:
+          parametro: ["int ", "int *", "int &"]
+          cuerpo: ["", "*", "&"]
+          llamada: ["", "&", "*"]
+        correctas: [{parametro: "int *", cuerpo: "*", llamada: "&"}]
+        errores:
+          - {cuando: {parametro: "int ", cuerpo: "", llamada: ""}, error: sin_cambios}
+          - {cuando: "parametro=int *, cuerpo=*, llamada=", error: llamada_sin_direccion}
+        explicaciones: {sin_cambios: Igual que antes., llamada_sin_direccion: Falta la dirección.}
+      - tipo: ordenar
+        pregunta: Ordena el cuerpo.
+        elementos:
+          resta: "libro->copias--;"
+          nulo: "if (libro == NULL) { return -1; }"
+          uno: "return 1;"
+          quedan: "if (libro->copias == 0) { return 0; }"
+        correctas: [[nulo, quedan, resta, uno]]
+        errores: {"uno!=4": retorno_antes, "nulo!=1": acceso_sin_comprobar, "resta<quedan": resta_antes}
+        explicaciones: {retorno_antes: Termina antes., acceso_sin_comprobar: Falta comprobar., resta_antes: Resta antes.}
+    pistas: [a, b, c]
+    solucion: x
+  # Código que no cabe en el soporte a tamaño 16 y una tabla. El segundo paso trae su material.
+  ancho:
+    concepto: c01
+    titulo: Cincuenta caracteres
+    sala: biblioteca
+    material:
+      tipo: codigo
+      soporte: folio-blanco
+      texto: |
+        12345678901234567890123456789012345678901234567890
+        for (int i = 0; i < total; i++) {
+          if (strcmp(autor, libros[i].author) == 0) {
+            if (libros[i].price < elegido->price) {
+              elegido = &libros[i];
+            }
+          }
+        }
+    pasos:
+      - tipo: senalar
+        pregunta: Pulsa la línea 4.
+        pulsables: [2, 3, 4, 5]
+        correctas: [4]
+        errores: {5: siguiente}
+        explicaciones: {siguiente: Es la anterior.}
+      - tipo: senalar
+        pregunta: Pulsa la medida que no encaja.
+        material:
+          tipo: tabla
+          soporte: ficha-blanca
+          titulo: Medidas
+          filas:
+            - [Muestra, Día 1, Día 2]
+            - [A, "7,1", "7,2"]
+            - [B, "7,0", "71"]
+            - [C, "7,3", "7,1"]
+        correctas: [f2c3]
+        errores: {f2c2: misma_muestra}
+        explicaciones: {misma_muestra: Es la muestra pero no el día.}
+    pistas: [a, b, c]
+    solucion: x
+  esquema:
+    concepto: c01
+    titulo: Esquema
+    sala: biblioteca
+    material: {tipo: imagen, imagen: esquema.png, titulo: Tres fases, texto: De izquierda a derecha.}
+    pasos:
+      - tipo: senalar
+        pregunta: Pulsa la fase del centro.
+        zonas:
+          primera: {etiqueta: Primera fase, area: [60, 120, 180, 260]}
+          segunda: {etiqueta: Segunda fase, area: [310, 120, 180, 260]}
+          tercera: {etiqueta: Tercera fase, area: [560, 120, 180, 260]}
+        correctas: [segunda]
+        errores: {primera: por_la_izquierda}
+        explicaciones: {por_la_izquierda: Esa es la primera.}
+      - tipo: completar
+        pregunta: Pon cada rótulo en su sitio.
+        imagen: esquema.png
+        huecos: {a: [150, 250], b: [400, 250], c: [650, 250]}
+        piezas: [Mezcla, Reposo, Filtrado, Secado]
+        correctas: [{a: Mezcla, b: Reposo, c: Filtrado}]
+        errores: {"b=Filtrado, c=Reposo": cambiados}
+        explicaciones: {cambiados: Están cambiados.}
+    pistas: [a, b, c]
+    solucion: x

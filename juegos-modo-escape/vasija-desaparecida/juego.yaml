@@ -1,0 +1,661 @@
+juego:
+  id: vasija-desaparecida
+  titulo: La vasija desaparecida
+  subtitulo: Escape room de repaso de bases de datos relacionales
+  tema: las bases de datos relacionales
+  uso: repaso
+  creditos:
+    - Las personas, horas, vehículos y cuentas son inventados.
+
+ajustes:
+  reloj:
+    limite_min: 45
+    rotulo: LA FURGONETA SALE EN
+    aviso_agotado: La furgoneta ya ha salido. Sigue, con la identidad la pararán en la autopista.
+  coste_pista_s: [60, 120, 180]
+  penalizacion_codigo_s: 30
+  texto_pistas: Preguntar a la inspectora
+
+conceptos:
+  c01:
+    nombre: Diseño relacional
+    tarea: Diseñar las tablas y claves de una relación de muchos a muchos.
+  c02:
+    nombre: Tipos de datos e índices
+    tarea: Elegir el tipo de dato de cada columna y decidir cuál conviene indexar.
+  c03:
+    nombre: Restricciones
+    tarea: Elegir la restricción que hace cumplir una regla de integridad.
+  c04:
+    nombre: Transacciones
+    tarea: Escribir una transacción que confirme los cambios o los deshaga si hay un error.
+  c05:
+    nombre: Seguridad
+    tarea: Proteger una base de datos de la inyección SQL y dar solo los permisos necesarios.
+  c06:
+    nombre: Consultas SQL
+    tarea: Escribir consultas SQL que combinen tablas, traten valores nulos y agrupen resultados.
+
+personajes:
+  profesora: {nombre: Inspectora, color: "#ffcd9a", expresiones: [neutra, contenta, preocupada, pensativa]}
+  tecnico: {nombre: Vigilante, imagen: tecnico-vigilante, expresiones: [neutro, contento, preocupado]}
+
+inicio: comisaria
+
+salas:
+  comisaria:
+    nombre: Comisaría
+    capas:
+      pizarra-ruedas:
+    zonas:
+      pizarra:
+        texto: La inspectora ha empezado a dibujar tablas y lo ha dejado a medias.
+        reto: testigos-ladrones
+        variantes:
+          - si: {retos: [testigos-ladrones]}
+            texto: El diseño queda claro en la pizarra.
+            reto: null
+      taquillas:
+        cerradura: taquilla
+      mapa:
+        texto: Alguien ha marcado con chinchetas todas las cafeterías. Ningún museo.
+      escritorio:
+        texto: "Un café frío y un pósit: «No tocar la base de datos en viernes»."
+      puerta:
+        cerradura: puerta-museo
+  taquilla:
+    nombre: Taquilla
+    imagen: comisaria-taquilla
+    vista_de: comisaria
+    salida: {a: comisaria, etiqueta: Volver a la comisaría}
+    zonas:
+      carpetas:
+        texto: Las fichas de los sospechosos, con las columnas sin definir.
+        reto: ficha-sospechoso
+        variantes:
+          - si: {retos: [ficha-sospechoso]}
+            texto: Las fichas ya están ordenadas.
+            reto: null
+      caja:
+        texto: Una caja cerrada. La etiqueta dice «Objetos perdidos, 2019». No es asunto nuestro.
+      bolsa:
+        texto: Una bolsa de pruebas vacía. Esperando la vasija, quizá.
+      camara:
+        texto: La cámara de la inspectora. Solo tiene fotos de su gato.
+
+  museo:
+    nombre: Museo
+    capas:
+      cordon:
+    recompensa:
+      objeto: tarjeta-acceso
+      texto: El vigilante te da su tarjeta de acceso para la sala de servidores.
+    salida: {a: comisaria, etiqueta: Volver a la comisaría}
+    zonas:
+      panel:
+        texto: Las normas del registro de visitas, sin programar.
+        reto: normas-sala
+        variantes:
+          - si: {retos: [normas-sala]}
+            texto: Las normas ya se cumplen solas.
+            reto: null
+      vitrina:
+        texto: Para disimular han puesto una foto recortada de la vasija. De cerca se nota.
+        va_a: vitrina
+      pedestal:
+        texto: Una piedra muy antigua. Los ladrones no la quisieron.
+      cordon:
+        texto: Cordón de seguridad. Ha servido de poco.
+      puerta:
+        cerradura: puerta-servidores
+  vitrina:
+    nombre: Vitrina
+    imagen: museo-vitrina
+    vista_de: museo
+    salida: {a: museo, etiqueta: Volver a la sala}
+    zonas:
+      cartela:
+        texto: La orden de traslado de la vasija, a medio escribir.
+        reto: traslado
+        variantes:
+          - si: {retos: [traslado]}
+            texto: El traslado está bien definido.
+            reto: null
+      puntas:
+        texto: Tres puntas de sílex. Siguen aquí, muy dignas.
+
+  servidores:
+    nombre: Servidores
+    imagen: sala-servidores
+    capas:
+      caja-herramientas:
+    salida: {a: museo, etiqueta: Volver al museo}
+    zonas:
+      armario:
+        va_a: armario
+      armarios:
+        texto: "Zumban. Uno tiene una pegatina: «No apagar. En serio»."
+      consola:
+        texto: Las declaraciones de los testigos, esperando una consulta.
+        reto: testigos
+        variantes:
+          - si: {retos: [testigos]}
+            texto: Las declaraciones ya han hablado.
+            reto: null
+      puerta:
+        texto: La puerta por la que has entrado.
+      herramientas:
+        texto: Antes de rebuscar aquí conviene saber qué buscas.
+        variantes:
+          - si: {retos: [intruso, testigos]}
+            texto: Debajo de los destornilladores está la copia de seguridad. ¡Un disco!
+            da: disco-duro
+            despues: Solo quedan destornilladores.
+  armario:
+    nombre: Armario
+    imagen: sala-servidores-armario
+    vista_de: servidores
+    salida: {a: servidores, etiqueta: Volver a la sala}
+    capas:
+      disco-armario: {desde: {cerraduras: [disco]}}
+    zonas:
+      conexiones:
+        texto: Los registros de la aplicación del museo.
+        reto: intruso
+        variantes:
+          - si: {retos: [intruso]}
+            texto: La brecha está cerrada.
+            reto: null
+      bandejas:
+        texto: Bandejas vacías con mucho polvo.
+      disco:
+        etiqueta: Hueco del disco
+        cerradura: disco
+      pantalla:
+        texto: Sin la copia de seguridad no hay datos de las visitas.
+        variantes:
+          - si: {cerraduras: [disco]}
+            texto: La tabla de sospechosos, lista para consultar.
+            reto: quien-fue
+
+objetos:
+  llave-pequena:
+    nombre: Llave pequeña
+    descripcion: De una taquilla.
+  llave:
+    nombre: Llave
+    descripcion: "Tiene una etiqueta: «Museo»."
+  tarjeta-acceso:
+    nombre: Tarjeta de acceso
+    descripcion: "Pone: «Personal técnico»."
+  disco-duro:
+    nombre: Disco duro
+    descripcion: "«Copia de seguridad, hoy 21:00»."
+
+cerraduras:
+  taquilla:
+    tipo: llave
+    nombre: Taquilla
+    objeto: llave-pequena
+    lleva_a: taquilla
+    texto_cerrada: Una taquilla tiene una cerradura pequeña. Hace falta una llave pequeña.
+    texto_abre: La llave gira. Dentro hay carpetas con las fichas.
+    texto_abierta: La taquilla está abierta.
+  puerta-museo:
+    tipo: llave
+    nombre: Puerta al museo
+    objeto: llave
+    lleva_a: museo
+    guion: llegada_museo
+    texto_cerrada: Necesitas la llave del museo. Está en las fichas.
+    texto_abre: Cruzas la calle y entras en el museo.
+    texto_abierta: El museo está al otro lado de la calle.
+  puerta-servidores:
+    tipo: llave
+    nombre: Sala de servidores
+    objeto: tarjeta-acceso
+    lleva_a: servidores
+    texto_cerrada: La puerta de servicios técnicos pide una tarjeta de acceso.
+    texto_abre: La luz se pone verde. Entras en la sala de servidores.
+    texto_abierta: La puerta está abierta.
+  disco:
+    tipo: colocar
+    nombre: Hueco del disco
+    objeto: disco-duro
+    texto_cerrada: Falta un disco con la copia de seguridad.
+    texto_abre: El armario arranca y aparece la tabla de sospechosos.
+    texto_abierta: El disco de la copia está en su sitio.
+
+retos:
+  testigos-ladrones:
+    concepto: c01
+    titulo: Testigos y ladrones
+    sala: comisaria
+    material:
+      tipo: codigo
+      titulo: En la pizarra
+      texto: |
+        Sospechoso(idSospechoso PK, nombre)
+        Testigo(idTestigo PK, nombre)
+        Robo(idRobo PK, fechaHora, sala)
+        Declaracion(idDecl PK,texto,idTestigo,idRobo)
+
+        Un ladrón puede participar en varios robos
+        y en un robo pueden participar varios
+        ladrones.
+    pasos:
+      - tipo: completar
+        pregunta: Completa el diseño de la base de datos.
+        codigo: false
+        plantilla: |
+          Declaracion.idTestigo es clave ajena a {ref}.
+          Ladrones y robos se relacionan con {solucion}.
+          La clave primaria de Participa es {clave}.
+        piezas:
+          ref: [Robo, Testigo, Sospechoso]
+          solucion: [idSospechoso en Robo, una tabla Participa, idRobo en Sospechoso]
+          clave: [idSospechoso, idRobo, "(idSospechoso, idRobo)"]
+        correctas:
+          - {ref: Testigo, solucion: una tabla Participa, clave: "(idSospechoso, idRobo)"}
+        errores:
+          solucion=idSospechoso en Robo: ajena_en_robo
+          solucion=idRobo en Sospechoso: ajena_en_sospechoso
+          clave=idSospechoso: clave_incompleta
+          clave=idRobo: clave_incompleta
+        explicaciones:
+          ajena_en_robo: Así cada robo solo puede tener un ladrón.
+          ajena_en_sospechoso: Así cada ladrón solo puede participar en un robo.
+          clave_incompleta: Con una sola columna, ese valor no se puede repetir.
+          otro: La clave ajena apunta a una clave primaria.
+        conclusion: Una relación de muchos a muchos necesita una tabla intermedia, con una clave formada por las dos claves ajenas.
+    pistas:
+      - Mira las dos frases de abajo de la pizarra.
+      - Si la relación es de muchos a muchos, hace falta una tercera tabla cuya clave combine las dos.
+      - Participa tiene idSospechoso e idRobo, y los dos forman su clave.
+    solucion: idTestigo referencia a Testigo. La relación de muchos a muchos entre ladrones y robos se resuelve con Participa(idSospechoso, idRobo), con clave primaria compuesta y dos claves ajenas.
+    recompensa:
+      objeto: llave-pequena
+      texto: Debajo del borrador de la pizarra hay una llave pequeña.
+
+  ficha-sospechoso:
+    concepto: c02
+    titulo: La ficha del sospechoso
+    sala: taquilla
+    material:
+      tipo: texto
+      soporte: ficha-blanca
+      titulo: Fichas sin definir
+      texto: |
+        Hay que crear las columnas de la base de datos:
+
+        momento del robo, teléfono del testigo,
+        altura del sospechoso y valor de la vasija.
+    pasos:
+      - tipo: tabla
+        pregunta: ¿Qué tipo de dato le pones a cada columna?
+        filas:
+          - {id: momento, texto: Momento del robo}
+          - {id: telefono, texto: Teléfono del testigo}
+          - {id: altura, texto: Altura en centímetros}
+          - {id: valor, texto: Valor de la vasija en euros}
+        opciones: [Texto, Entero, Decimal exacto, Fecha y hora]
+        correctas:
+          - {momento: Fecha y hora, telefono: Texto, altura: Entero, valor: Decimal exacto}
+        errores:
+          momento=Texto: fecha_como_texto
+          telefono=Entero: telefono_numero
+          telefono=Decimal exacto: telefono_numero
+          altura=Texto: medida_como_texto
+          valor=Entero: dinero_aproximado
+        explicaciones:
+          fecha_como_texto: Como texto no se ordena bien ni se puede operar con fechas.
+          telefono_numero: No se calcula con él y puede llevar un + o ceros delante.
+          medida_como_texto: Como texto, «1000» va antes que «180».
+          dinero_aproximado: Se perderían los céntimos.
+          otro: "Piensa qué harás con el dato: ordenar, calcular o solo mostrar."
+      - tipo: escribir
+        pregunta: ¿Qué columna conviene indexar?
+        material:
+          tipo: tabla
+          soporte: ficha-blanca
+          titulo: Uso de cada columna
+          tamano_texto: 17
+          filas:
+            - [Columna, Uso]
+            - [idSospechoso, clave primaria]
+            - [matricula, "se busca mucho, cambia poco"]
+            - [estado, "dos valores, cambia sin parar"]
+            - [observaciones, "texto largo, no se busca"]
+        campos:
+          - {etiqueta: Columna}
+        correctas: [matricula]
+        errores:
+          idSospechoso: ya_indexada
+          estado: se_actualiza
+          observaciones: no_se_busca
+        explicaciones:
+          ya_indexada: La clave primaria ya tiene su índice.
+          se_actualiza: Cada actualización tendría que mantener el índice, y con dos valores filtra poco.
+          no_se_busca: Un índice solo compensa si se busca por esa columna.
+          otro: Busca la columna por la que más se consulta y que menos cambia.
+    pistas:
+      - Mira para qué se usa cada dato.
+      - El tipo depende de lo que harás con el dato. Un índice compensa en columnas muy consultadas y poco modificadas.
+      - Fecha y hora, texto, entero y decimal. El índice, en la matrícula.
+    solucion: El tipo se elige por el uso del dato. Los índices aceleran las búsquedas, pero encarecen las actualizaciones, y la clave primaria ya tiene el suyo.
+    recompensa:
+      objeto: llave
+      texto: Entre las fichas aparece la llave del museo.
+
+  normas-sala:
+    concepto: c03
+    titulo: Las normas de la sala
+    sala: museo
+    material:
+      tipo: texto
+      titulo: Registro de visitas del museo
+      texto: |
+        Visitante(idVisitante PK, dni, nombre)
+
+        Visita(idVisita PK, idVisitante,
+               entrada, salida)
+    pasos:
+      - tipo: tabla
+        pregunta: ¿Qué usarías para que se cumpla cada norma?
+        filas:
+          - {id: dni, texto: No se repite el DNI}
+          - {id: salida, texto: Salida tras la entrada}
+          - {id: registrado, texto: Visitante registrado}
+          - {id: entrada, texto: Entrada obligatoria}
+          - {id: aforo, texto: Aforo máximo 30}
+        opciones: [NOT NULL, UNIQUE, CHECK, FK, Trigger]
+        correctas:
+          - {dni: UNIQUE, salida: CHECK, registrado: FK, entrada: NOT NULL, aforo: Trigger}
+        errores:
+          salida=Trigger: disparador_de_mas
+          aforo=CHECK: check_cuenta_filas
+          dni=FK: clave_por_unica
+          entrada=CHECK: obligatorio
+          entrada=UNIQUE: obligatorio
+        explicaciones:
+          disparador_de_mas: Basta con comparar dos columnas de la misma fila.
+          check_cuenta_filas: Para saber cuántos hay dentro hay que mirar otras filas.
+          clave_por_unica: No se trata de referirse a otra tabla, sino de no repetir.
+          obligatorio: Que un dato no pueda faltar tiene su propia restricción.
+          otro: Mira si la norma afecta a una columna, a una fila, a varias filas o a dos tablas.
+    pistas:
+      - Lee las tablas del panel.
+      - Usa la restricción declarativa más sencilla. El disparador, solo si hay que mirar otras filas.
+      - UNIQUE, CHECK, FK, NOT NULL y, para el aforo, un trigger (disparador).
+    solucion: Lo que puede declararse en la tabla se declara. El aforo exige contar otras filas, y eso se programa en un disparador.
+    recompensa: {informacion: "En el registro, la alarma saltó a las 21:40."}
+
+  traslado:
+    concepto: c04
+    titulo: La vasija cambia de sitio
+    sala: vitrina
+    material:
+      tipo: texto
+      soporte: ficha-blanca
+      titulo: Orden de traslado
+      texto: |
+        Antes del robo, la vasija debía pasar
+        a Restauración.
+
+        Hay que cambiar su sala y anotar el traslado:
+        o las dos cosas, o ninguna.
+    pasos:
+      - tipo: ordenar
+        pregunta: Ordena las instrucciones de la transacción.
+        elementos:
+          anota: INSERT INTO Traslado VALUES (...)
+          cambia: UPDATE Pieza SET sala='Restauración' ...
+          abre: BEGIN TRANSACTION
+          confirma: COMMIT TRANSACTION
+        correctas:
+          - [abre, cambia, anota, confirma]
+          - [abre, anota, cambia, confirma]
+        errores:
+          cambia<abre: cambio_fuera
+          anota<abre: cambio_fuera
+          confirma<cambia: confirma_pronto
+          confirma<anota: confirma_pronto
+        explicaciones:
+          cambio_fuera: Lo que se ejecuta antes de abrir la transacción se confirma por su cuenta.
+          confirma_pronto: Al confirmar ya no se puede deshacer lo que viene después.
+          otro: Primero se abre, después se trabaja y al final se confirma.
+      - tipo: senalar
+        pregunta: ¿Qué línea está mal?
+        material:
+          tipo: codigo
+          titulo: El traslado, con control de errores
+          texto: |
+            BEGIN TRY
+              BEGIN TRANSACTION
+                UPDATE Pieza SET sala='Restauración'
+                INSERT INTO Traslado VALUES (7, getdate())
+              COMMIT TRANSACTION
+            END TRY
+            BEGIN CATCH
+              COMMIT TRANSACTION
+            END CATCH
+        correctas: [8]
+        errores:
+          5: commit_del_try
+          2: apertura
+        explicaciones:
+          commit_del_try: Si se llega ahí, no ha fallado nada, así que es lo que toca.
+          apertura: La transacción tiene que abrirse antes de los cambios.
+          otro: Piensa qué debe pasar con los cambios cuando algo falla.
+        conclusion: Si algo falla, ROLLBACK.
+    pistas:
+      - "Lee la cartela: las dos cosas o ninguna."
+      - La transacción se abre, hace los cambios y se confirma. Ante un error se deshace.
+      - La línea 8 debería ser ROLLBACK TRANSACTION.
+    solucion: BEGIN, los dos cambios y COMMIT. En el bloque CATCH va ROLLBACK para que no queden cambios parciales.
+    recompensa: {informacion: La cámara del muelle grabó una furgoneta.}
+
+  intruso:
+    concepto: c05
+    titulo: El intruso
+    sala: armario
+    material:
+      tipo: codigo
+      titulo: La aplicación del museo
+      texto: |
+        m = Request.Form("matricula")
+        sql = "SELECT * FROM Coche WHERE m='"+m+"'"
+        cmd.CommandText = sql
+        cmd.ExecuteReader()
+    pasos:
+      - tipo: senalar
+        pregunta: ¿Qué línea permite una inyección SQL?
+        correctas: [2]
+        errores:
+          1: lee_entrada
+          4: ejecuta
+        explicaciones:
+          lee_entrada: Leer lo que escribe el usuario no es peligroso por sí solo.
+          ejecuta: Ejecuta lo que ya se ha construido antes.
+          otro: Busca dónde el texto del usuario pasa a formar parte de la orden.
+      - tipo: completar
+        pregunta: Da a los guías solo lo que necesitan.
+        material:
+          tipo: texto
+          titulo: Los guías del museo
+          texto: |
+            La aplicación de los guías solo consulta
+            la vista VisitasHoy.
+
+            Los guías usan el rol rol_guia.
+        codigo: true
+        plantilla: |
+          GRANT {permiso}
+          ON {objeto}
+          TO {quien} {extra}
+        piezas:
+          permiso: [ALL PRIVILEGES, SELECT, UPDATE]
+          objeto: [Visita, VisitasHoy, Visitante]
+          quien: [PUBLIC, sa, rol_guia]
+          extra: [WITH GRANT OPTION, ""]
+        correctas:
+          - {permiso: SELECT, objeto: VisitasHoy, quien: rol_guia, extra: ""}
+        errores:
+          permiso=ALL PRIVILEGES: todos_los_permisos
+          permiso=UPDATE: todos_los_permisos
+          objeto=Visita: tabla_en_vez_de_vista
+          objeto=Visitante: tabla_en_vez_de_vista
+          quien=PUBLIC: a_todo_el_mundo
+          quien=sa: a_todo_el_mundo
+          extra=WITH GRANT OPTION: puede_repartir
+        explicaciones:
+          todos_los_permisos: Solo necesitan consultar.
+          tabla_en_vez_de_vista: La tabla enseña más de lo que les hace falta.
+          a_todo_el_mundo: El permiso es para quienes hacen de guía, no para más gente.
+          puede_repartir: Con esa opción podrían dar el permiso a otras personas.
+          otro: "Piensa en el permiso mínimo: qué, sobre qué y para quién."
+    pistas:
+      - Mira cómo se forma la orden y quién la usa.
+      - "No concatenes lo que escribe el usuario y concede lo mínimo: una acción, sobre una vista, a un rol."
+      - Línea 2. GRANT SELECT ON VisitasHoy TO rol_guia, sin más.
+    solucion: Concatenar la entrada permite colar órdenes, y se evita con consultas parametrizadas o procedimientos. El permiso mínimo es SELECT sobre la vista para el rol.
+    recompensa: {informacion: "En el log, la intrusión entró con la cuenta guia."}
+
+  testigos:
+    concepto: c06
+    titulo: Los testigos
+    sala: servidores
+    material:
+      tipo: texto
+      titulo: Declaraciones
+      texto: |
+        ¿En qué rasgo coinciden al menos dos testigos?
+
+        Hay testigos que no se fijaron en nada
+        (rasgo sin valor).
+
+        Testigo(idTestigo, nombre)
+        Declaracion(idDecl, idTestigo, rasgo)
+    pasos:
+      - tipo: completar
+        pregunta: Completa la consulta.
+        codigo: true
+        plantilla: |
+          SELECT d.rasgo, COUNT(*)
+          FROM Testigo t
+          {union} Declaracion d
+            ON {cond}
+          WHERE d.rasgo {nulo}
+          GROUP BY d.rasgo
+          {filtro} COUNT(*) >= 2
+        piezas:
+          union: [UNION, INNER JOIN, EXCEPT]
+          cond: [d.idDecl = t.idTestigo, d.idTestigo = t.idTestigo, d.rasgo = t.nombre]
+          nulo: ["<> NULL", IS NOT NULL, IS NULL]
+          filtro: [WHERE, ORDER BY, HAVING]
+        correctas:
+          - {union: INNER JOIN, cond: d.idTestigo = t.idTestigo, nulo: IS NOT NULL, filtro: HAVING}
+        errores:
+          nulo=<> NULL: compara_con_null
+          filtro=WHERE: filtra_grupos_where
+          filtro=ORDER BY: filtra_grupos_where
+          cond=d.idDecl = t.idTestigo: mal_enlace
+          cond=d.rasgo = t.nombre: mal_enlace
+          union=UNION: conjuntos
+          union=EXCEPT: conjuntos
+        explicaciones:
+          compara_con_null: NULL no es un valor. Con <> la condición nunca es cierta.
+          filtra_grupos_where: El recuento es de cada grupo, y los grupos se filtran en otra cláusula.
+          mal_enlace: Se enlaza la clave ajena con la clave primaria a la que apunta.
+          conjuntos: Esos operadores combinan resultados, no emparejan filas de dos tablas.
+          otro: "Lee la consulta por partes: unir, filtrar filas, agrupar y filtrar grupos."
+    pistas:
+      - Sigue el orden de las cláusulas.
+      - Las filas se filtran con WHERE (los nulos, con IS) y los grupos con HAVING.
+      - INNER JOIN por idTestigo, IS NOT NULL y HAVING.
+    solucion: Se unen testigo y declaración por la clave ajena, se descartan los nulos con IS NOT NULL, se agrupa y HAVING filtra los grupos.
+    recompensa: {informacion: "Dos testigos coinciden: el sospechoso es muy alto, más de 180 cm."}
+
+  quien-fue:
+    concepto: c06
+    titulo: ¿Quién fue?
+    sala: armario
+    pistas_desde: {cerraduras: [disco]}
+    material:
+      tipo: texto
+      titulo: La copia de seguridad
+      texto: |
+        Sospechoso(idSospechoso, nombre, altura,
+                   vehiculo, cuenta)
+        Visita(idSospechoso, entrada, salida)
+
+        El ladrón entró al museo y nunca registró
+        su salida. Repasa tu cuaderno.
+    pasos:
+      - tipo: completar
+        pregunta: Construye la consulta.
+        codigo: true
+        plantilla: |
+          SELECT s.nombre
+          FROM Sospechoso s JOIN Visita v
+            ON {enlace}
+          WHERE s.altura {altura}
+            AND s.vehiculo = {vehiculo}
+            AND s.cuenta = {cuenta}
+            AND v.salida {salida}
+        piezas:
+          enlace: [v.entrada = s.idSospechoso, v.idSospechoso = s.idSospechoso]
+          altura: ["< 180", "> 180", "= 180"]
+          vehiculo: ["'moto'", "'furgoneta'", "'coche'"]
+          cuenta: ["'visitante'", "'admin'", "'guia'"]
+          salida: ["= NULL", IS NOT NULL, IS NULL]
+        correctas:
+          - {enlace: v.idSospechoso = s.idSospechoso, altura: "> 180", vehiculo: "'furgoneta'", cuenta: "'guia'", salida: IS NULL}
+        errores:
+          salida== NULL: igual_null
+          salida=IS NOT NULL: salida_registrada
+          enlace=v.entrada = s.idSospechoso: mal_enlace
+          altura=< 180: pista_olvidada
+          altura== 180: pista_olvidada
+          vehiculo='moto': pista_olvidada
+          vehiculo='coche': pista_olvidada
+          cuenta='visitante': pista_olvidada
+          cuenta='admin': pista_olvidada
+        explicaciones:
+          igual_null: Con = no se puede preguntar por un valor nulo.
+          salida_registrada: Así salen quienes sí registraron su salida.
+          mal_enlace: Se unen las dos tablas por la columna que identifica al sospechoso.
+          pista_olvidada: Revisa en el cuaderno lo que has averiguado.
+          otro: Cada condición del WHERE sale de una pista.
+      - tipo: escribir
+        pregunta: ¿Quién fue? Aplica la consulta a estos datos.
+        material:
+          tipo: tabla
+          titulo: Datos de la copia
+          tamano_texto: 16
+          filas:
+            - [nombre, altura, vehículo, cuenta, salida]
+            - [Bruno Lastra, "186", furgoneta, guia, "NULL"]
+            - [Elena Cobo, "168", furgoneta, guia, "NULL"]
+            - [Raúl Setién, "190", moto, guia, "NULL"]
+            - [Nuria Pelayo, "183", furgoneta, visitante, "NULL"]
+            - [Óscar Revilla, "188", furgoneta, guia, "20:30"]
+        campos:
+          - {etiqueta: Nombre y apellido}
+        correctas: [Bruno Lastra, Bruno, Lastra]
+        errores:
+          Elena Cobo: no_mira_altura
+          Raúl Setién: no_mira_vehiculo
+          Nuria Pelayo: no_mira_cuenta
+          Óscar Revilla: no_mira_salida
+        explicaciones:
+          no_mira_altura: Repasa lo que dijeron los testigos.
+          no_mira_vehiculo: Repasa en qué huyeron.
+          no_mira_cuenta: Repasa con qué cuenta entraron.
+          no_mira_salida: Esa persona sí registró que se iba.
+          otro: Comprueba las condiciones fila a fila.
+    pistas:
+      - Usa las cuatro pistas del cuaderno.
+      - Une por idSospechoso, aplica cada pista como condición y pregunta por el nulo con IS NULL.
+      - Más de 180, furgoneta, cuenta guia y salida IS NULL.
+    solucion: Solo Bruno Lastra cumple las cuatro condiciones y no tiene salida registrada.

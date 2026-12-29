@@ -1,0 +1,10 @@
+# Lo que crea Ren'Py al abrir o probar el juego
+*.rpyc
+*.rpymc
+renpy/game/saves/
+renpy/game/cache/
+renpy/tests/
+renpy/log.txt
+renpy/errors.txt
+renpy/traceback.txt
+__pycache__/

@@ -12,8 +12,6 @@ Una skill es una carpeta con instrucciones, scripts y recursos para un agente de
 
 Las dos primeras crean juegos con encuestas antes y después, un CSV por partida, una decisión vinculada a un ODS y un script para analizar los resultados de la clase. La tercera no crea juegos, y no hace falta para usar las otras.
 
-> **Sobre `escape-room-docente`:** fue la primera skill del proyecto y la prueba de concepto, con [Operación Vaso Doble](../operacion-vaso-doble/README.md) como caso de referencia. De ella viene el diseño de las encuestas y del CSV. Se conserva como referencia; para un juego nuevo, mejor una de las dos primeras de la tabla.
-
 ## En qué se diferencian
 
 | | escape-room-evaluable | novela-visual-evaluable |

@@ -19,6 +19,8 @@ El proyecto aplica el mismo modelo en tres momentos del aprendizaje:
 
 ## Materiales para reutilizar
 
+La [guía de skills](skills/README.md) explica qué hace cada una y cuál elegir.
+
 Los materiales están orientados a que otros equipos docentes adapten el modelo a sus asignaturas y titulaciones. Además del juego de ejemplo y los documentos metodológicos, se incluye la [skill escape-room-docente](skills/escape-room-docente/SKILL.md) para trabajar con Codex.
 
 La skill recoge el proceso de selección de contenidos y ODS, diseño narrativo y revisión por escenas, implementación de retos, evaluación y publicación web. Incluye una [plantilla Ren’Py](skills/escape-room-docente/assets/renpy) con un reto de ejemplo, encuestas y registro CSV, y un [generador de proyectos](skills/escape-room-docente/scripts/crear_proyecto.py).

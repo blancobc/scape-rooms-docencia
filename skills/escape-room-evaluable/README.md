@@ -60,7 +60,7 @@ Después de copiarla, reinicia el entorno.
 
 **Para ver antes un juego terminado,** pide al agente que copie el ejemplo, `assets/ejemplo/`, a tu
 carpeta de trabajo y lo cree. Es *La última cita*, un juego de 15 minutos sobre citar fuentes. En el
-repositorio del proyecto, la carpeta `juegos-modo-escape/` tiene otros tres para Windows y Linux.
+repositorio del proyecto, la carpeta `juegos-modo-escape/` tiene más, para Windows y Linux.
 
 ## 4. Qué decides tú
 
@@ -89,7 +89,7 @@ Las láminas de `references/laminas/` sirven para verlo de un vistazo. Las imág
 con IA: decláralo en los créditos del juego (ver `assets/biblioteca/LICENCIA.md`).
 
 Puedes aportar tus propias figuras para los retos. Para ampliar la biblioteca está la skill
-`escape-room-biblioteca`, que necesita ComfyUI y una tarjeta gráfica.
+`escape-room-generador-imagenes`, que necesita ComfyUI y una tarjeta gráfica.
 
 ## 6. Datos del alumnado
 

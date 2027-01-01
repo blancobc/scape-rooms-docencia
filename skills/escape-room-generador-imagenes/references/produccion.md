@@ -5,8 +5,8 @@ Guía para quien ejecuta la producción en el PC con ComfyUI: Claude Code, otro 
 ## Quién hace qué
 
 - **El agente:** lanza los scripts, mira las hojas, descarta lo claramente malo, recomienda y propone los retoques.
-- **El usuario:** elige y aprueba. Quiere entender ComfyUI, así que conviene explicarle en una o dos frases qué se cambia y por qué cuando haya algo que aprender.
-- **Repositorio:** se habla antes de cualquier cambio. Los commits y el push los hace el usuario; el agente propone el texto.
+- **El usuario:** elige y aprueba.
+- **Repositorio:** el agente no hace commits ni push si el usuario no lo pide.
 
 ## Preparación
 
@@ -14,7 +14,7 @@ Guía para quien ejecuta la producción en el PC con ComfyUI: Claude Code, otro 
 2. Usa el Python de ComfyUI, que ya trae Pillow, numpy, scipy y PyYAML:
 
 ```bash
-cd skills/escape-room-biblioteca/scripts
+cd skills/escape-room-generador-imagenes/scripts
 PY=~/IA/ComfyUI/.venv/bin/python
 L=../listas/fase-1.yaml
 $PY generar.py $L --simular        # muestra los textos sin generar nada

@@ -91,7 +91,7 @@ Elige las salas al proponer la historia, porque limitan lo que se puede contar. 
   - `alumna-campo`: chaleco verde de campo, para arqueología o invernadero.
 - **No uses en el mismo juego dos ropas de la misma persona como si fueran dos personajes:** tienen la misma cara.
 - **Objetos de inventario:** `agenda`, `archivador-anillas`, `audioguia`, `auriculares`, `balanza-justicia`, `bateria-coche`, `bolsa-pruebas`, `bote-pastillas`, `bujia`, `cable-red`, `caja`, `candado`, `carpeta`, `carta`, `claqueta`, `destornillador`, `disco-duro`, `examen`, `ficha-prestamo`, `fonendoscopio`, `frasco`, `fusible`, `gorra-estacion`, `guantes`, `hacha-pulimentada`, `hucha`, `invitacion`, `lector-codigos`, `libro`, `linterna`, `llave`, `llave-inglesa`, `llave-pequena`, `lupa`, `maleta`, `mando-proyector`, `matraz`, `mazo`, `memoria-usb`, `microfilm`, `microfono`, `nota`, `paletin`, `placa`, `plano`, `precinto`, `reloj`, `sello`, `sobre-semillas`, `tarjeta-acceso`, `tarjeta-memoria`, `tarro-especias`, `telefono`, `termometro-cocina`, `ticket`, `tijeras-podar`, `tizas`, `toner`, `vasija` y `vasos`.
-- **Si no hay sala que sirva,** adapta la historia a las que hay. Hacer imágenes nuevas es otro trabajo, con la skill `escape-room-biblioteca`.
+- **Si no hay sala que sirva,** adapta la historia a las que hay. Hacer imágenes nuevas es otro trabajo, con la skill `escape-room-generador-imagenes`.
 
 ## 5. Mapa
 

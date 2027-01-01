@@ -1,6 +1,6 @@
 # Biblioteca de imágenes
 
-Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-biblioteca`, que no hace falta para usarlas.
+Cómo está organizada `assets/biblioteca/` y cómo se usa en un juego. Las imágenes las produce la skill `escape-room-generador-imagenes`, que no hace falta para usarlas.
 
 **Estado (22/12/2026):** la biblioteca tiene 213 imágenes: 48 salas y vistas, 46 capas, 60 objetos, 7 primeros planos y 52 de personajes (6 personajes y 7 ropas de oficio, con 4 expresiones cada uno). Qué salas hay y para qué sirven, en [diseño](diseno.md) §4; cómo se ponen en un juego, en [Ren'Py](renpy.md) §1.
 

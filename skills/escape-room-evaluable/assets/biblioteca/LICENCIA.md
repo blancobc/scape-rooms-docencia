@@ -2,7 +2,7 @@
 
 - **Generadas con IA** en local, con ComfyUI y el modelo **FLUX.2 [klein] 4B** de Black Forest Labs, versión `flux-2-klein-4b-fp8` (https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8).
 - **Licencia del modelo:** Apache 2.0.
-- **Recorte y capas:** con los scripts de la skill `escape-room-biblioteca`, sin modelos de recorte.
+- **Recorte y capas:** con los scripts de la skill `escape-room-generador-imagenes`, sin modelos de recorte.
 - **Personajes inventados:** no representan a personas reales ni a personajes existentes.
 - **Datos de cada imagen:** en `catalogo.yaml` (texto, semilla, lote y ediciones).
 

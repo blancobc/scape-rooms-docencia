@@ -17,7 +17,7 @@ from PIL import Image
 from comun import BIBLIOTECA, ESCALA_JUEGO, TIPOS, Lista, cargar_catalogo, guardar_yaml, salir
 from imagen import abrir, caja, caja_multiplo, encuadrar, mascara_cambio, mezclar, recortar_fondo, reducir
 
-CABECERA = ("# Registro de la biblioteca. Lo escribe la skill escape-room-biblioteca: no lo edites a mano.\n"
+CABECERA = ("# Registro de la biblioteca. Lo escribe la skill escape-room-generador-imagenes: no lo edites a mano.\n"
             "# Formato: references/biblioteca.md.\n")
 CALIDAD = 90
 ALTO_DETALLE = 900

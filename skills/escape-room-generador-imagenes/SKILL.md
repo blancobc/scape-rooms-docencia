@@ -1,13 +1,13 @@
 ---
-name: escape-room-biblioteca
+name: escape-room-generador-imagenes
 description: Producir y ampliar la biblioteca de imágenes de los escape rooms docentes (salas con zonas clicables, capas, objetos de inventario, primeros planos y personajes) con ComfyUI y FLUX.2 klein en un PC con GPU. Usar para generar, retocar, elegir, preparar o validar estas imágenes, o para añadir salas y personajes nuevos. No crea juegos ni hace falta para usar la biblioteca, que está en escape-room-evaluable.
 ---
 
-# Biblioteca de imágenes para escape rooms
+# Generador de imágenes para escape rooms
 
 Produce las imágenes que usan los juegos docentes de tipo escape room. Se reparte el trabajo con otra skill:
 
-- **`escape-room-biblioteca` (esta):** estilo, peticiones, ComfyUI y scripts. Solo la necesita quien amplía la biblioteca.
+- **`escape-room-generador-imagenes` (esta):** estilo, peticiones, ComfyUI y scripts. Solo la necesita quien amplía la biblioteca.
 - **`escape-room-evaluable`:** **contiene las imágenes finales**, en `assets/biblioteca/`, y crea los juegos. No depende de esta.
 
 Las dos carpetas deben estar juntas en `skills/`, porque los scripts escriben en la otra. Si la biblioteca está en otro sitio, indícalo con la variable `BIBLIOTECA_ESCAPE`.
